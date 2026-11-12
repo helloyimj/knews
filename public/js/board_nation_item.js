@@ -1,6 +1,7 @@
 /*
  * 국별모아드림 항목 상세(__news_page14 투자환경).
  * /ajaxf, /ajaxa, /kotranews/cms/nation 서버 경로는 원본과 같다.
+ * board_list.js 보다 뒤에 로드한다. (board_list ready 는 #pageTab/#newsBody 에서 return)
  */
 $().ready(function() {
 

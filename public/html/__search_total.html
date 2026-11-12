@@ -1,0 +1,3294 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>검색결과 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+  <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 페이지 제목" />
+  <meta name="description" content="페이지 제목  정보제공합니다." />
+  <meta property="og:title" content="페이지 제목 - KOTRA 해외시장뉴스|해외경제정보드림" />
+  <meta property="og:description" content="페이지 제목  정보제공합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+    <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+    <link rel="stylesheet" type="text/css" href="../css/total.css" />
+    <link rel="stylesheet" type="text/css" href="../css/search_total.css" />
+
+    <script src="../js/lib/jquery-3.5.1.min.js"></script>
+    <script src="../js/search_result.js"></script>
+
+    <!-- slider / scroll -->
+    <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+    <script src="../js/lib/slick/slick.min.js"></script>
+    <script src="../js/lib/slick/slick.acc.js"></script>
+    <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+    <link rel="stylesheet" type="text/css" href="../js/lib/swiper-bundle.min.css" />
+    <script src="../js/lib/swiper-bundle.min.js"></script>
+
+    <!-- datepicker + UI 위젯 -->
+    <script src="../js/lib/datepicker_master/datepicker.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+    <script src="../js/lib/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+    <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+    <!-- board UI / form / ajax / tmpl -->
+    <script src="../js/lib/board.js"></script>
+    <script src="../js/lib/jquery.form.js"></script>
+    <script src="../js/lib/comm_fr.js"></script>
+    <script src="../js/lib/util.js"></script>
+    <script src="../js/lib/jquery.tmpl.js"></script>
+
+    <!-- utility -->
+    <script src="../js/lib/clipboard.min.js"></script>
+    <script src="../js/lib/printThis.js"></script>
+    <script src="../js/lib/bluebird.min.js"></script>
+    <script src="../js/lib/jspdf.min.js"></script>
+    <script src="../js/lib/html2canvas.min.js"></script>
+    <script src="../js/cms_file.js"></script>
+
+    <!-- layout -->
+    <script src="../js/layout_common.js"></script>
+    <script src="../js/header_news.js"></script>
+    <script src="../js/breadcrumb.js"></script>
+
+    <!-- SNS / logger -->
+    <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <script src="../js/logger.js"></script>
+  </head>
+
+  <body class="typeSub search_result">
+
+  <!-- 통합검색 -->
+  <!--
+  <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+    <input type="hidden" name="searchTxt" />
+    <input type="hidden" name="tDiv" value="ALL" />
+    <input type="hidden" name="pRetUrl" />
+  </form>
+  -->
+
+  <!-- 통합검색 헤더 -->
+  <div class="header_search">
+    <div class="header_container">
+      <div class="inner">
+        <h1 class="logo">
+          <a href="javascript:void(0);" target="_self" aria-label="해외시장뉴스 메인(페이지 이동)"></a>
+        </h1>
+        <button type="button" class="btn_close" aria-label="통합검색 닫기"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 입력창 -->
+  <div class="input_wrap">
+    <form class="all_search" role="search" action="#" method="get">
+      <label for="allSearchInput" class="sr-only">검색어</label>
+      <input id="allSearchInput" class="all_search_input" type="search" placeholder="검색어를 입력해주세요." name="searchWrd" value="" autocomplete="off">
+      <button type="button" class="btn_clear" aria-label="검색어 지우기">
+        <img src="../img/search/ico/ico_input_close.svg" alt="" aria-hidden="true">
+      </button>
+      <button type="submit" class="btn_search" aria-label="검색">
+        <i class="svg_icon ico_sch"></i>
+      </button>
+    </form>
+    <div class="btn_wrap wrap01">
+      <button type="button" class="btnC btn_navy">이미지 검색</button>
+      <button type="button" class="btnC btn_navy" id="detailSearchOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="detailSch_area">상세 검색</button>
+    </div>
+  </div>
+  <!-- container -->
+  <main id="contents">
+    <div class="search_result_wrap">
+      <article>
+        <!-- 페이지 제목 -->
+        <h2 class="title">검색결과</h2>
+
+        <div class="result">
+          <p>&ldquo;<strong>미국</strong>&rdquo; : 검색결과</p>
+          <p>&nbsp;<strong>24,393</strong>건</p>
+        </div>
+
+        <!-- 동작(팝업/검색 실행)이므로 링크가 아닌 버튼 사용 -->
+
+        <!-- 인기 및 연관검색어 -->
+        <div class="search_word">
+          <div class="related_word">
+            <p>연관검색어</p>
+            <div class="related_keyword_list">
+              <ul>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">1</span>중국</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">2</span>반도체</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">3</span>EU</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>4</span>코로나19</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>5</span>원자재</a></li>
+              </ul>
+              <ul class="extra_keyword">
+                <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>9</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>10</span>원자재</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="popular_word">
+            <p>인기검색어 실시간</p>
+            <div class="related_keyword_list">
+              <ul>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">1</span>중국</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">2</span>공급망</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">3</span>유망산업</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>4</span>베트남</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>5</span>2026 일본</a></li>
+              </ul>
+              <ul class="extra_keyword">
+                <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>9</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>10</span>원자재</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="popular_week">
+            <p>인기검색어 주간</p>
+            <div class="related_keyword_list">
+              <ul>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">1</span>중국</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">2</span>베트남</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">3</span>우즈베키스탄</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>4</span>미얀마</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>5</span>미국</a></li>
+              </ul>
+              <ul class="extra_keyword">
+                <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>9</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>10</span>원자재</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="popular_month">
+            <p>인기검색어 월간</p>
+            <div class="related_keyword_list">
+              <ul>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">1</span>중국</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">2</span>베트남</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span class="num">3</span>한국 라면</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>4</span>미국 라면</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>5</span>멕시코</a></li>
+              </ul>
+              <ul class="extra_keyword">
+                <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>9</span>원자재</a></li>
+                <li><a href="javascript:void(0);" target="_self"><span>10</span>원자재</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="btn_wrap wrap02">
+          <button type="button" class="btnC btn_gray" onclick="" data-pop-open="pop_kockDream">인기검색어 통계</button>
+          <button type="button" class="btnC btn_gray grade_more" aria-expanded="false">순위 더보기</button>
+        </div>
+        <!-- 국가정보 -->
+        <div class="nation">
+          <div class="left">
+            <h3 class="title">미합중국(The United States of America)</h3>
+            <!-- 국가 기본정보 -->
+            <div class="country_info">
+              <img class="flag" src="../img/search/images/flag_us.png" alt="국기 이미지">
+              <dl class="info">
+                <div>
+                  <dt>인구</dt>
+                  <dd>341,784,857명 [자료원: 미 인구조사국(Cencsus Bureau), 2026년 1월 기준 공식추정치]</dd>
+                </div>
+                <div>
+                  <dt>면적</dt>
+                  <dd>9,833,517㎢ [자료원: 미 인구조사국]</dd>
+                </div>
+                <div>
+                  <dt>수도</dt>
+                  <dd>워싱턴 D.C.(Washington, District of Columbia)</dd>
+                </div>
+                <div>
+                  <dt>언어</dt>
+                  <dd>영어</dd>
+                </div>
+                <div>
+                  <dt>화폐</dt>
+                  <dd>미 달러(US$)</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <!-- 탭별 콘텐츠 -->
+          <div class="right">
+            <div class="country_news">
+              <!-- 탭: PC는 일반 탭, 모바일(767px 이하)은 Swiper로 동작 -->
+              <div class="tab_list">
+                <div class="tab_swiper swiper">
+                  <div class="swiper-wrapper" role="tablist" aria-label="미합중국 관련 정보">
+                    <div class="swiper-slide" role="presentation">
+                      <button type="button" role="tab" id="tab-news" class="tab tab01 on" aria-selected="true" aria-controls="panel-news" tabindex="0">관련뉴스</button>
+                    </div>
+                    <div class="swiper-slide" role="presentation">
+                      <button type="button" role="tab" id="tab-strategy" class="tab tab02" aria-selected="false" aria-controls="panel-strategy" tabindex="-1">진출전략보고서</button>
+                    </div>
+                    <div class="swiper-slide" role="presentation">
+                      <button type="button" role="tab" id="tab-trip" class="tab tab03" aria-selected="false" aria-controls="panel-trip" tabindex="-1">출장자료</button>
+                    </div>
+                    <div class="swiper-slide" role="presentation">
+                      <button type="button" role="tab" id="tab-video" class="tab tab04" aria-selected="false" aria-controls="panel-video" tabindex="-1">국가동영상</button>
+                    </div>
+                    <div class="swiper-slide" role="presentation">
+                      <button type="button" role="tab" id="tab-office" class="tab tab05" aria-selected="false" aria-controls="panel-office" tabindex="-1">해외무역관</button>
+                    </div>
+                  </div>
+                  <div class="swiper-button-next" tabindex="0" role="button" aria-label="Next slide"></div>
+                  <div class="swiper-button-prev" tabindex="0" role="button" aria-label="Previous slide"></div>
+                </div>
+              </div>
+              <div id="panel-news" class="panel news" role="tabpanel" aria-labelledby="tab-news">
+                <ul class="list_img">
+                  <li>
+                    <a href="javascript:void(0);">
+                      <img src="../img/search/images/img01.png" alt="상승하는 화살표와 금융 지표 그래픽">
+                      <span class="badge">뉴욕무역관</span>
+                      <p>美 9월 CPI 3.7% 상승…에너지발 인플레이션 확산에 추가 금리 인상 가능성 주목</p>
+                      <span class="date">2026-10-16</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);">
+                      <img src="../img/search/images/img02.png" alt="벚꽃과 돔 지붕 건물이 있는 거리 풍경">
+                      <span class="badge">뉴욕무역관</span>
+                      <p>"어떤 기업이 어떤 혜택을 받는가" 미 동부 관문 뉴저지, 대미 투자 인센티브 지형도</p>
+                      <span class="date">2026-10-16</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);">
+                      <img src="../img/search/images/img03.png" alt="보고서 주요 내용 미리보기">
+                      <span class="badge">워싱턴DC무역관</span>
+                      <p>[미국 경제통상리포트(US26-32)] 美 데이터센터 산업·인프라 및 정책 동향</p>
+                      <span class="date">2026-10-14</span>
+                    </a>
+                  </li>
+                </ul>
+                <button type="button" class="btn_more" aria-label="관련뉴스 더보기"><span class="sr-only">관련뉴스 더보기</span></button>
+              </div>
+              <div id="panel-strategy" class="panel report" role="tabpanel" aria-labelledby="tab-strategy" hidden>
+                <ul class="list">
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2026 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2025 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2024 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2023 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2022 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2021 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2020 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">2019 미국 진출전략</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">미국</span>
+                  </li>
+                </ul>
+                <button type="button" class="btn_more" aria-label="진출전략보고서 더보기"><span class="sr-only">진출전략보고서 더보기</span></button>
+              </div>
+              <div id="panel-trip" class="panel trip" role="tabpanel" aria-labelledby="tab-trip" hidden>
+                <ul class="list">
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-로스앤젤레스) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">로스앤젤레스무역관</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-워싱턴D.C) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">워싱턴DC무역관</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-뉴욕) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">뉴욕무역관</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-실리콘밸리) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">실리콘밸리무역관</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-애틀랜타) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">애틀랜타무역관</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-달라스) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">달라스</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-디트로이트) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">디트로이트</span>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <span class="tit">(미국-시카고) 2026 해외출장자료</span>
+                      <span class="sr-only">(새창 열림)</span>
+                    </a>
+                    <span class="place">시카고</span>
+                  </li>
+                </ul>
+                <button type="button" class="btn_more" aria-label="출장자료 더보기"><span class="sr-only">출장자료 더보기</span></button>
+              </div>
+              <div id="panel-video" class="panel video" role="tabpanel" aria-labelledby="tab-video" hidden>
+                <ul class="list_img">
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <img src="../img/search/images/img04.jpg" alt="상승하는 화살표와 금융 지표 그래픽">
+                      <span class="badge">시카고무역관</span>
+                      <h4>🔋미래차·중장비 바이어 총집결! 수출 성공의 답을 GP USA에서 답을 찾다.</h4>
+                      <span class="date">2025-12-09 12:09:30.0</span><span class="sr-only">(새창 열림)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <img src="../img/search/images/img05.jpg" alt="인터뷰하는 이미지">
+                      <span class="badge">실리콘밸리무역관</span>
+                      <h4>10대가 줄 서는 이유? 미국 실리콘밸리에 등장한 이것!</h4>
+                      <span class="date">2025-08-28 12:16:44.0</span><span class="sr-only">(새창 열림)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0);" target="_blank">
+                      <img src="../img/search/images/img06.jpg" alt="캘리포니아 맛집 이미지">
+                      <span class="badge">미국</span>
+                      <h4>미국 캘리포니아, 어디까지 먹어봤니?🇺🇸🍔🍟 | 글로벌 프랜차이즈 트렌드 EP01</h4>
+                      <span class="date">2025-07-24 16:00:43.0</span><span class="sr-only">(새창 열림)</span>
+                    </a>
+                  </li>
+                </ul>
+                <button type="button" class="btn_more" aria-label="국가동영상 더보기"><span class="sr-only">국가동영상 더보기</span></button>
+              </div>
+              <div id="panel-office" class="panel office" role="tabpanel" aria-labelledby="tab-office" hidden>
+                <ul class="list">
+                  <li><a href="javascript:void(0);" target="_blank">뉴욕무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">달라스무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">디트로이트무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">로스앤젤레스무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">시카고무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">실리콘밸리무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">애틀랜타무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                  <li><a href="javascript:void(0);" target="_blank">워싱턴DC무역관<span class="sr-only">(새창 열림)</span>
+                    </a></li>
+                </ul>
+                <button type="button" class="btn_more" aria-label="해외무역관 더보기"><span class="sr-only">해외무역관 더보기</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="search_wrap">
+          <!-- 검색 필터 옵션 -->
+          <div class="aside">
+            <form class="filter" action="#" method="get">
+              <h3 class="filter_title">검색 필터</h3>
+              <ul class="acc_list" data-type="multiOpen">
+                <!-- 해외경제정보 -->
+                <li class="acc_item active">
+                  <h4 class="acc_head">
+                    <button type="button" class="acc_btn active" id="acc_btn_1" aria-expanded="true" aria-controls="acc_panel_1">
+                      <span class="acc_tit">해외경제정보 <span class="acc_count">(10,446<span class="sr-only">건</span>)</span></span>
+                      <span class="acc_icon" aria-hidden="true"></span>
+                    </button>
+                  </h4>
+                  <div id="acc_panel_1" class="acc_panel">
+                    <div class="chk_list">
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_1_1" name="economy" value="country">
+                        <label for="chk_1_1">국가별정보 <span class="num">(2473<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_1_2" name="economy" value="industry">
+                        <label for="chk_1_2">산업품목정보 <span class="num">(4808<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_1_3" name="economy" value="trade">
+                        <label for="chk_1_3">경제통상정보 <span class="num">(3794<span class="sr-only">건</span>)</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- 해외수출 -->
+                <li class="acc_item active">
+                  <h4 class="acc_head">
+                    <button type="button" class="acc_btn active" id="acc_btn_2" aria-expanded="true" aria-controls="acc_panel_2">
+                      <span class="acc_tit">해외수출 <span class="acc_count">(1,236<span class="sr-only">건</span>)</span></span>
+                      <span class="acc_icon" aria-hidden="true"></span>
+                    </button>
+                  </h4>
+                  <div id="acc_panel_2" class="acc_panel">
+                    <div class="chk_list">
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_2_1" name="export" value="prepare">
+                        <label for="chk_2_1">수출기반준비 <span class="num">(11<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_2_2" name="export" value="market">
+                        <label for="chk_2_2">시장개척 <span class="num">(26<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_2_3" name="export" value="contract">
+                        <label for="chk_2_3">계약및통관 <span class="num">(404<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_2_4" name="export" value="after">
+                        <label for="chk_2_4">사후관리 <span class="num">(0<span class="sr-only">건</span>)</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- 해외투자 -->
+                <li class="acc_item active">
+                  <h4 class="acc_head">
+                    <button type="button" class="acc_btn active" id="acc_btn_3" aria-expanded="true" aria-controls="acc_panel_3">
+                      <span class="acc_tit">해외투자 <span class="acc_count">(740<span class="sr-only">건</span>)</span></span>
+                      <span class="acc_icon" aria-hidden="true"></span>
+                    </button>
+                  </h4>
+                  <div id="acc_panel_3" class="acc_panel">
+                    <div class="chk_list">
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_3_1" name="invest" value="survey">
+                        <label for="chk_3_1">현지조사 <span class="num">(370<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_3_2" name="invest" value="prepare">
+                        <label for="chk_3_2">투자준비 <span class="num">(46<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_3_3" name="invest" value="promote">
+                        <label for="chk_3_3">투자추진 <span class="num">(1<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_3_4" name="invest" value="local">
+                        <label for="chk_3_4">현지경영 <span class="num">(0<span class="sr-only">건</span>)</span></label>
+                      </div>
+                      <div class="chk_item">
+                        <input type="checkbox" id="chk_3_5" name="invest" value="liquidation">
+                        <label for="chk_3_5">청산복귀 <span class="num">(0<span class="sr-only">건</span>)</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+              </ul>
+
+              <div class="btn_wrap">
+                <button type="reset" class="btn_reset">초기화</button>
+                <button type="submit" class="btn_apply">적용하기</button>
+              </div>
+            </form>
+          </div>
+          <!-- 게시판 영역 -->
+          <div class="board_area">
+            <ul class="sort" role="radiogroup" aria-label="검색결과 정렬">
+              <!-- 정렬 기준을 선택 시, on 클래스가 있어야 UI가 나옵니다. -->
+              <li class="ico_filter"><button type="button" aria-haspopup="dialog" aria-controls="filterSheet">필터</button></li>
+              <li><button type="button" role="radio" id="sort-accuracy" class="on" aria-checked="true">정확도순</button></li>
+              <li><button type="button" role="radio" id="sort-latest" aria-checked="false">최신순</button></li>
+              <li><button type="button" role="radio" id="sort-oldest" aria-checked="false">오래된순</button></li>
+            </ul>
+            <div id="searchResults" class="total_search_results">
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">[<strong class="keyword">미국</strong> 및 글로벌] <strong class="keyword">미국</strong> 대선 이후 주요국 반응<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  [ 주요 내용 ]1<strong class="keyword">미국</strong> 대선 직후 주요국 반응※ 세부 내용은 유첨 보고서를 참고 하시기 바랍니다
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>“<strong class="keyword">미국</strong>의황금기위해모든에너지를쏟을것” 차기 트럼프 행정부가 규제 완화와 에너지 안보 강화로 <strong class="keyword">미국</strong>의 사이버보안 분야 기술 주도권 확보 등 <strong class="keyword">미국</strong>의 리더십 강화 기대 “<strong class="keyword">미국</strong> 인민의 선택을 존중, 트럼프 당선 축하” ‘선거후 <strong class="keyword">미국</strong> 사회의 혼란’에 주목하는 모양새 △JP모건, <strong class="keyword">미국</strong>이 중국산 수입품 전체에 60% 관세 부과시 영국 등기존 <strong class="keyword">미국</strong> 우방과 관계를 개선할 기회를 제공할 수 있음 “대만과 <strong class="keyword">미국</strong>의 오랜 파트너십이</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">뉴스</span> <span class="underline">글로벌 이슈 모니터링</span></p>
+                  <span class="date">게시일 : 2024-11-11</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">[<strong class="keyword">미국</strong> 및 글로벌] <strong class="keyword">미국</strong> 대선 이후 주요국 반응<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  [ 주요 내용 ]1<strong class="keyword">미국</strong> 대선 직후 주요국 반응※ 세부 내용은 유첨 보고서를 참고 하시기 바랍니다
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>“<strong class="keyword">미국</strong>의황금기위해모든에너지를쏟을것” 차기 트럼프 행정부가 규제 완화와 에너지 안보 강화로 <strong class="keyword">미국</strong>의 사이버보안 분야 기술 주도권 확보 등 <strong class="keyword">미국</strong>의 리더십 강화 기대 “<strong class="keyword">미국</strong> 인민의 선택을 존중, 트럼프 당선 축하” ‘선거후 <strong class="keyword">미국</strong> 사회의 혼란’에 주목하는 모양새 △JP모건, <strong class="keyword">미국</strong>이 중국산 수입품 전체에 60% 관세 부과시 영국 등기존 <strong class="keyword">미국</strong> 우방과 관계를 개선할 기회를 제공할 수 있음 “대만과 <strong class="keyword">미국</strong>의 오랜 파트너십이</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">뉴스</span> <span class="underline">글로벌 이슈 모니터링</span></p>
+                  <span class="date">게시일 : 2024-11-11</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer"><strong class="keyword">미국</strong> 신정부 출범 1개월, 정책이 바꾸는 <strong class="keyword">미국</strong> 유망시장<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  □ (정책기조) 美 트럼프 대통령은 취임(’250일) 이후 약 한 달간 경제·통상 관련 내용 포함 총 100개 이상 조치에 서명, 미국 중심 정책 추진□ (추진양상) 주로 경제 문제를 안보 이슈와 결합하여 국가별 또는 품목별 관세 조치 추진, 모든 국가 대상 상호 관세 추진 예고 등□ (영향전망) 정책의 방향 및 규모에 따라 특정 산업·품목별로 미국 전체 시장 수요 크기, 국별 교역규모 등에 영향이 있을 것으로 전망□ (대응방안) 미국의 조치 내용 및 시기 예측은 사실상 불가능하므로, 예상
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>산업·품목 <strong class="keyword">미국</strong> 신정부 정책 우리기업 기회요인 시행「<strong class="keyword">미국</strong> AI 분야 리더십 강화를 위한 장벽 제거」 ㅇ<strong class="keyword">미국</strong>우선주의 무역정책(대통령 각서, 10) 모든 산업 (참고) 미국 정부의 협상 5대 기준(안) ❶ 해당 국가가 <strong class="keyword">미국</strong>산 제품에 부과하는 관세 수준 ❸ 상대국의 정책으로 인해 발생하는 <strong class="keyword">미국</strong> 내 경제적 비용 (브라질) <strong class="keyword">미국</strong>은</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">보고서</span> <span class="underline">전체</span></p>
+                  <span class="date">게시일 : 2025-02-25</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">2022 <strong class="keyword">미국</strong> 진출전략<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  (<strong class="keyword">미국</strong> 비즈니스 환경분석)- 정치: 바이든 행정부, 지지율 하락하며 핵심정책 추진에 난항을 겪고 있음 - 경제: 2021년 상반기 견조한 성장세, 하반기 인플레이션 우려로 성장세 주춤 - 산업: 반도체･자동차･철강 등 핵심 산업의 제조시설을 자국 내로 유인하는 정책 강화 - 정책: 공급망 재편, 친환경, 인프라 투자 등 핵심 정책 추진(<strong class="keyword">미국</strong> 시장분석)- 코로나19에서 가장 빠르게 회복하며 소비 및 투자 증가 - 기업 친화적인 환경에서 혁신과 첨단기술을 가진 글로벌 기업이 성장을 견인 -
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>(America)을 강조하며 <strong class="keyword">미국</strong> 중심의 공급망 재편 추진 - 코로나19로 아시아 국가가 <strong class="keyword">미국</strong> 수출에 차질을 빚자 아시아 수입 의존도가 높은 <strong class="keyword">미국</strong> * <strong class="keyword">미국</strong>의 대아시아 수입 의존도는 반도체 50%, 자동차 20% 수준 ‘<strong class="keyword">미국</strong> 우선주의(America First)’ 정책이 동맹을 경시하고, <strong class="keyword">미국</strong>의 글로벌 리더십을 약화시켰다고 주장하며 글로벌 리더십 복원 강조  EU의 탄소국경세 도입이 본격화됨에 따라 <strong class="keyword">미국</strong>도 도입 추진 미국 정유 </p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">국가·지역정보</span> <span class="underline">진출전략</span></p>
+                  <span class="date">게시일 : 2021-12-31</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">2023 <strong class="keyword">미국</strong> 진출전략<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  Ⅰ 시장 평가 및 주요 이슈2’23년 주요 이슈 및 전망가11월 의회 중간선거 실시나고물가·고금리 시대를 맞이한 <strong class="keyword">미국</strong>다미-동맹국 중심의 안정적 공급망 구축 가속화라공급망 ESG 리스크 관리 강화마기후변화 관련 정책과 지원 확대에 따른 관련 산업 투자 확대바엔데믹 시대 근로·소비 방식의 변화Ⅱ 비즈니스 환경 분석Ⅲ 진출전략
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>- 총 36개 주(州)와 3개의 <strong class="keyword">미국</strong>령에서 주지사 선거 동시 개최 리쇼어링으로 <strong class="keyword">미국</strong> 내 제조기지 설립이 늘어나면서 수출 기업 반사이익 기대 - 노동 수급 문제와 자동화 가속화를 기회로 <strong class="keyword">미국</strong> 시장 진출 적극 모색 * 오클라호마州는 텍사스, 아이오와州에 이어 <strong class="keyword">미국</strong> 3대 풍력발전생산 지역 반도체 과학법 통과, <strong class="keyword">미국</strong> 내 반도체 부족현상 완화와 안정적 공급 전망 (무선통신기기) <strong class="keyword">미국</strong> 정부, 초고속 인터넷망 구축을 위한 대규</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">국가·지역정보</span> <span class="underline">진출전략</span></p>
+                  <span class="date">게시일 : 2022-12-28</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">2020 <strong class="keyword">미국</strong> 진출전략<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  목차 Ⅰ시장 평가 및 주요 이슈 ····························································································· 3 1개요 ······························································································································ 3 가시장 전망
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>※ 풍부한 셰일자원을 바탕으로 <strong class="keyword">미국</strong>이 에너지 순수출국으로 전환 - <strong class="keyword">미국</strong> 연준의 공개시장위원회(FOMC)는 9월 금리 인하 후 <strong class="keyword">미국</strong> 경제가트럼프 정부, <strong class="keyword">미국</strong>의 기술패권을 위한 대중 견제 정책 지속강화 ⚬2018년 <strong class="keyword">미국</strong> 의회는 2019 회계연도 국방수권법(NDAA 2018년 미국의 외국인 직접투자 규모는 전년 대비 8% 감소 - 유럽은 전통적으로 <strong class="keyword">미국</strong>의 제조업 분야에 투자를 집중해왔음 * <strong class="keyword">미국</strong>에서 건조돼 <strong class="keyword">미국</strong>미국 국적을 취</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">국가·지역정보</span> <span class="underline">진출전략</span></p>
+                  <span class="date">게시일 : 2020-02-03</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">2021 <strong class="keyword">미국</strong> 진출전략<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  목차 Ⅰ시장 평가 및 주요 이슈 ····························································································· 3 1개요 ······························································································································ 3 가시장 전망
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>⚪ <strong class="keyword">미국</strong> 경제회복은 코로나19 백신 개발과 <strong class="keyword">미국</strong> 경기부양책 이행에 따라 결정될 것 ㆍ <strong class="keyword">미국</strong> 공공의료 및 정부기관 구매력을 통한 <strong class="keyword">미국</strong> 생산 ⚪ <strong class="keyword">미국</strong>은 막강한 경제력과 규모로 세계 최대 소비시장의 자리 고수 * 한국은 <strong class="keyword">미국</strong>의 6위 수입국으로 <strong class="keyword">미국</strong> 수입시장에서 한국의 점유율은 3% 22개 기업이 월마트, 아마존, 엑손, 애플 등 <strong class="keyword">미국</strong> 기업임 - 중국, 멕시코, 캐나다가 <strong class="keyword">미국</strong> 전체 수입시장의 45%를 차지 - 유럽은 전통적으</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">국가·지역정보</span> <span class="underline">진출전략</span></p>
+                  <span class="date">게시일 : 2021-01-12</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">[<strong class="keyword">미국</strong>] 최근 <strong class="keyword">미국</strong> 경제동향과 3월 FOMC 주요 내용<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  ◈ 최근 <strong class="keyword">미국</strong> 경제는 고용 견조 및 물가상승세 완화 등으로 비교적 양호한 양상을 보였으나실리콘밸리은행(SVB) 파산(30) 사태 등에 따른 영향으로 유동성 위기 등을 경험◈ 美 연준은 3월 FOMC(Federal Open Market Committee) 정례회의 결과 정책금리를 25bp 인상하는베이비스텝을 시행하며 시장 예상 부합…불확실성 속 향후 행보에 주목※ 세부 내용은 유첨 보고서를 참고하시기 바랍니다끝
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>◈ 최근 <strong class="keyword">미국</strong> 경제는 고용 견조 및 물가상승세 완화 등으로 비교적 양호한 양상을 보였으나실리콘밸리은행(SVB) 파산(30) 사태 등에 따른 영향으로 유동성 위기 등을 경험◈ 美 연준은 3월 FOMC(Federal Open Market Committee) 정례회의 결과 정책금리를 25bp 인상하는베이비스텝을 시행하며 시장 예상 부합…불확실성 속 향후 행보에 주목※ 세부 내용은 유첨 보고서를 참고하시기 바랍니다끝</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">뉴스</span> <span class="underline">글로벌 이슈 모니터링</span></p>
+                  <p class="place">제공기관 : <span class="underline">뉴스무역관</span></p>
+                  <span class="date">게시일 : 2021-01-12</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">[<strong class="keyword">미국</strong>] <strong class="keyword">미국</strong> 중간선거(11) 결과와 시사점<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  ◈ 美 중간선거(11)에서 하원은 공화당이 다수당 유력, 상원에서는 양당간 초박빙접전 중공화당 영향력 확대시 향후 바이든 행정부 정책 추진 동력 약화 가능성- 40년만의 인플레이션 등 극심한 경기침체와 소비자 체감물가가 선거 핵심 쟁점으로 분석 ◈ ▲재정지출 및 세제 정책에 변화, ▲에너지 정책은 친환경에너지와 더불어 전통에너지, 수력 등 병행 추진, ▲IRA는 일부 시행령 유연화 가능성 공존 ◈ 자국 중심 산업정책 및 공급망정책 등은 초당적인 지지를 얻고 있는 만큼
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>◈ 美 중간선거(11)에서 하원은 공화당이 다수당 유력, 상원에서는 양당간 초박빙 접전 중공화당 영향력 확대시 향후 바이든 행정부 정책 추진 동력 약화 가능성 - 40년만의 인플레이션 등 극심한 경기침체와 소비자 체감물가가 선거 핵심 쟁점 으로 분석 ◈ ▲재정지출 및 세제 정책에 변화, ▲에너지 정책은 친환경에너지와 더불어 전통 에너지, 수력 등 병행 추진, ▲IRA는 일부 시행령 유연화 가능성 공존 ◈ 자국 중심 산업정책 및 공급망정책 등은 초당적인 지지를 얻고 있는 만큼 우리 기업 대응 필요 1선거 결과 □ (개요) ’221일(현지시간) 실시된 美 중간선거에서 하원은 공화당이 다수당, 상원은 양당간 초박빙 접전 중 * 상</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">국가·지역정보</span> <span class="underline">진출전략</span></p>
+                  <span class="date">게시일 : 2024-11-11</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">[<strong class="keyword">미국</strong>] 최근 <strong class="keyword">미국</strong> 경제동향 및 7월 FOMC 결정사항<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  ◈ 최근 [<strong class="keyword">미국</strong>] 경기는 소비자 물가 상승세 둔화,고용견조 등으로 소비심리가 개선되는 양상 한편, 물가상승세 둔화는 에너지가 하락에 따른 것으로, 향후 방향이 변화될 가능성도 상존◈ 연준(Fed)의 7월 FOMC 개최결과 정책금리를 예상대로 25bp 인상해 22년래 최고치인 5% 도달,향후 추가 금리 인상은 데이터 의존적(data dependent)으로 접근◈ 유럽(ECB), 영국(BOE), 스위스 등 선진 경제권들도 고물가 대응을 위해 금리 인상을 지속하며 최고 수준의 정책금리를 유지하고
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>- 1 - ◈최근[<strong class="keyword">미국</strong>]경기는소비자물가상승세둔화,고용견조등으로소비심리가개선되는양상 한편물가상승세둔화는에너지가하락에따른것으로향후방향이변화될가능성도상존 ◈연준(Fed)의7월FOMC개최결과정책금리를예상대로25bp인상해22년래최고치인5%도달후추가금리인상은데이터의존적(datadependent)으로접근할것 ◈유럽(ECB),영국(BOE),스위스등선진경제권들도고물가대응을위해금리인상을지속하</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">국가·지역정보</span> <span class="underline">진출전략</span></p>
+                  <span class="date">게시일 : 2023-07-28</span>
+                </div>
+              </div>
+            </div>
+            <div class="total_search_list">
+              <div class="item">
+                <div class="title">
+                  <a href="javascript:void(0);" target="_blank" rel="noopener noreferrer">사례로 보는 <strong class="keyword">미국</strong> 공급망 재편 동향<span class="sr-only">(새창 열림)</span></a>
+                </div>
+                <div class="txt">
+                  ㅁ 국가안보, 팬데믹, 지정학적 리스크가 쏘아올린 <strong class="keyword">미국</strong> 내 공급망 재편 ㅇ [국가안보] 확장된 국가안보 개념을 기반으로 美 중심의 글로벌 공급망 재편 활성화 - 국제사회의 전통적인 안보 개념이 경제, 에너지, 기후 등을 아우르는 포괄적인 개념으로 확대 * 팬데믹, 공급망 대란 등을 기점으로 국가안보 위협 요소가 기존의 전쟁, 테러 등에서 감염병, 자원 고갈, 기후변화 등으로 다변화 - <strong class="keyword">미국</strong>의 국가안보 기반 공급망 재편 기조는 크게 두 갈래로 구분: ➊잠재 우려국 위협요인 사전 ...
+                </div>
+                <div class="preview">
+                  <i class="ico_doc">
+                    <span class="sr-only">문서 아이콘</span>
+                  </i>
+                  <p>· <strong class="keyword">미국</strong> 내 반도체 제조시설 건설을 위한 인센티브 및 보조금 제공 · <strong class="keyword">미국</strong>의 무역과 투자에 악영향을 미치는 불공정 무역행위를 · 특정물품의 수입으로 <strong class="keyword">미국</strong> 기업이 심각한 피해를 입었거나 그 · 국가안보를 사유로 중국의 <strong class="keyword">미국</strong> 기업 또는 자산 인수 거부 · <strong class="keyword">미국</strong> 내 첨단기술의 중국 등 해외 우려국 유출 제한을 위해 · <strong class="keyword">미국</strong> 내 상장기업 대상 기후 관련 정보 공시 의무 부과 단체 혹은 기업이 생산한 모든 제품 <strong class="keyword">미국</strong> 수입 전면</p>
+                </div>
+                <div class="etc">
+                  <p class="indx">출처 : <span class="underline">보고서</span> <span class="underline">전체</span></p>
+                  <span class="date">게시일 : 2024-07-04</span>
+                </div>
+              </div>
+            </div>
+            </div>
+            <!-- //#searchResults -->
+            <div class="pagination">
+              <div class="num_paging">
+                <span>Page 1/6603</span>
+              </div>
+              <button type="button" class="btn_first" onclick="fn_linkPage(1);" title="첫 페이지로 이동">
+                <span>처음</span>
+              </button> 
+              <button type="button" class="btn_prev" onclick="fn_linkPage(1);" title="이전 5개 목록 페이지로 이동">
+                <span>이전</span>
+              </button> 
+              <ul class="paging">
+                <li><button type="button" class="on" title="선택됨">1</button></li> 
+                <li><button type="button" title="2번 페이지로 이동">2</button></li> 
+                <li><button type="button" title="3번 페이지로 이동">3</button></li> 
+                <li><button type="button" title="4번 페이지로 이동">4</button></li> 
+                <li><button type="button" title="5번 페이지로 이동">5</button></li> 
+              </ul>
+              <button type="button" class="btn_next" title="다음 5개 목록 페이지로 이동">
+                <span>다음</span>
+              </button> 
+              <button type="button" class="btn_end" title="마지막 페이지로 이동">
+                <span>끝</span>
+              </button> 
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- 상세 검색 팝업 (탭 최초 포커스: 닫기 X) -->
+  <div class="detailSch_area" id="detailSch_area" role="dialog" aria-modal="true" aria-labelledby="detailSchTitle">
+    <button type="button" id="detailSearchClose" class="btn_close" aria-label="상세검색 닫기"></button>
+    <div class="search_opt_box">
+      <div class="search_opt_wrap">
+        <form id="detailSearchForm" method="get">
+          <fieldset>
+          <legend id="detailSchTitle" class="search_tit"><span>상세검색</span></legend>
+            <div class="search_opt">
+              <ul>
+                <!-- 검색범위 -->
+                <li class="list list01">
+                  <p class="title">검색범위</p>
+                  <div class="opt">
+                    <ul class="radioNcheck">
+                      <li>
+                        <span class="chkbx">
+                          <input type="checkbox" id="searchOpt1" name="searchOpt1" value="all">
+                          <label for="searchOpt1">전체</label>
+                        </span>
+                      </li>
+                      <li>
+                        <span class="chkbx">
+                          <input type="checkbox" id="searchOpt2" name="searchOpt2" value="title">
+                          <label for="searchOpt2">제목</label>
+                        </span>
+                      </li>
+                      <li>
+                        <span class="chkbx">
+                          <input type="checkbox" id="searchOpt3" name="searchOpt3" value="content">
+                          <label for="searchOpt3">본문</label>
+                        </span>
+                      </li>
+                      <li>
+                        <span class="chkbx">
+                          <input type="checkbox" id="searchOpt4" name="searchOpt4" value="file">
+                          <label for="searchOpt4">첨부</label>
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <!-- 검색어 -->
+                <li class="list list02">
+                  <p class="title">검색어</p>
+                  <div class="opt">
+                    <div class="w_schWord">
+                      <label for="pSearchMatchWord" class="sr-only">정확히 일치하는 단어/문장</label>
+                      <input type="text" class="inp_t" placeholder="정확히 일치하는 단어/문장을 입력하세요" name="pSearchMatchWord" value="" id="pSearchMatchWord">
+                      <label for="pSearchContainWord" class="sr-only">반드시 포함하는 단어</label>
+                      <input type="text" class="inp_t" placeholder="반드시 포함하는 단어를 입력하세요" name="pSearchContainWord" value="" id="pSearchContainWord">
+                      <label for="pSearchExcludeWord" class="sr-only">제외하는 단어</label>
+                      <input type="text" class="inp_t" placeholder="제외하는 단어를 입력하세요" name="pSearchExcludeWord" value="" id="pSearchExcludeWord">
+                    </div>
+                    <p class="guide_txt">※ 여러 단어를 입력 할 경우 쉼표(,)로 구분해 주세요.</p>
+                  </div>
+                </li>
+                <!-- 지역/국가 : 컨트롤 3개를 fieldset으로 묶고 각각 라벨 연결 -->
+                <li class="list list03">
+                  <p class="title">지역/국가</p>
+                  <div class="opt">
+                    <div class="w_schNation">
+                      <label for="pSearchUntyCnttCode" class="sr-only">지역 선택</label>
+                      <select name="pSearchUntyCnttCode" id="pSearchUntyCnttCode" class="inp_s">
+                        <option value="" selected="selected">지역전체</option>
+                        <option value="01">아시아</option>
+                        <option value="02">중동</option>
+                        <option value="03">유럽</option>
+                        <option value="04">북미</option>
+                        <option value="05">중남미</option>
+                        <option value="06">아프리카</option>
+                        <option value="07">대양주</option>
+                        <option value="91">KOTRA 본사</option>
+                        <option value="98">전세계</option>
+                      </select>
+                      <label for="pSearchUnNatCode" class="sr-only">국가 선택</label>
+                      <select name="pSearchUnNatCode" id="pSearchUnNatCode" class="inp_s">
+                        <option value="" selected="selected">국가전체</option>
+                        <option value="9410">KOTRA 본사</option>
+                        <option value="288">가나</option>
+                        <option value="266">가봉</option>
+                        <option value="320">과테말라</option>
+                        <option value="300">그리스</option>
+                        <option value="516">나미비아</option>
+                        <option value="566">나이지리아</option>
+                        <option value="728">남수단</option>
+                        <option value="710">남아프리카공화국</option>
+                        <option value="528">네덜란드</option>
+                        <option value="579">노르웨이</option>
+                        <option value="554">뉴질랜드</option>
+                        <option value="558">니카라과</option>
+                        <option value="158">대만</option>
+                        <option value="208">덴마크</option>
+                        <option value="214">도미니카공화국</option>
+                        <option value="276">독일</option>
+                        <option value="418">라오스</option>
+                        <option value="643">러시아연방</option>
+                        <option value="422">레바논</option>
+                        <option value="426">레소토</option>
+                        <option value="642">루마니아</option>
+                        <option value="646">르완다</option>
+                        <option value="434">리비아</option>
+                        <option value="440">리투아니아</option>
+                        <option value="450">마다가스카르</option>
+                        <option value="446">마카오</option>
+                        <option value="807">마케도니아</option>
+                        <option value="454">말라위</option>
+                        <option value="458">말레이시아</option>
+                        <option value="484">멕시코</option>
+                        <option value="504">모로코</option>
+                        <option value="480">모리셔스</option>
+                        <option value="508">모잠비크</option>
+                        <option value="499">몬테네그로</option>
+                        <option value="470">몰타</option>
+                        <option value="496">몽골</option>
+                        <option value="842">미국</option>
+                        <option value="104">미얀마</option>
+                        <option value="48">바레인</option>
+                        <option value="50">방글라데시</option>
+                        <option value="60">버뮤다</option>
+                        <option value="862">베네수엘라</option>
+                        <option value="704">베트남</option>
+                        <option value="56">벨기에</option>
+                        <option value="112">벨라루스</option>
+                        <option value="70">보스니아 헤르체고비나</option>
+                        <option value="72">보츠와나</option>
+                        <option value="68">볼리비아</option>
+                        <option value="108">부룬디</option>
+                        <option value="854">부르키나파소</option>
+                        <option value="408">북한</option>
+                        <option value="100">불가리아</option>
+                        <option value="76">브라질</option>
+                        <option value="682">사우디아라비아</option>
+                        <option value="686">세네갈</option>
+                        <option value="688">세르비아</option>
+                        <option value="690">세이셸</option>
+                        <option value="729">수단</option>
+                        <option value="144">스리랑카</option>
+                        <option value="752">스웨덴</option>
+                        <option value="757">스위스</option>
+                        <option value="724">스페인</option>
+                        <option value="703">슬로바키아</option>
+                        <option value="705">슬로베니아</option>
+                        <option value="760">시리아</option>
+                        <option value="702">싱가포르</option>
+                        <option value="784">아랍에미리트</option>
+                        <option value="51">아르메니아</option>
+                        <option value="32">아르헨티나</option>
+                        <option value="332">아이티</option>
+                        <option value="372">아일랜드</option>
+                        <option value="31">아제르바이잔</option>
+                        <option value="8">알바니아</option>
+                        <option value="12">알제리</option>
+                        <option value="24">앙골라</option>
+                        <option value="233">에스토니아</option>
+                        <option value="218">에콰도르</option>
+                        <option value="231">에티오피아</option>
+                        <option value="222">엘살바도르</option>
+                        <option value="826">영국</option>
+                        <option value="887">예멘</option>
+                        <option value="512">오만</option>
+                        <option value="40">오스트리아</option>
+                        <option value="340">온두라스</option>
+                        <option value="400">요르단</option>
+                        <option value="800">우간다</option>
+                        <option value="858">우루과이</option>
+                        <option value="860">우즈베키스탄</option>
+                        <option value="804">우크라이나</option>
+                        <option value="368">이라크</option>
+                        <option value="364">이란</option>
+                        <option value="376">이스라엘</option>
+                        <option value="818">이집트</option>
+                        <option value="381">이탈리아</option>
+                        <option value="699">인도</option>
+                        <option value="360">인도네시아</option>
+                        <option value="392">일본</option>
+                        <option value="388">자메이카</option>
+                        <option value="894">잠비아</option>
+                        <option value="0">전세계</option>
+                        <option value="268">조지아</option>
+                        <option value="156">중국</option>
+                        <option value="262">지부티</option>
+                        <option value="716">짐바브웨</option>
+                        <option value="203">체코</option>
+                        <option value="152">칠레</option>
+                        <option value="120">카메룬</option>
+                        <option value="398">카자흐스탄</option>
+                        <option value="634">카타르</option>
+                        <option value="116">캄보디아</option>
+                        <option value="124">캐나다</option>
+                        <option value="404">케냐</option>
+                        <option value="174">코모로</option>
+                        <option value="188">코스타리카</option>
+                        <option value="384">코트디부아르</option>
+                        <option value="170">콜롬비아</option>
+                        <option value="180">콩고민주공화국</option>
+                        <option value="192">쿠바</option>
+                        <option value="414">쿠웨이트</option>
+                        <option value="191">크로아티아</option>
+                        <option value="417">키르기스스탄</option>
+                        <option value="196">키프로스</option>
+                        <option value="762">타지키스탄</option>
+                        <option value="834">탄자니아</option>
+                        <option value="764">태국</option>
+                        <option value="788">튀니지</option>
+                        <option value="792">튀르키예</option>
+                        <option value="780">트리니다드토바고</option>
+                        <option value="591">파나마</option>
+                        <option value="600">파라과이</option>
+                        <option value="586">파키스탄</option>
+                        <option value="604">페루</option>
+                        <option value="620">포르투갈</option>
+                        <option value="616">폴란드</option>
+                        <option value="251">프랑스</option>
+                        <option value="242">피지</option>
+                        <option value="246">핀란드</option>
+                        <option value="608">필리핀</option>
+                        <option value="410">한국</option>
+                        <option value="348">헝가리</option>
+                        <option value="36">호주</option>
+                        <option value="344">홍콩</option>
+                      </select>
+                      <label for="pSearchKbcCode" class="sr-only">무역관 선택</label>
+                      <select name="pSearchKbcCode" id="pSearchKbcCode" class="inp_s">
+                        <option value="" selected="selected">무역관전체</option>
+                        <option value="1039405">과테말라무역관</option>
+                        <option value="1039128">광저우무역관</option>
+                        <option value="1039120">나고야무역관</option>
+                        <option value="1039610">나이로비무역관</option>
+                        <option value="1039141">난징무역관</option>
+                        <option value="1039533">노보시비르스크무역관</option>
+                        <option value="1039110">뉴델리무역관</option>
+                        <option value="1039308">뉴욕무역관</option>
+                        <option value="1039208">다낭무역관</option>
+                        <option value="1039612">다레살람무역관</option>
+                        <option value="1039127">다롄무역관</option>
+                        <option value="1039103">다카무역관</option>
+                        <option value="1039303">달라스무역관</option>
+                        <option value="1039116">도쿄무역관</option>
+                        <option value="1039717">도하무역관</option>
+                        <option value="1039707">두바이무역관</option>
+                        <option value="1039304">디트로이트무역관</option>
+                        <option value="1039607">라고스무역관</option>
+                        <option value="1039512">런던무역관</option>
+                        <option value="1039305">로스앤젤레스무역관</option>
+                        <option value="1039408">리마무역관</option>
+                        <option value="1039511">리스본무역관</option>
+                        <option value="1039708">리야드무역관</option>
+                        <option value="1039109">마닐라무역관</option>
+                        <option value="1039513">마드리드무역관</option>
+                        <option value="1039613">마푸투무역관</option>
+                        <option value="1039410">멕시코시티무역관</option>
+                        <option value="1039202">멜버른무역관</option>
+                        <option value="1039526">모스크바무역관</option>
+                        <option value="1039419">몬테레이무역관</option>
+                        <option value="1039712">무스카트무역관</option>
+                        <option value="1039139">뭄바이무역관</option>
+                        <option value="1039516">뮌헨무역관</option>
+                        <option value="1039562">민스크무역관</option>
+                        <option value="1039515">밀라노무역관</option>
+                        <option value="1039702">바그다드무역관</option>
+                        <option value="1039528">바르샤바무역관</option>
+                        <option value="1039541">바쿠무역관</option>
+                        <option value="1039101">방콕무역관</option>
+                        <option value="1039313">밴쿠버무역관</option>
+                        <option value="1039540">베오그라드무역관</option>
+                        <option value="1039124">베이징무역관</option>
+                        <option value="1039207">벵갈루루무역관</option>
+                        <option value="1039402">보고타무역관</option>
+                        <option value="1030000">본사</option>
+                        <option value="1039524">부다페스트무역관</option>
+                        <option value="1039403">부에노스아이레스무역관</option>
+                        <option value="1039531">부쿠레슈티무역관</option>
+                        <option value="1039542">브라티슬라바무역관</option>
+                        <option value="1039503">브뤼셀무역관</option>
+                        <option value="1039532">블라디보스톡무역관</option>
+                        <option value="1039206">비엔티안무역관</option>
+                        <option value="1039520">빈무역관</option>
+                        <option value="1039421">산토도밍고무역관</option>
+                        <option value="1039417">산티아고무역관</option>
+                        <option value="1039561">상트페테르부르크무역관</option>
+                        <option value="1039418">상파울루무역관</option>
+                        <option value="1039126">상하이무역관</option>
+                        <option value="1039129">샤먼무역관</option>
+                        <option value="1039140">선양무역관</option>
+                        <option value="1039149">선전무역관</option>
+                        <option value="1039527">소피아무역관</option>
+                        <option value="1039123">수라바야무역관</option>
+                        <option value="1039519">스톡홀름무역관</option>
+                        <option value="1039203">시드니무역관</option>
+                        <option value="1039138">시안무역관</option>
+                        <option value="1039302">시카고무역관</option>
+                        <option value="1039310">실리콘밸리무역관</option>
+                        <option value="1039114">싱가포르무역관</option>
+                        <option value="1039603">아디스아바바무역관</option>
+                        <option value="1039425">아바나무역관</option>
+                        <option value="1039619">아비장무역관</option>
+                        <option value="1039401">아순시온무역관</option>
+                        <option value="1039602">아크라무역관</option>
+                        <option value="1039502">아테네무역관</option>
+                        <option value="1039539">알마티무역관</option>
+                        <option value="1039615">알제무역관</option>
+                        <option value="1039782">암다바드무역관</option>
+                        <option value="1039701">암만무역관</option>
+                        <option value="1039501">암스테르담무역관</option>
+                        <option value="1039301">애틀랜타무역관</option>
+                        <option value="1039112">양곤무역관</option>
+                        <option value="1039111">오사카무역관</option>
+                        <option value="1039201">오클랜드무역관</option>
+                        <option value="1039611">요하네스버그무역관</option>
+                        <option value="1039134">우한무역관</option>
+                        <option value="1039147">울란바타르무역관</option>
+                        <option value="1039314">워싱턴DC무역관</option>
+                        <option value="1039510">이스탄불무역관</option>
+                        <option value="1039535">자그레브무역관</option>
+                        <option value="1039106">자카르타무역관</option>
+                        <option value="1039145">정저우무역관</option>
+                        <option value="1039143">창사무역관</option>
+                        <option value="1039137">창춘무역관</option>
+                        <option value="1039130">청두무역관</option>
+                        <option value="1039131">첸나이무역관</option>
+                        <option value="1039142">충칭무역관</option>
+                        <option value="1039522">취리히무역관</option>
+                        <option value="1039135">칭다오무역관</option>
+                        <option value="1039107">카라치무역관</option>
+                        <option value="1039713">카르툼무역관</option>
+                        <option value="1039705">카사블랑카무역관</option>
+                        <option value="1039704">카이로무역관</option>
+                        <option value="1039504">코펜하겐무역관</option>
+                        <option value="1039102">콜롬보무역관</option>
+                        <option value="1039251">콜카타무역관</option>
+                        <option value="1039108">쿠알라룸푸르무역관</option>
+                        <option value="1039710">쿠웨이트무역관</option>
+                        <option value="1039538">키이우무역관</option>
+                        <option value="1039414">키토무역관</option>
+                        <option value="1039534">타슈켄트무역관</option>
+                        <option value="1039115">타이베이무역관</option>
+                        <option value="1039714">테헤란무역관</option>
+                        <option value="1039719">텔아비브무역관</option>
+                        <option value="1039148">톈진무역관</option>
+                        <option value="1039312">토론토무역관</option>
+                        <option value="1039588">트빌리시무역관</option>
+                        <option value="1039412">파나마무역관</option>
+                        <option value="1039518">파리무역관</option>
+                        <option value="1039133">프놈펜무역관</option>
+                        <option value="1039529">프라하무역관</option>
+                        <option value="1039506">프랑크푸르트무역관</option>
+                        <option value="1039132">하노이무역관</option>
+                        <option value="1039151">하얼빈무역관</option>
+                        <option value="1039508">함부르크무역관</option>
+                        <option value="1039146">항저우무역관</option>
+                        <option value="1039509">헬싱키무역관</option>
+                        <option value="1039122">호치민무역관</option>
+                        <option value="1039105">홍콩무역관</option>
+                        <option value="1039104">후쿠오카무역관</option>
+                      </select>
+                    </div>
+                  </div>
+                </li>
+                <!-- 게시일 : fieldset으로 묶고 시작일/종료일 라벨 연결, 도움말 버튼 상태 명시 -->
+                <li class="list list04">
+                  <p class="title">게시일</p>
+                  <button type="button" class="ico_guide" aria-label="게시일 안내" aria-expanded="false" aria-controls="dateGuide">?</button>
+                  <div class="guide_s" id="dateGuide" hidden>
+                    해당 콘텐츠가 해드림에 수집(등록)된 날짜로, <br>
+                    실제 자료제공기관에서 정보를 생성한 <br>
+                    일자와는 차이가 있을 수 있습니다.
+                  </div>
+                  <div class="opt">
+                    <div class="schDate">
+                      <label for="pStartDt" class="sr-only">게시일 시작일자</label>
+                      <input type="text" id="pStartDt" class="inp_t date-picker-control date-picker-dateval" aria-describedby="dateFormatGuide" name="pStartDt" placeholder="yyyy/mm/dd" value="">
+                      <button type="button" id="fd-but-pStartDt" class="date-picker-control" title="시작일 달력 보기">
+                        <span aria-hidden="true"> </span>
+                        <span class="fd-screen-reader sr-only">시작일 달력 보기</span>
+                      </button>
+                      <span aria-hidden="true" class="etc">~</span>
+                      <label for="pEndDt" class="sr-only">게시일 종료일자</label>
+                      <input type="text" class="inp_t" id="pEndDt" aria-describedby="dateFormatGuide" name="pEndDt" placeholder="yyyy/mm/dd" value="">
+                      <button type="button" class="date-picker-control" title="종료일 달력 보기" id="fd-but-pEndDt">
+                        <span aria-hidden="true"> </span>
+                        <span class="fd-screen-reader sr-only">종료일 달력 보기</span>
+                      </button>
+                    </div>
+                    <p id="dateFormatGuide" class="sr-only">날짜는 연도 4자리/월 2자리/일 2자리로 입력하세요. 예: 2026/10/27.</p>
+                    <div class="btn-line">
+                      <button type="button" class="btnC" data-source="D">1일</button>
+                      <button type="button" class="btnC" data-source="W">1주</button>
+                      <button type="button" class="btnC" data-source="M">1개월</button>
+                      <button type="button" class="btnC" data-source="H">6개월</button>
+                      <button type="button" class="btnC" data-source="Y">1년</button>
+                      <button type="button" class="btnC" data-source="N">해제</button>
+                    </div>
+                  </div>
+                </li>
+                <!-- HS CODE -->
+                <li class="list list05">
+                  <p class="title">HS CODE</p>
+                  <label for="pSearchHsCode" class="sr-only">HS CODE</label>
+                  <div class="opt">
+                    <input type="text" id="pSearchHsCode" class="inp_t hscdPop" name="pSearchHsCode" value="">
+                    <label for="pSearchHsCodeNm" class="sr-only">품목명</label>
+                    <input type="text" id="pSearchHsCodeNm" class="inp_t hscdPop" name="pSearchHsCodeNm" value="">
+                    <button type="button" class="btnC Gray hscdPop">찾기</button>
+                  </div>
+                </li>
+                <!-- 산업분류 : 라벨 연결 -->
+                <li class="list list06">
+                  <div class="optGrp">
+                    <label for="pSearchIndustCode" class="title">산업분류</label>
+                    <div class="opt">
+                      <select name="pSearchIndustCode" id="pSearchIndustCode" class="inp_s">
+                        <option value="" selected="selected">산업분류전체</option>
+                        <option value="I001193">농림수산식품</option>
+                        <option value="I001195">광물/에너지</option>
+                        <option value="I001212">화학</option>
+                        <option value="I001197">섬유/패션</option>
+                        <option value="I001198">생활소비재</option>
+                        <option value="I001201">철강/금속</option>
+                        <option value="I001199">기계류</option>
+                        <option value="I001200">자동차/수송기기</option>
+                        <option value="I001202">전자/전기</option>
+                        <option value="I001206">의료바이오</option>
+                        <option value="I001203">환경</option>
+                        <option value="I001204">건설/인프라/플랜트</option>
+                        <option value="I001208">유통/물류</option>
+                        <option value="I001205">IT</option>
+                        <option value="I001207">문화콘텐츠</option>
+                        <option value="I001209">금융</option>
+                        <option value="I001210">관광/교육/서비스</option>
+                        <option value="I001211">기타</option>
+                        <option value="I001307">산업일반</option>
+                        <option value="I001213">그리드(전력망·기자재)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="optGrp">
+                    <label for="pSearchPrtyCode" class="title">자료제공기관</label>
+                    <div class="opt">
+                      <select name="pSearchPrtyCode" id="pSearchPrtyCode" class="inp_s">
+                        <option value="" selected="selected">기관전체</option>
+                        <option value="XA105">공정거래위원회</option>
+                        <option value="XA008">국제금융센터</option>
+                        <option value="XA027">대한상공회의소</option>
+                        <option value="XA048">산업연구원</option>
+                        <option value="XA028">산업은행</option>
+                        <option value="XA026">우리금융경영연구소</option>
+                        <option value="XA101">한국관광공사</option>
+                        <option value="XA016">한국산업기술진흥원</option>
+                        <option value="XA006">한국수출입은행</option>
+                      </select>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <div class="btn">
+                <button type="button" class="btnC btn_reset">조건 초기화</button>
+                <button type="submit" class="btnC btn_search" id="detailSearchBtn">검색</button>
+              </div>
+              <button type="button" class="btn_help" aria-expanded="false" aria-haspopup="dialog">도움말</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 검색 도움말 팝업 (탭 최초 포커스: 닫기 X) -->
+  <div class="schHelp_area" role="dialog" aria-modal="true" >
+    <button type="button" class="btn_close btn_help_close" id="helpCloseBtn" aria-label="검색 도움말 닫기">
+      <span>닫기</span>
+    </button>
+    <strong class="search_tit">검색 도움말</strong>
+    <div class="help_cont">
+      <ul class="list_dotBlack">
+        <li>상세검색 및 검색 연산자를 활용하면 더 정확한 검색결과를 얻을 수 있습니다.</li>
+        <li>여러 개의 단어를 입력하실 때는 쉼표(,)로 구분해서 입력하세요.</li>
+      </ul>
+      <div class="guide">
+        <p class="guide_tit">1. 상세검색 활용</p>
+        <div class="guide_box">
+          <p class="box_tit">정확히 일치하는 단어/문장이 변형없이 입력된 순서대로 정확하게 일치하는 콘텐츠 검색</p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">4차 산업혁명</p>
+            <p class="ex_txt">‘4차산업혁명’ 문구가 정확히 포함된 콘텐츠 검색 (띄어쓰기 포함)</p>
+          </div>
+        </div>
+        <div class="guide_box">
+          <p class="box_tit">반드시 포함하는 단어 : 입력한 단어를 모두 포합하는 콘텐츠 검색</p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">빅데이터</p>
+            <p class="ex_txt">입력한 검색어와 ‘빅데이터’가 모두 포함된 콘텐츠</p>
+          </div>
+        </div>
+        <div class="guide_box">
+          <p class="box_tit">
+            제외하는 단어 : 입력한 단어가 포함된 콘텐츠를 검색결과에서 제외 <span class="txt_gray">
+              * ‘제외하는 단어’ 조건 사용 시 메인 검색창에 검색어 입력 필수 <br> 
+              (메인 검색창에 검색어 미 입력 시 제외하는 단어 입력 불가)
+            </span>
+          </p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">입력한 검색어 : 4차산업혁명, 제외하는 단어 : 빅데이터</p>
+            <p class="ex_txt">‘4차산업혁명’이 포함된 콘텐츠 중 ‘빅데이터’가 포함된 콘텐츠는 제외하고 안내</p>
+          </div>
+        </div>
+      </div>
+      <div class="guide">
+        <p class="guide_tit">2. 검색연산자 활용법</p>
+        <p class="guide_txt">검색 연산자 (AND, OR, NOT)는 대문자로 입력해야 합니다.</p>
+        <div class="guide_box">
+          <p class="box_tit">여러 단어 중 1개 이상 포함 : 각 검색어사이에
+            ‘OR’입력</p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">인공지능 OR 빅데이터</p>
+            <p class="ex_txt">‘인공지능’, ‘빅데이터’가 모두 포함되거나 둘 중 1개의 단어가 포함된 콘텐츠 검색</p>
+          </div>
+        </div>
+        <div class="guide_box">
+          <p class="box_tit">정확히 일치하는 단어 :단어/문구를 큰따옴표(””)를 사용해 작성</p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">“4차 산업혁명”</p>
+            <p class="ex_txt">“4차 산업혁명” 문구가 정확히 포함된 콘텐츠 검색 (띄어쓰기 포함)</p>
+          </div>
+        </div>
+        <div class="guide_box">
+          <p class="box_tit">특정단어 제외 : 제외하고자 하는 단어 앞에 ‘NOT’ 입력</p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">인공지능 NOT 빅데이터</p>
+            <p class="ex_txt">“인공지능” 이 포함된 콘텐츠 중 “빅데이터”가 포함된 콘텐츠를 제외하고 결과안내</p>
+          </div>
+        </div>
+        <div class="guide_box">
+          <p class="box_tit">활용예제</p>
+          <div class="exArea">
+            <span class="ex">ex</span>
+            <p class="ex_tit">“4차 산업혁명” AND (인공지능 OR 사물인터넷) NOT 빅데이터</p>
+            <p class="ex_txt">
+              띄어쓰기를 포함해 ‘4차 산업혁명’이란 문구가 완전하게 포함된 콘텐츠 중 <br>
+              “인공지능” 또는 “사물인터넷”이 포함되면서 “빅데이터”는 포함하지 않는 자료
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 인기검색어 통계 팝업 (탭 최초 포커스: 창닫기 X) -->
+  <div class="pop_iframe" role="dialog" aria-modal="true" >
+			<div class="pop_wrap">
+				<!-- 팝업은 상하좌우 중앙정렬 / 일반 window 팝업에 사용할거면 제거 -->
+				<div class="popBody">
+					<!-- popup layer(일반) -->
+					<section id="pop_kockDream" class="popLayout popLayer">
+            <button type="button" class="btn_popClose" data-pop-close aria-label="창닫기">창닫기</button>
+						<h2 class="popTit">인기검색어 통계</h2>
+						<div class="popConts">
+							<!-- 팝업 내용 입력-->
+							<div class="popInner limit">
+								<!-- 인기검색어통계 팝업 콘텐츠 부분 start -->
+								<div class="pop_favorite_search">
+									<div class="sel_line">
+										<select id="pSiteNo" class="inp_s select01" name="pSiteNo" title="사이트를 선택하세요">
+											<option value="2" selected="selected">해외경제정보드림</option>
+											<option value="3">해외시장뉴스</option>
+										</select>
+										<select id="searchPeriod" class="inp_s select02" name="viewCnt" title="페이지 단위">				
+											<option value="D" selected="selected">일간</option>															
+											<option value="W">주간</option>
+											<option value="M">월간</option>
+										</select>
+									</div>
+									<div class="favorite_slide_wrap" id="favoriteKeywordsArea">
+                    <div class="favoriteSliderTabD">
+                      <button type="button" class="swiper-button-prev favorite-slider-arrow" aria-label="이전 슬라이드">이전 슬라이드</button>
+                      <div id="favoriteSliderTabD" class="swiper favoriteSlider" aria-roledescription="carousel" aria-label="일간 인기검색어 통계">
+                        <div class="swiper-wrapper favorite_list_slider">
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.11.01 (일)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">태국 리빙 시장</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">태국 리빙</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">대금결제</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">디지털 트랜스포메이션</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">바이어신용조회</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">뷰티</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">삼양식품</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">아모레퍼시픽</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.31 (토)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">국내복귀지원팀</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">비관세</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">FTA주요내용</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">TBT협정</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">국내절차</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">국제출원</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">대책 ㅇ 리커창 총리</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">무역</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.30 (금)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">210690</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">미국 gdp</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">210390</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">독일 화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">마약</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">인도 진출 한국기업 2026</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">조미료</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.29 (목)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">화장품 PET 동향</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">보일러</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">화장품 플라스틱 용기</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">소비 트렌드</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">에콰도르</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">싱가포르 화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">태국 화장품</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.28 (수)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">1905.90</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">요르단 </span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">독일 주얼리 제품</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">멕시코 소득세</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">세탁세제</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">중국</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.27 (화)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">일본 의류</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">베트남 뷰티</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">일본</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">러시아 수출 상위 5개국</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">러시아 세율</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">일본 주방용품 시장동향</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">3304.99</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.26 (월)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">3304.99</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">우한</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">일본</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">2026년 수출 동향</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">관세 필리핀</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">기초화장품 </span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.25 (일)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">百家号</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">인도 자동차</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">KOTRA 워싱턴 경제통상 브리핑</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">독일 전동칫솔</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">선케어</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">지위 8.12</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">건강기능식품</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.24 (토)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">전동칫솔</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">EU</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">WTO TBT협정</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">레이저</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">FTA TBT협정</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">물류</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">FTA</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.23 (금)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">뷰티</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">스마트 시티</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">우즈베키스탄</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">FTA</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">무역관</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">수출통관절차</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">지능형 교통</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.22 (목)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">멕시코</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">공급망 재편</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">완구시장</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">카자흐</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">    </span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">330499</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">CONSULTORIA </span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">www.mobicom.mn</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.21 (수)</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">루마니아</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">중국 의류</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">캐릭터</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">해외특허출원 PCT </span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">INCOTERMS</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">MnA지원</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">TBT협정</span>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" class="swiper-button-next favorite-slider-arrow" aria-label="다음 슬라이드">다음 슬라이드</button>
+                      <div class="PageIndex">
+                        <div class="swiper-pagination" role="tablist" aria-label="슬라이드 페이지"></div>
+                      </div>
+                    </div>
+                    <div class="favoriteSliderTabW">
+                      <button type="button" class="swiper-button-prev favorite-slider-arrow" aria-label="이전 슬라이드">이전 슬라이드</button>
+                      <div id="favoriteSliderTabW" class="swiper favoriteSlider" aria-roledescription="carousel" aria-label="주간 인기검색어 통계">
+                        <div class="swiper-wrapper favorite_list_slider mySwiper">
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.26 주간</p>
+                              <p class="date_small">2026-10-26 ~ 2026-11-01</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">3304.99</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">일본</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">화장품 PET 동향</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">일본 의류</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">210690</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.19 주간</p>
+                              <p class="date_small">2026-10-19 ~ 2026-10-25</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">김스낵 미국</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">2008.99</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">한국 김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">김스낵 베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">www.supplychaindive.com</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">수출통관절차</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">200899</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.12 주간</p>
+                              <p class="date_small">2026-10-12 ~ 2026-10-18</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">김스낵 미국</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">한국 김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">2008.99</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">품목사전심사</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">화장품협회</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">국제무역</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">국제무역통계</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">수출통관절차</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10.05 주간</p>
+                              <p class="date_small">2026-10-05 ~ 2026-10-11</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">무역</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">해외투자</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">외환거래</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">바이어신용조회</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">수출통관</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">일본</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">무역클레임</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">해외절차</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">활용절차</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.09.28 주간</p>
+                              <p class="date_small">2026-09-28 ~ 2026-10-04</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">커피</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">시장동향</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">중국 화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">인도 식품</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">ESS</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">WTO TBT협정</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">통상규제</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">중국 시장동향</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">우즈베키스탄</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">FTA주요내용</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.09.21 주간</p>
+                              <p class="date_small">2026-09-21 ~ 2026-09-27</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">타이베이</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">타이완</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">Taipei</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">대만 타이베이</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">철강 232</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">홍콩</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">가격과 판매량</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">중화민국</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">홍콩 화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">대금</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.09.14 주간</p>
+                              <p class="date_small">2026-09-14 ~ 2026-09-20</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중남미</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">클러치</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">트럼프 관세</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">해외투자</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">INCOTERMS</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">텅스텐</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">트럼프 한국 관세</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">일본 경제통상브리핑</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">해외직접투자신고</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.09.07 주간</p>
+                              <p class="date_small">2026-09-07 ~ 2026-09-13</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">2026 해외출장</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">인도 </span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">싱가포르 사기</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">남미 화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">관세</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">멕시코 식품 동향</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">인도 항공유</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">수출통관</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">네팔</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">베트남 화장품</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.08.31 주간</p>
+                              <p class="date_small">2026-08-31 ~ 2026-09-06</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">헬스</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">웰니스</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">피트니스</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">헬스장</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">헤어케어</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">대만</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">일본 화장품 트렌드</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">자동차</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">도미니카공화국</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.08.24 주간</p>
+                              <p class="date_small">2026-08-24 ~ 2026-08-30</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">대만</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">온타리오</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">폴리실리콘 가격</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">스페인</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">북한</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">수출통관절차</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">일본 에듀테크</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">코스타리카</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">공작기계</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.08.17 주간</p>
+                              <p class="date_small">2026-08-17 ~ 2026-08-23</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">인도네시아</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">팝업</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">1</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt"> 수출상품</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">EU 철강</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">베트남 투자</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">손목시계 </span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">중국 소비재</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">대만</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.08.10 주간</p>
+                              <p class="date_small">2026-08-10 ~ 2026-08-16</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">    </span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">일본 전자상거래 시장 동향</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">일본 패션</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">화장품 베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">전자상거래 수출동향</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">러시아</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">중고차 </span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">물류</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">파나마</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">루마니아</span>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" class="swiper-button-next favorite-slider-arrow" aria-label="다음 슬라이드">다음 슬라이드</button>
+                      <div class="PageIndex">
+                        <div class="swiper-pagination" role="tablist" aria-label="슬라이드 페이지"></div>
+                      </div>
+                    </div>
+                    <div class="favoriteSliderTabM">
+                      <button type="button" class="swiper-button-prev favorite-slider-arrow" aria-label="이전 슬라이드">이전 슬라이드</button>
+                      <div id="favoriteSliderTabM" class="swiper favoriteSlider" aria-roledescription="carousel" aria-label="월간 인기검색어 통계">
+                        <div class="swiper-wrapper favorite_list_slider">
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.10</p>
+                              <p class="date_small">2026-10-01 ~ 2026-10-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">김스낵</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">일본</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">무역</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">김스낵 미국</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">해외투자</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">2008.99</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">수출통관</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">한국 김스낵</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.09</p>
+                              <p class="date_small">2026-09-01 ~ 2026-09-30</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">헬스</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">타이베이</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">웰니스</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">피트니스</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">중남미</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">해외투자</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">타이완</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">2026 해외출장</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">인도 </span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.08</p>
+                              <p class="date_small">2026-08-01 ~ 2026-08-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">대만</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">    </span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">인도네시아</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">무역클레임</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">수출통관</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">무역</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">수출통관절차</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">오스트리아</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">파키스탄</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.07</p>
+                              <p class="date_small">2026-07-01 ~ 2026-07-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">인도네시아</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">프랑스</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">할랄</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">태국</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">일본 소비 트렌드</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">인도</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">iResearch</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.06</p>
+                              <p class="date_small">2026-06-01 ~ 2026-06-30</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">미국</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">전기차</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">반려동물</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">우크라이나</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">원자재</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">반도체</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">kpop</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">공급망</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">관세</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.05</p>
+                              <p class="date_small">2026-05-01 ~ 2026-05-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">협력업체 등록 포털 사이트</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">일본</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">军工电子</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">골판지</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">유망 산업</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">공급망</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">중국 자동차부품</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.04</p>
+                              <p class="date_small">2026-04-01 ~ 2026-04-30</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">라면</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">한국 라면</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">the</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">미국 라면</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">말레이시아</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">뷰티</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">시장동향 및 진출</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.03</p>
+                              <p class="date_small">2026-03-01 ~ 2026-03-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">전기차 </span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">the</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">우리나라 e스포츠 산업규모</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">CONSULTORIA </span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">반려동물</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">우즈베키스탄</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">리투아니아</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">재활용</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.02</p>
+                              <p class="date_small">2026-02-01 ~ 2026-02-28</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">광물</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">topicOverview</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">知民初1532</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">호흡기 제품</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">타이어</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">국제회계기준</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">말레이시아</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">뷰티</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">사항 공고</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2026.01</p>
+                              <p class="date_small">2026-01-01 ~ 2026-01-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">베트남</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">터키</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">이집트</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">abc123</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">대만</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">러시아</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">인도네시아</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">2·</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">구매확인서</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2025.12</p>
+                              <p class="date_small">2025-12-01 ~ 2025-12-31</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">캄보디아 취업 사기</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">가운데 HS Code 8518.30</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">화장품</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">쓰레기 제거</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">이집트</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">물통 필터</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">중국</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">KOTRA 워싱턴 경제통상 브리핑</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">KOTRA 경제통상 리포트</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">HS코드 2106.90</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="favorite_list_box swiper-slide">
+                            <div class="top_date_line">
+                              <p class="date_big">2025.11</p>
+                              <p class="date_small">2025-11-01 ~ 2025-11-30</p>
+                            </div>
+                            <ul class="mid_rank_list">
+                              <li>
+                                <span class="num">1</span>
+                                <span class="txt">캄보디아 취업 사기</span>
+                              </li>
+                              <li>
+                                <span class="num">2</span>
+                                <span class="txt">왕홍</span>
+                              </li>
+                              <li>
+                                <span class="num">3</span>
+                                <span class="txt">글로벌 이차전지 시장</span>
+                              </li>
+                              <li>
+                                <span class="num">4</span>
+                                <span class="txt">화학물질 정보처리시스템</span>
+                              </li>
+                              <li>
+                                <span class="num">5</span>
+                                <span class="txt">스트립챗</span>
+                              </li>
+                              <li>
+                                <span class="num">6</span>
+                                <span class="txt">국내 스마트팩토리 사례조사</span>
+                              </li>
+                              <li>
+                                <span class="num">7</span>
+                                <span class="txt">www.hikorea.go.kr</span>
+                              </li>
+                              <li>
+                                <span class="num">8</span>
+                                <span class="txt">D램 가격</span>
+                              </li>
+                              <li>
+                                <span class="num">9</span>
+                                <span class="txt">HS CODE 2106.90</span>
+                              </li>
+                              <li>
+                                <span class="num">10</span>
+                                <span class="txt">해외직접투자 경영분석</span>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" class="swiper-button-next favorite-slider-arrow" aria-label="다음 슬라이드">다음 슬라이드</button>
+                      <div class="PageIndex">
+                        <div class="swiper-pagination" role="tablist" aria-label="슬라이드 페이지"></div>
+                      </div>
+                    </div>
+                  </div>  
+								</div>
+								<!-- 인기검색어통계 팝업 콘텐츠 부분 end -->
+                 
+              <div class="btn_wrap">
+									<button type="button" class="btnC_s" data-pop-close>닫기</button>
+                </div>
+							</div>
+							<!-- //팝업 내용 입력 -->
+						</div>
+					</section>
+					<!-- //popup layer(일반) -->
+				</div>
+			</div>
+			<!-- popup -->
+      <script>
+        
+      </script>
+  </div>
+
+  <!-- 필터 시트 (탭 최초 포커스: 닫기 X) -->
+  <div id="filterSheet" class="pop_filter" role="dialog" aria-modal="true" aria-label="검색 필터">
+    <button type="button" class="btn_close" aria-label="필터 닫기"></button>
+    <div class="aside">
+      <form class="filter" action="#" method="get">
+        <h3 class="filter_title">검색 필터</h3>
+        <div class="filter_content">
+          <ul class="acc_list" data-type="multiOpen">
+            <!-- 해외경제정보 -->
+            <li class="acc_item active">
+              <h4 class="acc_head">
+                <button type="button" class="acc_btn active" id="acc_btn_4" aria-expanded="true" aria-controls="acc_panel_4">
+                  <span class="acc_tit">해외경제정보 <span class="acc_count">(10,446<span class="sr-only">건</span>)</span></span>
+                  <span class="acc_icon" aria-hidden="true"></span>
+                </button>
+              </h4>
+              <div id="acc_panel_4" class="acc_panel">
+                <div class="chk_list">
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_1_4" name="economy" value="country">
+                    <label for="chk_1_4">국가별정보 <span class="num">(2473<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_1_5" name="economy" value="industry">
+                    <label for="chk_1_5">산업품목정보 <span class="num">(4808<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_1_6" name="economy" value="trade">
+                    <label for="chk_1_6">경제통상정보 <span class="num">(3794<span class="sr-only">건</span>)</span></label>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 해외수출 -->
+            <li class="acc_item active">
+              <h4 class="acc_head">
+                <button type="button" class="acc_btn active" id="acc_btn_5" aria-expanded="true" aria-controls="acc_panel_5">
+                  <span class="acc_tit">해외수출 <span class="acc_count">(1,236<span class="sr-only">건</span>)</span></span>
+                  <span class="acc_icon" aria-hidden="true"></span>
+                </button>
+              </h4>
+              <div id="acc_panel_5" class="acc_panel">
+                <div class="chk_list">
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_2_5" name="export" value="prepare">
+                    <label for="chk_2_5">수출기반준비 <span class="num">(11<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_2_6" name="export" value="market">
+                    <label for="chk_2_6">시장개척 <span class="num">(26<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_2_7" name="export" value="contract">
+                    <label for="chk_2_7">계약및통관 <span class="num">(404<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_2_8" name="export" value="after">
+                    <label for="chk_2_8">사후관리 <span class="num">(0<span class="sr-only">건</span>)</span></label>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- 해외투자 -->
+            <li class="acc_item active">
+              <h4 class="acc_head">
+                <button type="button" class="acc_btn active" id="acc_btn_6" aria-expanded="true" aria-controls="acc_panel_6">
+                  <span class="acc_tit">해외투자 <span class="acc_count">(740<span class="sr-only">건</span>)</span></span>
+                  <span class="acc_icon" aria-hidden="true"></span>
+                </button>
+              </h4>
+              <div id="acc_panel_6" class="acc_panel">
+                <div class="chk_list">
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_3_6" name="invest" value="survey">
+                    <label for="chk_3_6">현지조사 <span class="num">(370<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_3_7" name="invest" value="prepare">
+                    <label for="chk_3_7">투자준비 <span class="num">(46<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_3_8" name="invest" value="promote">
+                    <label for="chk_3_8">투자추진 <span class="num">(1<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_3_9" name="invest" value="local">
+                    <label for="chk_3_9">현지경영 <span class="num">(0<span class="sr-only">건</span>)</span></label>
+                  </div>
+                  <div class="chk_item">
+                    <input type="checkbox" id="chk_3_10" name="invest" value="liquidation">
+                    <label for="chk_3_10">청산복귀 <span class="num">(0<span class="sr-only">건</span>)</span></label>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+        <div class="btn_wrap">
+          <button type="reset" class="btn_reset">초기화</button>
+          <button type="submit" class="btn_apply">적용하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- 푸터 -->
+  <div id="footer"></div>
+
+</body>
+
+</html>

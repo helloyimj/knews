@@ -3,7 +3,8 @@
  * 원본: js/board.js 상세 구간 (목록 fn_list 와 분리).
  * /ajaxf, /ajaxa, /kotranews, /cms 서버 경로는 변경하지 않는다.
  *
- * 목록의 fn_linkPage 와 이름이 겹치므로, 상세 페이지에서만 이 파일을 로드한다.
+ * board_list.js 보다 뒤에 로드한다. (목록 ready 는 .prevNnext/#commentForm 에서 return)
+ * 목록의 fn_linkPage 와 이름이 겹치므로, 상세에서 이 파일이 덮어쓴다.
  * 댓글 더보기는 원본과 같이 fn_linkPage → fn_comment_list 이다.
  */
 (function (window, $) {

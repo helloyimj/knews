@@ -82,8 +82,6 @@ $(function(){
 		}
 	}
 
-	$('.popLayout .popConts .popInner').attr('tabIndex','0');
-	
 	// 첨부파일 찾아보기 버튼 Focus
 	$('.fileArea input[type=file]').on('focus', function () {
 		$(this).parent().addClass('focused');

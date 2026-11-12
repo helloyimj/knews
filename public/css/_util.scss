@@ -9,7 +9,7 @@
 
 /* btn_top */
 /* .typeMain #btn_top {display:none;} */
-#btn_top {display:block;position:fixed;right:30px;bottom:263px;overflow:hidden;width:48px;height:48px;border-radius:50%;background: url(../img/layout/layout_sprite.png) no-repeat -89px -94px;text-indent:-9999999px;z-index:10;opacity:0;transition:opacity 0.3s;}
+#btn_top {display:block;position:fixed;right:30px;bottom:263px;overflow:hidden;width:48px;height:48px;border-radius:20%;background: url(../img/layout/layout_sprite.png) no-repeat -89px -94px;text-indent:-9999999px;z-index:10;opacity:0;transition:opacity 0.3s;}
 #btn_top.on {opacity:1;}
 /* #btn_top:focus-visible → 상단 진한 채움 버튼 포커스 링 묶음 */
 

@@ -654,8 +654,8 @@ w.PNB_ORG_TRAILS=PNB_ORG_TRAILS;
   }
 
   function ensurePnbSkeleton() {
-    // 메인(typeMain)에는 브레드크럼(#pnb) 없음
-    if ($("body").hasClass("typeMain")) {
+    // 메인(typeMain)·통합검색 결과(search_result, 팝업형)에는 브레드크럼(#pnb) 없음
+    if ($("body").hasClass("typeMain") || $("body").hasClass("search_result")) {
       $("#pnb").remove();
       return $();
     }

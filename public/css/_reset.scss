@@ -15,9 +15,14 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, span, form, 
        font-family:inherit;
        -webkit-font-smoothing:antialiased;
 }
+
 b, span, strong, input, a, button { 
     color:inherit; font-family:inherit; font-size:inherit;
 // box-sizing: border-box;
+}
+
+h1, h2 {
+font-size: 32px;
 }
 
 article, aside, dialog, footer, header, section, footer, nav, figure, hgroup, details, summary, figure, figcaption { 

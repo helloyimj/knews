@@ -217,7 +217,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 					}
 
 					&:hover {
-						background-color: #eef2f7;
+						background-color: #ecf2f6;
 					}
 
 					&:active {
@@ -227,7 +227,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 					&.active {
 						font-weight: 700;
 						color: #052b57;
-						background-color: #eef2f7;
+						background-color: #ecf2f6;
 					}
 				}
 			}
@@ -291,7 +291,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 			}
 
 			&:hover {
-				background-color: #eef2f7;
+				background-color: #ecf2f6;
 			}
 
 			&:active, &:focus {
@@ -518,7 +518,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 				display: block;
 				width: 100%;
 				height: 100%;
-				background-image: url(../img/logo/logo_market_news.png);
+				background-image: url(../type/dream/img/logo/logo_market_news.png);
 				background-position: center;
 				background-size: contain;
 				background-repeat: no-repeat;
@@ -556,7 +556,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 			}
 
 			&:hover {
-				background-color: #eef2f7;
+				background-color: #ecf2f6;
 			}
 
 			&:active, &:focus {
@@ -682,7 +682,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 				gap: 8px;
 				position: relative;
 				height: 56px;
-				color: #464c53;
+				color: #666;
 				padding: 0 16px;
 				letter-spacing: -0.025em;
 				transition: 0.4s ease-in-out;
@@ -721,13 +721,13 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 					mask-size: 100% 100%;
 					-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2213.5%22%20height%3D%227.5%22%20viewBox%3D%220%200%2013.5%207.5%22%20fill%3D%22none%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M0.27%200.55C0.52%200.22%201.02%200.18%201.35%200.47L6.75%205.55L12.15%200.47C12.48%200.18%2012.98%200.22%2013.23%200.55C13.48%200.88%2013.44%201.38%2013.11%201.63L7.16%207.2C6.93%207.4%206.57%207.4%206.34%207.2L0.39%201.63C0.06%201.38%200.02%200.88%200.27%200.55Z%22%20fill%3D%22%232D2D2D%22%2F%3E%3C%2Fsvg%3E");
 					mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2213.5%22%20height%3D%227.5%22%20viewBox%3D%220%200%2013.5%207.5%22%20fill%3D%22none%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M0.27%200.55C0.52%200.22%201.02%200.18%201.35%200.47L6.75%205.55L12.15%200.47C12.48%200.18%2012.98%200.22%2013.23%200.55C13.48%200.88%2013.44%201.38%2013.11%201.63L7.16%207.2C6.93%207.4%206.57%207.4%206.34%207.2L0.39%201.63C0.06%201.38%200.02%200.88%200.27%200.55Z%22%20fill%3D%22%232D2D2D%22%2F%3E%3C%2Fsvg%3E");
-					background-color: #464c53;
+					background-color: #666;
 					transition: 0.4s ease-in-out;
 					transform: rotate(0deg);
 				}
 
 				&:hover {
-					background-color: #eef2f7;
+					background-color: #ecf2f6;
 				}
 
 				&:active {
@@ -873,7 +873,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
                 // }
                 
                 // &:hover {
-                //   background-color: #eef2f7;
+                //   background-color: #ecf2f6;
                 //   font-weight: bold;
                 //   color: #212e4e;
                 // }
@@ -914,7 +914,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 								}
 
 								&:hover {
-									background-color: #eef2f7;
+									background-color: #ecf2f6;
 									font-weight: bold;
 									color: #212e4e;
 								}
@@ -1118,7 +1118,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 				.gnb_menu {
 					display: flex;
 					position: relative;
-					background-color: #eef2f7;
+					background-color: #ecf2f6;
 
 					.menu_wrap {
 						display: flex;
@@ -1160,8 +1160,12 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 								background-color: #d6e0eb;
 							}
 
+							&:hover {
+								color: #4286EA;
+							}
+
 							&.active {
-								color: #052b57;
+								color: #4286EA;
 								background-color: #ffffff;
 							}
 						}
@@ -1204,17 +1208,19 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 								padding: 12px 10px;
 								font-size: 16px;
 								border-radius: 8px;
+								color: #666;
 								transition: 0.4s ease-in-out;
 
 								&:hover {
-									background-color: #eef2f7;
+									color: #212e4e;
+									background-color: #ecf2f6;
 								}
 
 								&.selected {
 									color: #052b57;
 									font-size: 16px;
 									font-weight: 700;
-									background-color: #eef2f7;
+									background-color: #ecf2f6;
 								}
 
 								&.has-depth2 {
@@ -1240,7 +1246,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 									}
 
 									&.active {
-										background-color: #eef2f7;
+										background-color: #ecf2f6;
 										color: #052b57;
 										font-weight: 700;
 
@@ -1300,17 +1306,17 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 									}
 
 									&:hover {
-										background-color: #eef2f7;
+										background-color: #ecf2f6;
 									}
 
 									&:active {
-										background-color: #eef2f7;
+										background-color: #ecf2f6;
 									}
 
 									&.selected {
 										color: #052b57;
 										font-weight: 700;
-										background-color: #eef2f7;
+										background-color: #ecf2f6;
 									}
 
 									&.has-depth3 {
@@ -1391,11 +1397,11 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 										&:hover {
 											font-weight: 700;
 											color: #052b57;
-											background-color: #eef2f7;
+											background-color: #ecf2f6;
 										}
 
 										&:active {
-											background-color: #eef2f7;
+											background-color: #ecf2f6;
 											transition: 0.4s ease-in-out;
 										}
 									}
@@ -1452,7 +1458,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 								}
 
 								&.active {
-									background-color: #eef2f7;
+									background-color: #ecf2f6;
 								}
 							}
 						}
@@ -1654,7 +1660,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 		background-color: #ffffff;
 		border: 1px solid #58616a;
 		font-family: inherit;
-		color: #464c53;
+		color: #666;
 		transition: 0.4s ease-in-out;
 
 		&.small { height: 40px; border-radius: 6px; font-size: 16px; }
@@ -1672,7 +1678,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 		&[readonly] {
 			background-color: #cdd1d5;
 			border-color: #b1b8be;
-			color: #464c53;
+			color: #666;
 
 			&:focus {
 				border-color: #256ef4;
@@ -2114,7 +2120,7 @@ body.is-gnb-web {
 								// 	color: #212e4e;
 								// }
                 &:hover {
-                  background-color: #eef2f7;
+                  background-color: #ecf2f6;
                   color: #212e4e;
                 }
 							}
@@ -2256,7 +2262,7 @@ body.is-gnb-web {
 		// 	}
 
 		// 	&:hover {
-		// 		background-color: #eef2f7;
+		// 		background-color: #ecf2f6;
 		// 	}
 
 		// 	&:active, &:focus {
@@ -2551,8 +2557,12 @@ body.is-gnb-web {
 							min-width: 151px;
 
 							.gnb_main_trigger {
+								&:hover {
+									color: #4286EA;
+								}
+
 								&.active {
-									color: #212E4E;
+									color: #4286EA;
 								}
 							}
 						}
@@ -2576,6 +2586,7 @@ body.is-gnb-web {
 									> li {
 										> a.gnb_sub_trigger {
 											gap: 6px;
+											color: #666;
 
 											&::before {
 												content: "";
@@ -2589,8 +2600,7 @@ body.is-gnb-web {
 											&:hover, &.active, &.selected {
 												font-size: 16px;
 												font-weight: bold;
-												// color: #212e4e;
-												color: #464c53;
+												color: #212e4e;
 											}
 										}
 									}
@@ -2598,7 +2608,7 @@ body.is-gnb-web {
 
 								.gnb_sub_trigger {
 									&:hover {
-										background-color: #ecf2f6;
+										color: #212e4e;
 									}
 								}
 							}

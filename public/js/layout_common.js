@@ -94,8 +94,12 @@ $(document).ready(function () {
   initGnbCurrentState();
 
   // 11-1. pnb: 뼈대·메뉴 채움 + 드롭다운 클릭 + 옵션 UI (breadcrumb.js / html_org 기준)
-  // 메인(typeMain)에는 #pnb 없음
-  if (!$("body").hasClass("typeMain") && typeof window.initPnb === "function") {
+  // 메인(typeMain)·통합검색 결과(search_result)에는 #pnb 없음
+  if (
+    !$("body").hasClass("typeMain") &&
+    !$("body").hasClass("search_result") &&
+    typeof window.initPnb === "function"
+  ) {
     initPnb();
   }
 
@@ -136,13 +140,17 @@ $(document).ready(function () {
  * 1. DOM 주입 (inline Script)
  * ============================================================ */
 function initCommonLayout() {
-  // 스킵 메뉴
-  $("body.typeSub").prepend(`
-    <div id="skip_menu">
+  // 스킵 메뉴 (통합검색 결과 페이지는 제외)
+  var skipMenuHtml = $("body").hasClass("search_result")
+    ? ""
+    : `<div id="skip_menu">
       <a href="#contents">본문 바로가기</a>
       <a href="#header">주메뉴 바로가기</a>
       <a href="#footer">푸터 바로가기</a>
-    </div>
+    </div>`;
+
+  $("body.typeSub").prepend(`
+    ${skipMenuHtml}
     <div id="dim"></div>
     <div id="gnb_dim"></div>
 
@@ -245,11 +253,11 @@ function initCommonLayout() {
                       <a href="/kotranews/cms/com/index.do?MENU_ID=1480" data-sub="Y" target="_self">기고</a>
 
               <ul class="menuS">
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=130" title="" data-sub="N" target="_self">전문가기고</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=130" data-sub="N" target="_self">전문가기고</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=140" title="" data-sub="N" target="_self">직원기고</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=140" data-sub="N" target="_self">직원기고</a>
                 </li>
               </ul>
             </li>
@@ -260,11 +268,11 @@ function initCommonLayout() {
                       <a href="/kotranews/cms/com/index.do?MENU_ID=1550" data-sub="Y" target="_self">글로벌 공급망 동향</a>
 
               <ul class="menuS">
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1360" title="" data-sub="N" target="_self">동향뉴스</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1360" data-sub="N" target="_self">동향뉴스</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1560" title="" data-sub="N" target="_self">글로벌 공급망 인사이트</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1560" data-sub="N" target="_self">글로벌 공급망 인사이트</a>
                 </li>
               </ul>
             </li>
@@ -272,14 +280,14 @@ function initCommonLayout() {
                       <a href="/kotranews/cms/com/index.do?MENU_ID=1500" data-sub="Y" target="_self">글로벌 ESG 정보</a>
 
               <ul class="menuS">
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1520" title="" data-sub="N" target="_self">동향뉴스</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1520" data-sub="N" target="_self">동향뉴스</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1510" title="" data-sub="N" target="_self">연관 보고서</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1510" data-sub="N" target="_self">연관 보고서</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1570" title="" data-sub="N" target="_self">ESG 활용지원센터</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1570" data-sub="N" target="_self">ESG 활용지원센터</a>
                 </li>
               </ul>
             </li>
@@ -290,20 +298,20 @@ function initCommonLayout() {
                       <a href="/kotranews/cms/com/index.do?MENU_ID=1470" data-sub="Y" target="_self">핫클립</a>
 
               <ul class="menuS">
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1590" title="" data-sub="N" target="_self">우크라이나 사태 해외동향</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1590" data-sub="N" target="_self">우크라이나 사태 해외동향</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1490" title="" data-sub="N" target="_self">중동 관련 주요 동향</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1490" data-sub="N" target="_self">중동 관련 주요 동향</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1460" title="" data-sub="N" target="_self">지금 수출 현장은</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1460" data-sub="N" target="_self">지금 수출 현장은</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=120" title="" data-sub="N" target="_self">기획리포트</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=120" data-sub="N" target="_self">기획리포트</a>
                 </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=150" title="" data-sub="N" target="_self">일자리동향</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=150" data-sub="N" target="_self">일자리동향</a>
                 </li>
               </ul>
             </li>
@@ -342,11 +350,11 @@ function initCommonLayout() {
             <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=240" data-sub="Y" target="_self">북한정보</a>
               <ul class="menuS">
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=520" title="" data-sub="N" target="_self">북한정보</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=520" data-sub="N" target="_self">북한정보</a>
                         </li>
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=530" title="" data-sub="N" target="_self">북한대외무역동향</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=530" data-sub="N" target="_self">북한대외무역동향</a>
                         </li>
               </ul>
             </li>
@@ -392,25 +400,25 @@ function initCommonLayout() {
             <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=360" data-sub="Y" target="_self">직접투자절차</a>
               <ul class="menuS">
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=570" title="" data-sub="N" target="_self">해외투자준비</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=570" data-sub="N" target="_self">해외투자준비</a>
                         </li>
-                        <li class="">
+                        <li>
                           <a href="https://www.investkorea.org/ik-kr/cntnts/i-237/web.do" title="새 창 열림" data-sub="N" target="_blank" aria-label="청산·국내복귀(새 창 열림)" rel="noopener noreferrer">청산·국내복귀</a>
                         </li>
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=600" title="" data-sub="N" target="_self">FAQ</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=600" data-sub="N" target="_self">FAQ</a>
                         </li>
               </ul>
             </li>
             <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=370" data-sub="Y" target="_self">국별참고자료</a>
               <ul class="menuS">
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=610" title="" data-sub="N" target="_self">법규·서식</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=610" data-sub="N" target="_self">법규·서식</a>
                         </li>
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=620" title="" data-sub="N" target="_self">진출기업지원세미나자료</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=620" data-sub="N" target="_self">진출기업지원세미나자료</a>
                         </li>
               </ul>
             </li>
@@ -435,47 +443,47 @@ function initCommonLayout() {
                       <a href="/kotranews/cms/com/index.do?MENU_ID=1340" data-sub="Y" target="_self">고객문의</a>
 
                     <ul class="menuS">
-                      <li class="" style="display: none">
-                        <a href="/kotranews/cms/com/index.do?MENU_ID=640" title="" data-sub="Y" target="_self">고객문의</a>
+                      <li style="display: none">
+                        <a href="/kotranews/cms/com/index.do?MENU_ID=640" data-sub="Y" target="_self">고객문의</a>
                       </li>
                     </ul>
             </li>
             <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=680" data-sub="Y" target="_self">사이트이용</a>
               <ul class="menuS">
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=710" title="" data-sub="Y" target="_self">API</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=710" data-sub="Y" target="_self">API</a>
                         </li>
-                        <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=720" title="" data-sub="Y" target="_self">RSS2.0</a>
+                        <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=720" data-sub="Y" target="_self">RSS2.0</a>
                         </li>
-                        <li class="" style="display: none">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=750" title="" data-sub="Y" target="_self">뷰어다운로드</a>
+                        <li style="display: none">
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=750" data-sub="Y" target="_self">뷰어다운로드</a>
                         </li>
               </ul>
             </li>
             <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=730" data-sub="Y" target="_self">정책∙방침</a>
               <ul class="menuS">
-                        <li class="" style="display: none">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1010" title="" data-sub="Y" target="_self">저작권정책</a>
+                        <li style="display: none">
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1010" data-sub="Y" target="_self">저작권정책</a>
                         </li>
-                <li class="">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1400" title="" data-sub="Y" target="_self">개인정보처리방침</a>
+                <li>
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1400" data-sub="Y" target="_self">개인정보처리방침</a>
                           <ul class="menuSS">
-                            <li class="">
-                              <a href="/kotranews/cms/com/index.do?MENU_ID=1430" title="" target="_self">개인정보처리방침</a>
+                            <li>
+                              <a href="/kotranews/cms/com/index.do?MENU_ID=1430" target="_self">개인정보처리방침</a>
                             </li>
-                            <li class="" style="display: none">
-                              <a href="/kotranews/cms/com/index.do?MENU_ID=1020" title="" target="_self">개인정보처리방침(2022.05.16)</a>
+                            <li style="display: none">
+                              <a href="/kotranews/cms/com/index.do?MENU_ID=1020" target="_self">개인정보처리방침(2022.05.16)</a>
                             </li>
-                            <li class="" style="display: none">
-                              <a href="/kotranews/cms/com/index.do?MENU_ID=1410" title="" target="_self">개인정보처리방침(2021.07.07)</a>
+                            <li style="display: none">
+                              <a href="/kotranews/cms/com/index.do?MENU_ID=1410" target="_self">개인정보처리방침(2021.07.07)</a>
                             </li>
                   </ul>
                 </li>
-                        <li class="" style="display: none">
-                          <a href="/kotranews/cms/com/index.do?MENU_ID=1030" title="" data-sub="Y" target="_self">공공데이터개방</a>
+                        <li style="display: none">
+                          <a href="/kotranews/cms/com/index.do?MENU_ID=1030" data-sub="Y" target="_self">공공데이터개방</a>
                         </li>
               </ul>
             </li>
@@ -511,9 +519,7 @@ function initCommonLayout() {
   // 헤더. 목업에서 #header 를 주석 처리하면 #gnb 가 없어
   // initPnbFromGnb() 가 pnb_nav > ul 을 채우지 못하므로 숨긴 슬롯을 만든다.
   if (!$("#header").length) {
-    var $hiddenHeader = $(
-      '<div id="header" class="isHide" aria-hidden="true" style="display:none"></div>'
-    );
+    var $hiddenHeader = $('<div id="header" class="isHide" aria-hidden="true" style="display:none"></div>');
     if ($("section.sitemapBox").length) {
       $hiddenHeader.insertAfter("section.sitemapBox");
     } else if ($("#masthead_kotra").length) {
@@ -579,23 +585,23 @@ function initCommonLayout() {
   //                 <strong>수출바우처 · 지사화</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://dream.kotra.or.kr/ob/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://dream.kotra.or.kr/ob/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_04.png" alt="옴부즈만" title="옴부즈만" />
   //               </a>
   //               <a href="https://dream.kotra.or.kr/ob/kotraSsoUrl.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
   //                 <strong>외투기업고충처리</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://dream.kotra.or.kr/iv/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://dream.kotra.or.kr/iv/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_05.png" alt="Inverst KOREA" title="Inverst KOREA" />
   //               </a>
   //               <a href="https://dream.kotra.or.kr/iv/kotraSsoUrl.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
   //                 <strong>투자유치정보제공</strong>
   //               </a>
   //             </p>
-  //             <p class="">
+  //             <p>
   //               <a href="https://dream.kotra.or.kr/ge/kotraSsoUrl.do" target="_blank" class="btn_s" style="display: inline-block" title="새 창 열림">
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_06.png" alt="글로벌 전시포털" title="글로벌 전시포털" />
   //               </a>
@@ -603,40 +609,40 @@ function initCommonLayout() {
   //                 <strong>국내 · 해외전시정보</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://dream.kotra.or.kr/bk/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://dream.kotra.or.kr/bk/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_07.png" alt="바이코리아(Seller)" title="바이코리아(Seller)" />
   //               </a>
   //               <a href="https://dream.kotra.or.kr/bk/kotraSsoUrl.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
   //                 <strong>수출지원 온라인 플랫폼</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://dream.kotra.or.kr/gw/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://dream.kotra.or.kr/gw/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_08.png" alt="경제외교 활용포털" title="경제외교 활용포털" />
   //               </a>
   //               <a href="https://dream.kotra.or.kr/gw/kotraSsoUrl.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
   //                 <strong>경제외교 활용포털</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://www.kotra.or.kr/gtc_kor/index.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://www.kotra.or.kr/gtc_kor/index.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_09.png" alt="Contract KOREA" title="Contract KOREA" />
   //               </a>
   //               <a href="https://www.kotra.or.kr/gtc_kor/index.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
   //                 <strong>해외전문인력유치센터</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://dream.kotra.or.kr/kd/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://dream.kotra.or.kr/kd/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_10.png" alt="Kodits" title="Kodits" />
   //               </a>
   //               <a href="https://dream.kotra.or.kr/kd/kotraSsoUrl.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
   //                 <strong>방산물자교역지원센터</strong>
   //               </a>
   //             </p>
-  //             <p class="">
-  //               <a href="https://dream.kotra.or.kr/bd/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" style="">
+  //             <p>
+  //               <a href="https://dream.kotra.or.kr/bd/kotraSsoUrl.do" target="_blank" class="btn_s" title="새 창 열림" >
   //                 <img src="https://dream.kotra.or.kr/type/news/img/layout/logo_t_13.png" alt="무역투자빅데이터" title="무역투자빅데이터" />
   //               </a>
   //               <a href="https://dream.kotra.or.kr/bd/kotraSsoUrl.do" target="_blank" class="btn_o" style="display: none" title="새 창 열림">
@@ -664,84 +670,84 @@ function initCommonLayout() {
   //           <li class="emptyArea">
   //             <p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=70" class="70" data-sub="N" target="_self">전체</a>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=80" class="80" data-sub="N" target="_self">경제∙무역</a>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=90" class="90" data-sub="N" target="_self">통상∙규제</a>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=100" class="100" data-sub="N" target="_self">투자진출</a>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=110" class="110" data-sub="N" target="_self">현장∙인터뷰</a>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1480" class="1480" data-sub="Y" target="_self">기고</a>
   //             <ul class="menuS">
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=130" class="130" title="" data-sub="N" target="_self">전문가기고</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=130" class="130" data-sub="N" target="_self">전문가기고</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=140" class="140" title="" data-sub="N" target="_self">직원기고</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=140" class="140" data-sub="N" target="_self">직원기고</a>
   //               </li>
   //             </ul>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=290" class="290" data-sub="N" target="_self">글로벌 이슈 모니터링</a>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1550" class="1550" data-sub="Y" target="_self">글로벌 공급망 동향</a>
   //             <ul class="menuS">
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1360" class="1360" title="" data-sub="N" target="_self">동향뉴스</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1360" class="1360" data-sub="N" target="_self">동향뉴스</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1560" class="1560" title="" data-sub="N" target="_self">글로벌 공급망 인사이트</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1560" class="1560" data-sub="N" target="_self">글로벌 공급망 인사이트</a>
   //               </li>
   //             </ul>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1500" class="1500" data-sub="Y" target="_self">글로벌 ESG 정보</a>
   //             <ul class="menuS">
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1520" class="1520" title="" data-sub="N" target="_self">동향뉴스</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1520" class="1520" data-sub="N" target="_self">동향뉴스</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1510" class="1510" title="" data-sub="N" target="_self">연관 보고서</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1510" class="1510" data-sub="N" target="_self">연관 보고서</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1570" class="1570" title="" data-sub="N" target="_self">ESG 활용지원센터</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1570" class="1570" data-sub="N" target="_self">ESG 활용지원센터</a>
   //               </li>
   //             </ul>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1580" class="1580" data-sub="N" target="_self">미국 통상정책 주요 동향</a>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1470" class="1470" data-sub="Y" target="_self">핫클립</a>
   //             <ul class="menuS">
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1590" class="1590" title="" data-sub="N" target="_self">우크라이나 사태 해외동향</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1590" class="1590" data-sub="N" target="_self">우크라이나 사태 해외동향</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1490" class="1490" title="" data-sub="N" target="_self">중동 관련 주요 동향</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1490" class="1490" data-sub="N" target="_self">중동 관련 주요 동향</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1460" class="1460" title="" data-sub="N" target="_self">지금 수출 현장은</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1460" class="1460" data-sub="N" target="_self">지금 수출 현장은</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=120" class="120" title="" data-sub="N" target="_self">기획리포트</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=120" class="120" data-sub="N" target="_self">기획리포트</a>
   //               </li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=150" class="150" title="" data-sub="N" target="_self">일자리동향</a>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=150" class="150" data-sub="N" target="_self">일자리동향</a>
   //               </li>
   //             </ul>
   //           </li>
-  //           <li class="">
+  //           <li>
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1630" class="1630" data-sub="Y" target="_self">산업뉴스콕콕</a>
   //           </li>
   //         </ul>
@@ -752,11 +758,11 @@ function initCommonLayout() {
   //         <p class="gnbTit"><b>상품·산업</b><span></span></p>
   //         <ul class="menuM">
   //           <li class="emptyArea"><p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=170" class="170" data-sub="N" target="_self">전체</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=180" class="180" data-sub="N" target="_self">트렌드</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=190" class="190" data-sub="N" target="_self">상품DB</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=200" class="200" data-sub="N" target="_self">국별주요산업</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=210" class="210" data-sub="N" target="_self">해외인증정보</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=170" class="170" data-sub="N" target="_self">전체</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=180" class="180" data-sub="N" target="_self">트렌드</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=190" class="190" data-sub="N" target="_self">상품DB</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=200" class="200" data-sub="N" target="_self">국별주요산업</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=210" class="210" data-sub="N" target="_self">해외인증정보</a></li>
   //         </ul>
   //       </li>
 
@@ -765,17 +771,17 @@ function initCommonLayout() {
   //         <p class="gnbTit"><b>국가·지역정보</b><span></span></p>
   //         <ul class="menuM">
   //           <li class="emptyArea"><p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=220" class="220" data-sub="N" target="_self">국가지역정보</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=220" class="220" data-sub="N" target="_self">국가지역정보</a></li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=240" class="240" data-sub="Y" target="_self">북한정보</a>
   //             <ul class="menuS">
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=520" class="520" title="" data-sub="N" target="_self">북한정보</a></li>
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=530" class="530" title="" data-sub="N" target="_self">북한대외무역동향</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=520" class="520" data-sub="N" target="_self">북한정보</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=530" class="530" data-sub="N" target="_self">북한대외무역동향</a></li>
   //             </ul>
   //           </li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=250" class="250" data-sub="N" target="_self">진출전략</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=260" class="260" data-sub="N" target="_self">출장자료</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=270" class="270" data-sub="N" target="_self">무역관뉴스레터</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=250" class="250" data-sub="N" target="_self">진출전략</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=260" class="260" data-sub="N" target="_self">출장자료</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=270" class="270" data-sub="N" target="_self">무역관뉴스레터</a></li>
   //         </ul>
   //       </li>
 
@@ -784,7 +790,7 @@ function initCommonLayout() {
   //         <p class="gnbTit"><b>보고서</b><span></span></p>
   //         <ul class="menuM">
   //           <li class="emptyArea"><p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=280" class="280" data-sub="N" target="_self">전체</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=280" class="280" data-sub="N" target="_self">전체</a></li>
   //         </ul>
   //       </li>
 
@@ -793,9 +799,9 @@ function initCommonLayout() {
   //         <p class="gnbTit"><b>멀티미디어뉴스</b><span></span></p>
   //         <ul class="menuM">
   //           <li class="emptyArea"><p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=540" class="540" data-sub="N" target="_self">동영상뉴스</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=310" class="310" data-sub="N" target="_self">포토뉴스</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=320" class="320" data-sub="N" target="_self">카드뉴스</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=540" class="540" data-sub="N" target="_self">동영상뉴스</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=310" class="310" data-sub="N" target="_self">포토뉴스</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=320" class="320" data-sub="N" target="_self">카드뉴스</a></li>
   //         </ul>
   //       </li>
 
@@ -804,23 +810,23 @@ function initCommonLayout() {
   //         <p class="gnbTit"><b>해외투자</b><span></span></p>
   //         <ul class="menuM">
   //           <li class="emptyArea"><p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=350" class="350" data-sub="N" target="_self">해외투자안내</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=350" class="350" data-sub="N" target="_self">해외투자안내</a></li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=360" class="360" data-sub="Y" target="_self">직접투자절차</a>
   //             <ul class="menuS">
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=570" class="570" title="" data-sub="N" target="_self">해외투자준비</a></li>
-  //               <li class=""><a href="https://www.investkorea.org/ik-kr/cntnts/i-237/web.do" class="590" title="새 창 열림" data-sub="N" target="_blank" aria-label="청산·국내복귀(새 창 열림)" rel="noopener noreferrer">청산·국내복귀</a></li>
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=600" class="600" title="" data-sub="N" target="_self">FAQ</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=570" class="570" data-sub="N" target="_self">해외투자준비</a></li>
+  //               <li><a href="https://www.investkorea.org/ik-kr/cntnts/i-237/web.do" class="590" title="새 창 열림" data-sub="N" target="_blank" aria-label="청산·국내복귀(새 창 열림)" rel="noopener noreferrer">청산·국내복귀</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=600" class="600" data-sub="N" target="_self">FAQ</a></li>
   //             </ul>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=370" class="370" data-sub="Y" target="_self">국별참고자료</a>
   //             <ul class="menuS">
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=610" class="610" title="" data-sub="N" target="_self">법규&middot;서식</a></li>
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=620" class="620" title="" data-sub="N" target="_self">진출기업지원세미나자료</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=610" class="610" data-sub="N" target="_self">법규&middot;서식</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=620" class="620" data-sub="N" target="_self">진출기업지원세미나자료</a></li>
   //             </ul>
   //           </li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1350" class="1350" data-sub="N" target="_self">진출기업정보</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1350" class="1350" data-sub="N" target="_self">진출기업정보</a></li>
   //         </ul>
   //       </li>
 
@@ -829,42 +835,42 @@ function initCommonLayout() {
   //         <p class="gnbTit"><b>열린마당</b><span></span></p>
   //         <ul class="menuM">
   //           <li class="emptyArea"><p class="exclam Orange">좌측 메뉴를 클릭하시면 상세 메뉴정보를 확인하실 수 있습니다.</p></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1310" class="1310" data-sub="Y" target="_self">공지사항</a></li>
-  //           <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1320" class="1320" data-sub="Y" target="_self">고객조사제안 </a></li>
-  //           <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=670" class="670" data-sub="Y" target="_self">뉴스레터신청</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1310" class="1310" data-sub="Y" target="_self">공지사항</a></li>
+  //           <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1320" class="1320" data-sub="Y" target="_self">고객조사제안 </a></li>
+  //           <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=670" class="670" data-sub="Y" target="_self">뉴스레터신청</a></li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1340" class="1340" data-sub="Y" target="_self">고객문의</a>
   //             <ul class="menuS">
-  //               <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=640" class="640" title="" data-sub="Y" target="_self">고객문의</a></li>
+  //               <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=640" class="640" data-sub="Y" target="_self">고객문의</a></li>
   //             </ul>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=680" class="680" data-sub="Y" target="_self">사이트이용</a>
   //             <ul class="menuS">
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=710" class="710" title="" data-sub="Y" target="_self">API</a></li>
-  //               <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=720" class="720" title="" data-sub="Y" target="_self">RSS2.0</a></li>
-  //               <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=750" class="750" title="" data-sub="Y" target="_self">뷰어다운로드</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=710" class="710" data-sub="Y" target="_self">API</a></li>
+  //               <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=720" class="720" data-sub="Y" target="_self">RSS2.0</a></li>
+  //               <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=750" class="750" data-sub="Y" target="_self">뷰어다운로드</a></li>
   //             </ul>
   //           </li>
   //           <li class="child">
   //             <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=730" class="730" data-sub="Y" target="_self">정책∙방침</a>
   //             <ul class="menuS">
-  //               <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1010" class="1010" title="" data-sub="Y" target="_self">저작권정책</a></li>
-  //               <li class="">
-  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1400" class="1400" title="" data-sub="Y" target="_self">개인정보처리방침</a>
+  //               <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1010" class="1010" data-sub="Y" target="_self">저작권정책</a></li>
+  //               <li>
+  //                 <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1400" class="1400" data-sub="Y" target="_self">개인정보처리방침</a>
   //                 <ul class="menuX" style="display: none">
-  //                   <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1430" class="1430" title="" target="_self">개인정보처리방침</a></li>
-  //                   <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1020" class="1020" title="" target="_self">개인정보처리방침(2022.05.16)</a></li>
-  //                   <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1410" class="1410" title="" target="_self">개인정보처리방침(2021.07.07)</a></li>
+  //                   <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1430" class="1430" target="_self">개인정보처리방침</a></li>
+  //                   <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1020" class="1020" target="_self">개인정보처리방침(2022.05.16)</a></li>
+  //                   <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1410" class="1410" target="_self">개인정보처리방침(2021.07.07)</a></li>
   //                 </ul>
   //               </li>
-  //               <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1030" class="1030" title="" data-sub="Y" target="_self">공공데이터개방</a></li>
+  //               <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1030" class="1030" data-sub="Y" target="_self">공공데이터개방</a></li>
   //             </ul>
   //           </li>
   //         </ul>
   //       </li>
 
-  //       <li class="" style="display: none">
+  //       <li style="display: none">
   //         <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=770" data-sub="Y" target="_self" class="770">로그인</a>
   //         <p class="gnbTit"><b>로그인</b><span></span></p>
   //       </li>
@@ -1241,8 +1247,8 @@ function initCommonLayout() {
                     <li>
                       <a href="#mGnb_anchor6" class="gnb_main_trigger" data-sub="Y" target="_self">해외투자</a>
                     </li>
-          </ul>
-        </div>
+                </ul>
+              </div>
                 <div class="submenu_wrap">
                   <div class="gnb_sub_list" id="mGnb_anchor1">
                     <a class="sub_title" href="/kotranews/cms/com/index.do?MENU_ID=70" data-sub="N" target="_self">전체</a>
@@ -1329,7 +1335,7 @@ function initCommonLayout() {
           </div>
         </div>
         <!-- //메인메뉴 : mobile -->
-  </header>
+      </header>
       <!-- //header -->
   `);
   }
@@ -1357,7 +1363,7 @@ function initCommonLayout() {
         </ul>
         <div class="map_nav">
           <ul id="sitemap">
-            <li class="child">
+            <li class="child">7
               <h3 class="txtHidden">뉴스</h3>
               <ul class="menuM menuStep">
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=70" data-sub="N" target="_self">전체</a></li>
@@ -1368,35 +1374,35 @@ function initCommonLayout() {
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1480" data-sub="Y" target="_self">기고</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=130" title="" data-sub="N" target="_self">전문가기고</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=140" title="" data-sub="N" target="_self">직원기고</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=130" data-sub="N" target="_self">전문가기고</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=140" data-sub="N" target="_self">직원기고</a></li>
                   </ul>
                 </li>
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=290" data-sub="N" target="_self">글로벌 이슈 모니터링</a></li>
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1550" data-sub="Y" target="_self">글로벌 공급망 동향</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1360" title="" data-sub="N" target="_self">동향뉴스</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1560" title="" data-sub="N" target="_self">글로벌 공급망 인사이트</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1360" data-sub="N" target="_self">동향뉴스</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1560" data-sub="N" target="_self">글로벌 공급망 인사이트</a></li>
                   </ul>
                 </li>
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1500" data-sub="Y" target="_self">글로벌 ESG 정보</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1520" title="" data-sub="N" target="_self">동향뉴스</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1510" title="" data-sub="N" target="_self">연관 보고서</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1570" title="" data-sub="N" target="_self">ESG 활용지원센터</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1520" data-sub="N" target="_self">동향뉴스</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1510" data-sub="N" target="_self">연관 보고서</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1570" data-sub="N" target="_self">ESG 활용지원센터</a></li>
                   </ul>
                 </li>
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1580" data-sub="N" target="_self">미국 통상정책 주요 동향</a></li>
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1470" data-sub="Y" target="_self">핫클립</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1590" title="" data-sub="N" target="_self">우크라이나 사태 해외동향</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1490" title="" data-sub="N" target="_self">중동 관련 주요 동향</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1460" title="" data-sub="N" target="_self">지금 수출 현장은</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=120" title="" data-sub="N" target="_self">기획리포트</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=150" title="" data-sub="N" target="_self">일자리동향</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1590" data-sub="N" target="_self">우크라이나 사태 해외동향</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1490" data-sub="N" target="_self">중동 관련 주요 동향</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1460" data-sub="N" target="_self">지금 수출 현장은</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=120" data-sub="N" target="_self">기획리포트</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=150" data-sub="N" target="_self">일자리동향</a></li>
                   </ul>
                 </li>
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1630" data-sub="Y" target="_self">산업뉴스콕콕</a></li>
@@ -1419,8 +1425,8 @@ function initCommonLayout() {
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=240" data-sub="Y" target="_self">북한정보</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=520" title="" data-sub="N" target="_self">북한정보</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=530" title="" data-sub="N" target="_self">북한대외무역동향</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=520" data-sub="N" target="_self">북한정보</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=530" data-sub="N" target="_self">북한대외무역동향</a></li>
                   </ul>
                 </li>
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=250" data-sub="N" target="_self">진출전략</a></li>
@@ -1449,16 +1455,16 @@ function initCommonLayout() {
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=360" data-sub="Y" target="_self">직접투자절차</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=570" title="" data-sub="N" target="_self">해외투자준비</a></li>
-                    <li class=""><a href="https://www.investkorea.org/ik-kr/cntnts/i-237/web.do" title="새 창 열림" data-sub="N" target="_blank" aria-label="청산·국내복귀(새 창 열림)" rel="noopener noreferrer">청산·국내복귀</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=600" title="" data-sub="N" target="_self">FAQ</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=570" data-sub="N" target="_self">해외투자준비</a></li>
+                    <li><a href="https://www.investkorea.org/ik-kr/cntnts/i-237/web.do" title="새 창 열림" data-sub="N" target="_blank" aria-label="청산·국내복귀(새 창 열림)" rel="noopener noreferrer">청산·국내복귀</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=600" data-sub="N" target="_self">FAQ</a></li>
                   </ul>
                 </li>
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=370" data-sub="Y" target="_self">국별참고자료</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=610" title="" data-sub="N" target="_self">법규&middot;서식</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=620" title="" data-sub="N" target="_self">진출기업지원세미나자료</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=610" data-sub="N" target="_self">법규&middot;서식</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=620" data-sub="N" target="_self">진출기업지원세미나자료</a></li>
                   </ul>
                 </li>
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1350" data-sub="N" target="_self">진출기업정보</a></li>
@@ -1473,30 +1479,30 @@ function initCommonLayout() {
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1340" data-sub="Y" target="_self">고객문의</a>
                   <ul class="menuS">
-                    <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=640" title="" data-sub="Y" target="_self">고객문의</a></li>
+                    <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=640" data-sub="Y" target="_self">고객문의</a></li>
                   </ul>
                 </li>
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=680" data-sub="Y" target="_self">사이트이용</a>
                   <ul class="menuS">
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=710" title="" data-sub="Y" target="_self">API</a></li>
-                    <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=720" title="" data-sub="Y" target="_self">RSS2.0</a></li>
-                    <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=750" title="" data-sub="Y" target="_self">뷰어다운로드</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=710" data-sub="Y" target="_self">API</a></li>
+                    <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=720" data-sub="Y" target="_self">RSS2.0</a></li>
+                    <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=750" data-sub="Y" target="_self">뷰어다운로드</a></li>
                   </ul>
                 </li>
                 <li class="child">
                   <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=730" data-sub="Y" target="_self">정책∙방침</a>
                   <ul class="menuS">
-                    <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1010" title="" data-sub="Y" target="_self">저작권정책</a></li>
-                    <li class="">
-                      <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1400" title="" data-sub="Y" target="_self">개인정보처리방침</a>
+                    <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1010" data-sub="Y" target="_self">저작권정책</a></li>
+                    <li>
+                      <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1400" data-sub="Y" target="_self">개인정보처리방침</a>
                       <ul class="menuSS">
-                        <li class=""><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1430" title="" target="_self">개인정보처리방침</a></li>
-                        <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1020" title="" target="_self">개인정보처리방침(2022.05.16)</a></li>
-                        <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1410" title="" target="_self">개인정보처리방침(2021.07.07)</a></li>
+                        <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1430" target="_self">개인정보처리방침</a></li>
+                        <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1020" target="_self">개인정보처리방침(2022.05.16)</a></li>
+                        <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1410" target="_self">개인정보처리방침(2021.07.07)</a></li>
                       </ul>
                     </li>
-                    <li class="" style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1030" title="" data-sub="Y" target="_self">공공데이터개방</a></li>
+                    <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1030" data-sub="Y" target="_self">공공데이터개방</a></li>
                   </ul>
                 </li>
               </ul>
@@ -1512,8 +1518,12 @@ function initCommonLayout() {
   initMastheadSitemapBox();
 
   // 브레드크럼 뼈대 → breadcrumb.js (html_org #pnb 구조). 메뉴명/목록은 initPnb() 가 채움
-  // 메인(typeMain)에는 #pnb 없음
-  if (!$("body").hasClass("typeMain") && typeof window.ensurePnbSkeleton === "function") {
+  // 메인(typeMain)·통합검색 결과(search_result)에는 #pnb 없음
+  if (
+    !$("body").hasClass("typeMain") &&
+    !$("body").hasClass("search_result") &&
+    typeof window.ensurePnbSkeleton === "function"
+  ) {
     ensurePnbSkeleton();
   }
 
@@ -1604,12 +1614,8 @@ function setHref(obj, org) {
   if ($(obj).find("> div").length > 0) {
     if ($(obj).find("> div> ul > li:not('.emptyArea')").length > 0) {
       if ($(obj).find(">a").data("sub") == "Y") {
-        $(org)
-          .find(">a")
-          .attr("href", $(obj).find("> div> ul > li:not('.emptyArea'):eq(0) > a").attr("href"));
-        $(org)
-          .find(">a")
-          .attr("target", $(obj).find("> div> ul > li:not('.emptyArea'):eq(0) > a").attr("target"));
+        $(org).find(">a").attr("href", $(obj).find("> div> ul > li:not('.emptyArea'):eq(0) > a").attr("href"));
+        $(org).find(">a").attr("target", $(obj).find("> div> ul > li:not('.emptyArea'):eq(0) > a").attr("target"));
 
         setHref($(obj).find("> div> ul > li:not('.emptyArea'):eq(0)"), org);
       } else {
@@ -1619,12 +1625,8 @@ function setHref(obj, org) {
   } else {
     if ($(obj).find("> ul > li:not('.emptyArea')").length > 0) {
       if ($(obj).find(">a").data("sub") == "Y") {
-        $(org)
-          .find(">a")
-          .attr("href", $(obj).find("> ul > li:not('.emptyArea'):eq(0) > a").attr("href"));
-        $(org)
-          .find(">a")
-          .attr("target", $(obj).find("> ul > li:not('.emptyArea'):eq(0) > a").attr("target"));
+        $(org).find(">a").attr("href", $(obj).find("> ul > li:not('.emptyArea'):eq(0) > a").attr("href"));
+        $(org).find(">a").attr("target", $(obj).find("> ul > li:not('.emptyArea'):eq(0) > a").attr("target"));
 
         setHref($(obj).find("> ul > li:not('.emptyArea'):eq(0)"), org);
       } else {
@@ -1655,9 +1657,7 @@ function initHeaderUtil() {
   $(document).on("click", ".btn_logout, .btn_topLogout", function () {
     frameBtnObj = $(this);
     $("body").css("overflow-y", "hidden");
-    $(
-      '<iframe id="iframeLogoutPop" src="https://dream.kotra.or.kr/kotranews/cms/frCom/actionLogoutPop.do" class="pop_iframe on" height="100%" scrolling="no" frameborder="0" title="로그아웃 팝업"/>'
-    ).appendTo($("body #container"));
+    $('<iframe id="iframeLogoutPop" src="https://dream.kotra.or.kr/kotranews/cms/frCom/actionLogoutPop.do" class="pop_iframe on" height="100%" scrolling="no" frameborder="0" title="로그아웃 팝업"/>').appendTo($("body #container"));
   });
 
   $(document).on("click", ".btn_login, .btn_topLogin", function () {
@@ -1778,8 +1778,8 @@ function initSitemap() {
   if ($mapNav.length && !$mapNav.hasClass("mCustomScrollbar")) {
     $mapNav.mCustomScrollbar({
       /* keyboard enable 시 .mCustomScrollBox 에 tabindex=0 이 붙음 → Tab 순서 오염 */
-      keyboard: { enable: false },
-      advanced: { autoScrollOnFocus: true }
+      keyboard: {enable: false},
+      advanced: {autoScrollOnFocus: true}
     });
     $mapNav.find(".mCustomScrollBox").removeAttr("tabindex");
   }
@@ -1792,14 +1792,14 @@ function initSitemap() {
       var el = this;
       if ($nav.length && $nav.data("mCS")) {
         try {
-          $nav.mCustomScrollbar("scrollTo", el, { scrollInertia: 200 });
+          $nav.mCustomScrollbar("scrollTo", el, {scrollInertia: 200});
         } catch (err) {
           if (el.scrollIntoView) {
-            el.scrollIntoView({ block: "nearest", inline: "nearest" });
+            el.scrollIntoView({block: "nearest", inline: "nearest"});
           }
         }
       } else if (el.scrollIntoView) {
-        el.scrollIntoView({ block: "nearest", inline: "nearest" });
+        el.scrollIntoView({block: "nearest", inline: "nearest"});
       }
     });
 
@@ -1850,19 +1850,10 @@ function shareSns(sns) {
   var winOpt = new Array();
   var snsUrl = fn_getUrl();
 
-  snsItems["facebook"] =
-    "http://www.facebook.com/share.php?t=" +
-    encodeURIComponent(snsTitle) +
-    "&u=" +
-    encodeURIComponent(snsUrl);
-  snsItems["twitter"] =
-    "https://twitter.com/intent/tweet?text=" + encodeURIComponent(snsTitle + "\n" + snsUrl);
+  snsItems["facebook"] = "http://www.facebook.com/share.php?t=" + encodeURIComponent(snsTitle) + "&u=" + encodeURIComponent(snsUrl);
+  snsItems["twitter"] = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(snsTitle + "\n" + snsUrl);
   snsItems["kakao"] = "https://story.kakao.com/share?url=" + encodeURIComponent(snsUrl);
-  snsItems["blog"] =
-    "http://blog.naver.com/openapi/share?url=" +
-    encodeURIComponent(snsUrl) +
-    "&title=" +
-    encodeURIComponent(snsTitle);
+  snsItems["blog"] = "http://blog.naver.com/openapi/share?url=" + encodeURIComponent(snsUrl) + "&title=" + encodeURIComponent(snsTitle);
   snsItems["band"] = "https://band.us/plugin/share?body=" + encodeURIComponent(snsUrl);
 
   winOpt["facebook"] = "width=700, height=500, resizable=yes";
@@ -1882,7 +1873,7 @@ function fn_makeShortUrl(url) {
 
   fn_comm_ajax({
     url: "https://dream.kotra.or.kr/ajaxf/frBoard/getKotraShortUrl.do",
-    data: { url: encodeURIComponent(url) },
+    data: {url: encodeURIComponent(url)},
     dataType: "json",
     async: false,
     success: function (data) {
@@ -1927,7 +1918,7 @@ function initSnsShare() {
     if (val == null || val == "") val = "N";
     fn_comm_ajax({
       url: "https://dream.kotra.or.kr/ajaxf/frCom/setBookmark.do",
-      data: { SITE_NO: "3", MENU_NO: "140", CONTENTS_NO: "1", bookmarkYn: val },
+      data: {SITE_NO: "3", MENU_NO: "140", CONTENTS_NO: "1", bookmarkYn: val},
       dataType: "json",
       success: function (data) {
         if (data != null) {
@@ -2049,15 +2040,7 @@ function initGnbCurrentState() {
   var gnbCrt0 = $("#gnb>li:nth-child(" + gnbDep1 + ")>a");
   var gnbCrt1 = $("#gnb>li:nth-child(" + gnbDep1 + ")>a");
   var gnbCrt2 = $("#gnb>li:nth-child(" + gnbDep1 + ")>ul>li:nth-child(" + gnbDep2 + ")");
-  var gnbCrt3 = $(
-    "#gnb>li:nth-child(" +
-      gnbDep1 +
-      ")>ul>li:nth-child(" +
-      gnbDep2 +
-      ")>ul>li:nth-child(" +
-      gnbDep3 +
-      ")"
-  );
+  var gnbCrt3 = $("#gnb>li:nth-child(" + gnbDep1 + ")>ul>li:nth-child(" + gnbDep2 + ")>ul>li:nth-child(" + gnbDep3 + ")");
   /*var snbCrt1 = $("#snb>li:nth-child(" + (gnbDep1) + ")>a");
   var snbCrt2 = $("#snb>li:nth-child(" + (gnbDep1) + ")>ul>li:nth-child(" + (gnbDep2) + ")>a");
   var snbCrt3 = $("#snb>li:nth-child(" + (gnbDep1) + ")>ul>li:nth-child(" + (gnbDep2) + ")>ul>li:nth-child(" + (gnbDep3) + ")>a");*/
@@ -2258,10 +2241,7 @@ function initMobileGnb() {
 
   $("header>nav #gnb ul.menuM>li>a").click(function () {
     if (window.innerWidth < 1024) {
-      if (
-        $(this).parent("li").attr("class") == "child" ||
-        $(this).parent("li").attr("class") == "child on"
-      ) {
+      if ($(this).parent("li").attr("class") == "child" || $(this).parent("li").attr("class") == "child on") {
         $("header>nav #gnb li").removeClass("act");
         $(this).parent("li").addClass("act");
 
@@ -2278,20 +2258,14 @@ function initMobileGnb() {
 
   $("header>nav #gnb ul.menuS>li>a").click(function () {
     if (window.innerWidth < 1024) {
-      if (
-        $(this).parent("li").attr("class") == "child" ||
-        $(this).parent("li").attr("class") == "child on"
-      ) {
+      if ($(this).parent("li").attr("class") == "child" || $(this).parent("li").attr("class") == "child on") {
         $("header>nav #gnb .menuS>li").removeClass("act");
         $("header>nav #gnb .menuSS").slideUp(200);
         $(this).parent("li").addClass("act");
         $(this).siblings(".menuSS").slideDown(200);
 
         return false;
-      } else if (
-        $(this).parent("li").attr("class") == "child act" ||
-        $(this).parent("li").attr("class") == "child on act"
-      ) {
+      } else if ($(this).parent("li").attr("class") == "child act" || $(this).parent("li").attr("class") == "child on act") {
         $(this).parent("li").removeClass("act");
         $(this).siblings(".menuSS").slideUp(200);
 
@@ -2316,7 +2290,7 @@ function initFooterExtras() {
   $("#btn_top").on("click", function () {
     $("html, body")
       .stop()
-      .animate({ scrollTop: 0 }, 150, function () {
+      .animate({scrollTop: 0}, 150, function () {
         var $target = $("header a").filter(":visible").first();
         if ($target.length) {
           $target.focus();
@@ -2587,13 +2561,8 @@ function initMastheadSitemapBox() {
     var $p = $panel();
     $("html").css("overflow", "");
     $("body").css("overflow", "");
-    $("html, body").animate({ scrollTop: sitemapPrevLoc }, 0);
-    $p.addClass("off")
-      .removeClass("on")
-      .attr("aria-hidden", "true")
-      .removeAttr("role")
-      .removeAttr("aria-modal")
-      .removeAttr("aria-label");
+    $("html, body").animate({scrollTop: sitemapPrevLoc}, 0);
+    $p.addClass("off").removeClass("on").attr("aria-hidden", "true").removeAttr("role").removeAttr("aria-modal").removeAttr("aria-label");
     $("#dim").removeClass("on");
     setBackgroundInert(false);
     $trigger().attr("aria-expanded", "false").focus();
@@ -2678,7 +2647,7 @@ function initMastheadSitemapBox() {
               $nav.mCustomScrollbar("scrollTo", delta);
             } else {
               var rel = (delta > 0 ? "+=" : "-=") + Math.abs(delta);
-              $nav.mCustomScrollbar("scrollTo", rel, { scrollInertia: 120 });
+              $nav.mCustomScrollbar("scrollTo", rel, {scrollInertia: 120});
             }
             return;
           }
@@ -2902,7 +2871,7 @@ function initAccessibility() {
   if ($("#contents").length && !$("#contents").is("main") && !$("main#contents").length) {
     $("#contents").each(function () {
       var $el = $(this);
-      var $main = $("<main id=\"contents\"></main>");
+      var $main = $('<main id="contents"></main>');
       $main.append($el.contents());
       $.each(this.attributes, function () {
         if (this.name === "id" || this.name === "role") return;
@@ -2948,16 +2917,8 @@ function initAccessibility() {
         if (gnb_loc > 0) {
           $(this).parent("li").prev("li").find("a").first().trigger("mouseover");
           if ($(this).prev("li").hasClass("child")) {
-            if (
-              $("header>nav #gnb>li:nth-child(" + gnb_loc + ") .menuM>li:last-child").hasClass(
-                "child"
-              )
-            ) {
-              $(
-                "header>nav #gnb>li:nth-child(" +
-                  gnb_loc +
-                  ") .menuM>li:last-child .menuS>li:last-child"
-              )
+            if ($("header>nav #gnb>li:nth-child(" + gnb_loc + ") .menuM>li:last-child").hasClass("child")) {
+              $("header>nav #gnb>li:nth-child(" + gnb_loc + ") .menuM>li:last-child .menuS>li:last-child")
                 .find("a")
                 .first()
                 .focus();
@@ -2988,8 +2949,7 @@ function initAccessibility() {
    *GBN 하위 메뉴중 display:none 을 제외한 마지막 객체 제어
    */
   //Show, hide 상태 검증 변수 브라우저별 display:none 띄워쓰기 달라서 경우의 수에 따라 검증 범위 확장
-  var TargetState =
-    "[style*='display:none'], [style*='display: none'], [style*='display :none'], [style*='display : none']";
+  var TargetState = "[style*='display:none'], [style*='display: none'], [style*='display :none'], [style*='display : none']";
 
   $("header>nav #gnb>li")
     .not(TargetState)
@@ -3051,9 +3011,7 @@ function initAccessibility() {
 function initMobileAccessibility() {
   var ns = ".mobileA11yHeader";
   var $logoSel = "header .logo a, .header_news .logo a";
-  var $bindSel =
-    $logoSel +
-    ", .header_news .btn_navi.all, header .mBtn_topMenu, header .gnb_util .btn_mypage, header .gnb_util .btn_login, header .gnb_util .btn_search";
+  var $bindSel = $logoSel + ", .header_news .btn_navi.all, header .mBtn_topMenu, header .gnb_util .btn_mypage, header .gnb_util .btn_login, header .gnb_util .btn_search";
 
   function isTab(e) {
     return e.key === "Tab" || e.keyCode === 9 || e.which === 9;

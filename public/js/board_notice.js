@@ -1,7 +1,7 @@
 /*
  * CMS 게시물 상세(__news_page15 공지사항, 키워드, 첨부파일).
  * /ajaxf/frBoard, /kotranews/cms/board 경로는 원본과 같다.
- * board_detail.js(뉴스 상세)와 같이 로드하지 않는다.
+ * board_list.js 보다 뒤에 로드한다. board_detail.js(뉴스 상세)와는 같이 로드하지 않는다.
  */
 var gbn = '';
 
