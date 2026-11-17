@@ -22,14 +22,12 @@
 .board_reply__date{ font-size: 16px; color: #666; letter-spacing: -.3125px; white-space: nowrap; } 
 .board_reply dd{ min-height: 120px; padding: 15px 30px; background-color: #f7f7f7; font-size: 16px; color:#0f0f0f; letter-spacing: -.3125px; } /*// 게시물 답글 */
 
-.lineList_v .txtL>strong {display:inline-block;overflow:hidden;max-width:100%;box-sizing:border-box;
+.lineList_v .txtL>h2,
+.lineList_v .txtL>strong {display:inline-block;overflow:hidden;max-width:100%;padding-right:130px;box-sizing:border-box;
     // color: #111;
     color:#0f0f0f;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:34px;font-weight:700;line-height:45px;letter-spacing:-0.5px;}
+.lineList_v .txtL>h2 .txtOpt,
 .lineList_v .txtL>strong .txtOpt {margin-right:7px;}
-.lineList_v .txtL>h2 {display:inline-block;overflow:hidden;max-width:100%;padding-right:130px;box-sizing:border-box;
-    // color: #111;
-    color:#0f0f0f;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:34px;font-weight:700;line-height:45px;letter-spacing:-0.5px;box-sizing:border-box;}
-.lineList_v .txtL>h2 .txtOpt {margin-right:7px;}
 .lineList_v .txtL .ico_new {margin:0 0 0 5px;vertical-align:middle;}
 .lineList_v .txtInfo {padding-top:7px;font-size:0;text-align:left; display: flex; align-items: center; justify-content: space-between;} /*20240729수정*/
 .lineList_v .txtInfo ul {display:inline-block;font-size:0;vertical-align:top;}
@@ -265,7 +263,8 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
 .lineList_v .contTit_s:nth-child(n+2) {margin-top:30px;}
 .lineList_v.typeReportView  {border-top:1px solid #333 !important;}
 .lineList_v.typeReportView .txtL>strong {letter-spacing:-1px;}
-.lineList_v.typeReportView .txtL>h2 {padding-right:160px;letter-spacing:-1px;}
+.lineList_v.typeReportView .txtL>h2,
+.lineList_v.typeReportView .txtL>strong {padding-right:160px;letter-spacing:-1px;}
 .lineList_v.typeReportView dt {position:relative;padding:56px 30px 70px 265px !important;}
 .lineList_v.typeReportView dt .thumnail {position:absolute;left:0;top:20px;width:204px;height:290px;border:1px solid #e7e7e7;box-sizing:border-box;}
 .lineList_v.typeReportView dt .thumnail>img {display:block;width:100%;height:100%;}

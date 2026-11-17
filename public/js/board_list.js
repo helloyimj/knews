@@ -261,7 +261,7 @@
 		if ($("#listForm [name=pRptNo]").length) return;
 		/* 진출기업(__news_page9)는 board_invest.js 가 담당한다 */
 		if ($(".invest_companyInfo").length || $(".board_area[data-board-type=invest]").length) return;
-		/* 국별모아드림 항목 상세(__news_page14 투자환경 등)는 board_nation_item.js 가 담당한다 */
+		/* 국별모아드림 항목 상세(__news_page14 투자환경 등)는 board_nation.js 가 담당한다 */
 		if ($("#pageTab").length || $("#newsBody").length) return;
 
 		if (window.datePickerController) {

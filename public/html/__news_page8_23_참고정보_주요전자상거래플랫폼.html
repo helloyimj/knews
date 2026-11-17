@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>주요 전자상거래 플랫폼 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+    <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 주요 전자상거래 플랫폼, 국가지역정보" />
+    <meta name="description" content="주요 전자상거래 플랫폼 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:title" content="주요 전자상거래 플랫폼 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:description" content="주요 전자상거래 플랫폼 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+    <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+    <link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+    <script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+    <!-- slider / scroll -->
+    <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+    <script src="../js/lib/slick/slick.min.js"></script>
+    <script src="../js/lib/slick/slick.acc.js"></script>
+    <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+    <!-- datepicker + UI 위젯 -->
+    <script src="../js/lib/datepicker_master/datepicker.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+    <script src="../js/lib/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+    <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+    <!-- board UI / form / ajax / tmpl -->
+    <script src="../js/lib/board.js"></script>
+    <script src="../js/lib/jquery.form.js"></script>
+    <script src="../js/lib/comm_fr.js"></script>
+    <script src="../js/lib/util.js"></script>
+    <script src="../js/lib/jquery.tmpl.js"></script>
+
+    <!-- utility -->
+    <script src="../js/lib/clipboard.min.js"></script>
+    <script src="../js/lib/printThis.js"></script>
+    <script src="../js/lib/bluebird.min.js"></script>
+    <script src="../js/lib/jspdf.min.js"></script>
+    <script src="../js/lib/html2canvas.min.js"></script>
+    <script src="../js/cms_file.js"></script>
+
+    <!-- layout -->
+    <script src="../js/layout_common.js"></script>
+    <script src="../js/header_news.js"></script>
+    <script src="../js/breadcrumb.js"></script>
+
+    <!-- SNS / logger -->
+    <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <script src="../js/logger.js"></script>
+
+    <!-- page board -->
+    <script src="../js/board_list.js"></script>
+    <script src="../js/board_nation.js"></script>
+
+  </head>
+
+  <body class="typeSub">
+    <!-- 스킵 메뉴 -->
+    <div id="skip_menu"></div>
+
+    <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+      <input type="hidden" name="searchTxt" />
+      <input type="hidden" name="tDiv" value="ALL" />
+      <input type="hidden" name="pRetUrl" />
+    </form>
+    <!-- 헤더 -->
+    <div id="dim"></div>
+    <div id="gnb_dim"></div>
+    <div id="masthead_kotra"></div>
+    <div id="header"></div>
+    <!-- 사이트맵 -->
+    <!-- <section class="sitemapBox"></section> -->
+
+    <!-- container -->
+    <div id="container">
+      <div id="snb_board"></div>
+      <main id="contents">
+        <!-- 브레드크럼, 페이지 SNS 공유 -->
+        <div id="pnb"></div>
+        <article>
+          <h3 class="sr-only">주요 전자상거래 플랫폼</h3>
+          <form id="listForm" method="post">
+          		<input type="hidden" name="pRegnCd" value="01">
+          		<input type="hidden" name="pNatCd" value="104">
+          	</form>
+          	<form id="sendForm" method="post">
+          		<input type="hidden" name="pageNo" id="pageNo" value="">
+          		<input type="hidden" name="pagePerCnt" value="10">
+          		<input type="hidden" name="SITE_NO" value="3">
+          		<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+          		<input type="hidden" name="CONTENTS_NO" value="1">
+          		<input type="hidden" name="uperCd" value="4">
+          		<input type="hidden" name="ctgySn" value="490">
+          		<input type="hidden" name="lowerCtgySn" value="">
+          		<input type="hidden" name="pRegnCd" value="01">
+          		<input type="hidden" name="pNatCd" value="104">
+          		<div class="sub_util">
+          			<div class="btnGrp">
+          				<!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+          				<select id="upperIem" class="inp_s" title="정보 구분">
+          					<option value="1" data-idno="404">일반</option>
+          					<option value="2" data-idno="408">무역</option>
+          					<option value="3" data-idno="414">투자</option>
+          					<option value="4" data-idno="423" selected="">참고정보</option>
+          				</select>
+          				<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+          				<button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+          			</div>
+          		</div>
+          		<div class="contTit_line nationTit">미얀마</div>
+          		<div id="pageTab">
+
+			<ul class="tabList tab11" role="tablist">
+				
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 423)" id="423" data-idno="004001000000000" data-name="시장특성" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">시장특성
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:11:52.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 424)" id="424" data-idno="004002000000000" data-name="비즈니스 에티켓" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">비즈니스 에티켓
+								<span class="iUpdate" data-updt-dt="2026-11-06 13:52:27.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 490)" id="490" data-idno="004120000000000" data-name="주요 전자 상거래 플랫폼" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">주요 전자 상거래 플랫폼
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:54:24.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 425)" id="425" data-idno="004003000000000" data-name="현지 진출 성공사례" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">현지 진출 성공사례
+								<span class="iUpdate" data-updt-dt="2026-11-06 14:28:36.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 426)" id="426" data-idno="004004000000000" data-name="출입국 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출입국 안내
+								<span class="iUpdate" data-updt-dt="2026-11-06 10:15:50.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 427)" id="427" data-idno="004005000000000" data-name="유관기관" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">유관기관
+								<span class="iUpdate" data-updt-dt="2026-10-29 22:17:13.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 428)" id="428" data-idno="004006000000000" data-name="물가정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">물가정보
+								<span class="iUpdate" data-updt-dt="2026-10-30 11:40:28.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 429)" id="429" data-idno="004007000000000" data-name="출장정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출장정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:06:10.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 430)" id="430" data-idno="004008000000000" data-name="생활정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">생활정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:21:52.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 431)" id="431" data-idno="004009000000000" data-name="KOTRA 무역관 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">KOTRA 무역관 안내
+								<span class="iUpdate" data-updt-dt="2026-10-29 21:54:02.0">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 488)" id="488" data-idno="004011000000000" data-name="전시회 정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">전시회 정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:26:56.0">update</span>
+			        	</a>
+			        </li>
+
+			</ul>
+
+		</div>
+
+<div id="tabpanel-page" role="tabpanel" aria-labelledby="490">
+
+<div id="contTab_line">
+
+			<ul class="tabList tab1" role="tablist">
+				
+
+
+				<li><a href="#" id="579" data-idno="0" class="lowerCtgy lowerCtgy_0 on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-cont">주요 전자 상거래 플랫폼</a></li>
+
+			</ul>
+
+		</div>
+
+<div id="tabpanel-cont" role="tabpanel" aria-labelledby="579">
+<div class="nation_areainfo border_vCustom_contBottom">
+          			<div class="view_country_overview selectOption">
+          				<div class="list_Item">
+          					<div class="country on"><p class="nation"><span class="tit">주요전자상거래 플랫폼</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+          					<div class="info_list" style="display: block;">
+          						<div class="subTab_Cont on">
+          							<div class="lineTop_tbArea">
+          								<table class="lineTop_tb2">
+          									<caption><p>기관명, 전화번호, 주소, 홈페이지, 비고에 대한 정보를 알 수 있는 표</p>
+          									</caption>
+          									<colgroup>
+          										<col style="width:20%">
+          										<col style="width:80%">
+          									</colgroup>
+          									<tbody>
+          										<tr>
+          											<th scope="col">사이트이름</th>
+          											<td class="txtL">Citymall</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">사이트주소</th>
+          											<td class="txtL">https://www.citymall.com.mm/ </td>
+          										</tr>
+          										<tr>
+          											<th scope="col">개요</th>
+          											<td class="txtL">미얀마 최대의 오프라인 유통체인 Citymall Holdings Limited(이하 CMHL)사에서 론칭한 전자상거래 플랫폼이다. CMHL사는 Citymart, Market Place, Ocean 등 자사가 보유한 오프라인 매장과 연계한 운용으로 시너지 효과를 모색하고 있다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">설립연도 및 매출규모, 고용인원</th>
+          											<td class="txtL">CMHL사는 온라인 서비스를 2017년도에 개설하였다. 참고로 오프라인 매장은 1985년부터 시작해 업력이 긴 편이다. CMHL사는 매출 규모는 공개하지 않았으며, 고용 인원은 약 8,000명 이상이라고 밝혔다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">주요 판매 품목</th>
+          											<td class="txtL">식품, 전자제품, 화장품, 아동용품, 생활소비재 등 오프라인 매장에서 취급하는 대부분의 상품을 판매한다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">특징</th>
+          											<td class="txtL">운영사는 미얀마를 대표하는 유통회사로 대형 오프라인 매장을 보유한 것이 특징이다. 현재는 온오프라인 연계 프로모션, 할인 등 융복합 판촉활동도 전개하고 있다.</td>
+          										</tr>
+          									</tbody>
+          									<tbody></tbody>
+          								</table>
+          							</div>
+          							<div class="lineTop_tbArea">
+          								<table class="lineTop_tb2">
+          									<caption><p>기관명, 전화번호, 주소, 홈페이지, 비고에 대한 정보를 알 수 있는 표</p>
+          									</caption>
+          									<colgroup>
+          										<col style="width:20%">
+          										<col style="width:80%">
+          									</colgroup>
+          									<tbody>
+          										<tr>
+          											<th scope="col">사이트이름</th>
+          											<td class="txtL">360Mall</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">사이트주소</th>
+          											<td class="txtL">https://www.360malls.com/</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">개요</th>
+          											<td class="txtL">모기업 '360 International Company Ltd'사가 설립한 온라인 플랫폼으로 다양한 제품을 취급하고 있다. 코로나19 팬데믹으로 오프라인 유통망들이 타격을 받은 2020년부터 주목받기 시작했으며, 특히 카드결제 시스템을 선제적으로 도입해 소비자들로부터 좋은 평가를 받은 바 있다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">설립연도 및 매출규모, 고용인원</th>
+          											<td class="txtL">2014년에 설립됐으며 고용인원은 약 100명으로 플랫폼의 특성상 고용인원의 대부분은 배달원이다. 단, 기업 사정상 매출액은 공개하지 않았다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">주요 판매 품목</th>
+          											<td class="txtL">식품, 야채, 사무용품, 화장품, 전자제품 등 다양한 상품을 취급한다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">특징</th>
+          											<td class="txtL">코로나19 팬데믹을 사업 확장 기회로 활용한 대표적 성공 사례이다. 특히 신선한 식재료를 공급하는 것으로 명성을 얻었다.</td>
+          										</tr>
+          									</tbody>
+          									<tbody></tbody>
+          								</table>
+          							</div>
+          							<div class="lineTop_tbArea">
+          								<table class="lineTop_tb2">
+          									<caption><p>기관명, 전화번호, 주소, 홈페이지, 비고에 대한 정보를 알 수 있는 표</p>
+          									</caption>
+          									<colgroup>
+          										<col style="width:20%">
+          										<col style="width:80%">
+          									</colgroup>
+          									<tbody>
+          										<tr>
+          											<th scope="col">사이트이름</th>
+          											<td class="txtL">Khit Zay</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">사이트주소</th>
+          											<td class="txtL">https://www.khitzay.com/ </td>
+          										</tr>
+          										<tr>
+          											<th scope="col">개요</th>
+          											<td class="txtL">스타트업으로 창업한 전자상거래 플랫폼으로 취급 품목은 의류, 지갑, 신발 등이다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">설립연도 및 매출규모, 고용인원</th>
+          											<td class="txtL">2019년 설립됐으며 고용인원은 약 200명이다. 단, 매출액은 공개하지 않았다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">주요 판매 품목</th>
+          											<td class="txtL">의류, 신발, 엑세서리(지갑)이 주력 품목이다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">특징</th>
+          											<td class="txtL">중산층 이상이 선호하는 유명 브랜드를 취급하고 있으며, 트렌드에 맞는 신상품을 보유하고 있어 젊은 소비자들이 선호한다.
+웹사이트는 컴퓨터로 접속이 불가능하여, 휴대폰으로는 VPN으로 우회접속해야 접속할 수 있다. </td>
+          										</tr>
+          									</tbody>
+          									<tbody></tbody>
+          								</table>
+          							</div>
+          							<div class="lineTop_tbArea">
+          								<table class="lineTop_tb2">
+          									<caption><p>기관명, 전화번호, 주소, 홈페이지, 비고에 대한 정보를 알 수 있는 표</p>
+          									</caption>
+          									<colgroup>
+          										<col style="width:20%">
+          										<col style="width:80%">
+          									</colgroup>
+          									<tbody>
+          										<tr>
+          											<th scope="col">사이트이름</th>
+          											<td class="txtL">ict.com.mm</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">사이트주소</th>
+          											<td class="txtL">https://ict.com.mm/</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">개요</th>
+          											<td class="txtL">ICT.com.mm는 2013년 ICT 관련 뉴스를 다루는 'Myanmar ICT Journal' 발간을 시작으로 출범하였다. 이후 미얀마의 ICT 발전 트렌드에 발맞춰 신속히 온라인 환경으로 전환하며, 기술 뉴스·리뷰·기사 등을 제공하는 대표적인 온라인 ICT 매체로 성장했다. 2015년에는 새로운 사업 방향으로 온라인 쇼핑몰을 구축해 컴퓨터 등 다양한 IT 제품 판매를 시작했으며, 현재는 글로벌 브랜드의 노트북, 모바일폰, 데스크톱, 태블릿, TV, 디지털 카메라, 오디오 기기, 스마트 홈 솔루션, 디지털 기프트 카드, 게이밍 기어 등 폭넓은 전자·IT 제품을 취급하는 미얀마 대표 온라인 테크 리테일러로 자리 매김하고 있다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">설립연도 및 매출규모, 고용인원</th>
+          											<td class="txtL">2015년 설립됐으며 고용인원은 약 50명이다. 단, 매출액은 공개하지 않았다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">주요 판매 품목</th>
+          											<td class="txtL">노트북, 모바일폰, 데스크톱, 태블릿, TV, 디지털 카메라, 오디오 기기, 스마트 홈 솔루션, 디지털 기프트 카드, 게이밍 기어</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">특징</th>
+          											<td class="txtL">미얀마에서 온라인 쇼핑 인프라가 아직 제한적인 가운데, ICT.com.mm은 ICT·전자제품을 전문적으로 취급하는 대표적이고 신뢰도 높은 온라인 쇼핑 플랫폼으로 자리 잡고 있다.</td>
+          										</tr>
+          									</tbody>
+          									<tbody></tbody>
+          								</table>
+          							</div>
+          							<div class="lineTop_tbArea">
+          								<table class="lineTop_tb2">
+          									<caption><p>기관명, 전화번호, 주소, 홈페이지, 비고에 대한 정보를 알 수 있는 표</p>
+          									</caption>
+          									<colgroup>
+          										<col style="width:20%">
+          										<col style="width:80%">
+          									</colgroup>
+          									<tbody>
+          										<tr>
+          											<th scope="col">사이트이름</th>
+          											<td class="txtL">Builder Mall</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">사이트주소</th>
+          											<td class="txtL">https://buildermall.com.mm/</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">개요</th>
+          											<td class="txtL">2020년에는 상점들의 영업이 원활하지 않아, 건축자재·건설자재·가정용 제품 등을 온라인을 통해 판매·구매할 수 있도록 해당 플랫폼이 설립되었다. 해당 웹사이트에서는 제품 구매뿐만 아니라 판매도 가능하다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">설립연도 및 매출규모, 고용인원</th>
+          											<td class="txtL">2020년 설립됐으며 고용인원은 약 20명이다. 단, 매출액은 공개하지 않았다.</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">주요 판매 품목</th>
+          											<td class="txtL">건축자재, 건설자재, 가저용제품, 부동산 서비스 등</td>
+          										</tr>
+          										<tr>
+          											<th scope="col">특징</th>
+          											<td class="txtL">내용 없음</td>
+          										</tr>
+          									</tbody>
+          									<tbody></tbody>
+          								</table>
+          							</div>
+          						</div>
+          					</div>
+          				</div><p class="dateInfo">최종수정 : 2026-11-06 09:54</p>
+          			</div>
+          		</div>
+
+          		</div>
+<div class="board_area">
+
+          		</div>
+
+          		<div class="lineList_tb noCateg">
+          			<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+          			<table>
+          				<caption><p>국가정보 - 관련뉴스</p>
+          				</caption>
+          				<colgroup>
+          					<col style="width:7%">
+          					<col>
+          					<col style="width:12%">
+          					<col style="width:12%">
+          					<col style="width:12%">
+          				</colgroup>
+          				<thead>
+          					<tr>
+          						<th scope="col">No</th>
+          						<th scope="col">제목</th>
+          						<th scope="col">국가</th>
+          						<th scope="col">무역관</th>
+          						<th scope="col">게시일</th>
+          					</tr>
+          				</thead>
+          				<tbody id="newsBody">
+          				</tbody>
+          			</table>
+          			<div class="board_area">
+          				<div class="lineList_v">
+          					<dl><dt class="sr-only">저작권 안내</dt><dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[주요 전자 상거래 플랫폼] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+          					</dl>
+          				</div>
+          			</div>
+          		</div>
+          	</div>
+          </form>
+        </article>
+      </main>
+    </div>
+    <!-- 푸터 -->
+    <div id="footer"></div>
+  </body>
+</html>

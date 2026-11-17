@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+    <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 국별비교하기, 국가지역정보" />
+    <meta name="description" content="국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:title" content="국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:description" content="국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+    <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+    <link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+    <script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+    <!-- slider / scroll -->
+    <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+    <script src="../js/lib/slick/slick.min.js"></script>
+    <script src="../js/lib/slick/slick.acc.js"></script>
+    <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+    <!-- datepicker + UI 위젯 -->
+    <script src="../js/lib/datepicker_master/datepicker.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+    <script src="../js/lib/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+    <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+    <!-- board UI / form / ajax / tmpl -->
+    <script src="../js/lib/board.js"></script>
+    <script src="../js/lib/jquery.form.js"></script>
+    <script src="../js/lib/comm_fr.js"></script>
+    <script src="../js/lib/util.js"></script>
+    <script src="../js/lib/jquery.tmpl.js"></script>
+
+    <!-- utility -->
+    <script src="../js/lib/clipboard.min.js"></script>
+    <script src="../js/lib/printThis.js"></script>
+    <script src="../js/lib/bluebird.min.js"></script>
+    <script src="../js/lib/jspdf.min.js"></script>
+    <script src="../js/lib/html2canvas.min.js"></script>
+    <script src="../js/cms_file.js"></script>
+
+    <!-- layout -->
+    <script src="../js/layout_common.js"></script>
+    <script src="../js/header_news.js"></script>
+    <script src="../js/breadcrumb.js"></script>
+
+    <!-- SNS / logger -->
+    <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <script src="../js/logger.js"></script>
+    <!-- page board -->
+    <script src="../js/board_list.js"></script>
+    <script src="../js/board_nation_compare.js"></script>
+  </head>
+
+  <body class="typeSub">
+    <!-- 스킵 메뉴 -->
+    <div id="skip_menu"></div>
+
+    <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+      <input type="hidden" name="searchTxt" />
+      <input type="hidden" name="tDiv" value="ALL" />
+      <input type="hidden" name="pRetUrl" />
+    </form>
+    <!-- 헤더 -->
+    <div id="dim"></div>
+    <div id="gnb_dim"></div>
+    <div id="masthead_kotra"></div>
+    <div id="header"></div>
+    <!-- 사이트맵 -->
+    <!-- <section class="sitemapBox"></section> -->
+
+    <!-- container -->
+    <div id="container">
+      <div id="snb_board"></div>
+      <main id="contents">
+        <!-- 브레드크럼, 페이지 SNS 공유 -->
+        <div id="pnb"></div>
+        <article>
+          <h3 class="sr-only">국별비교하기</h3>
+<form id="listForm" method="post">
+	<input type="hidden" name="uperCd" value="1">
+	<input type="hidden" name="ctgySn" value="406">
+	<input type="hidden" name="pRegnCd" value="01">
+	<input type="hidden" name="pNatCd" value="496">
+</form>
+<form id="sendForm" method="post">
+	<input type="hidden" name="pageNo" id="pageNo" value="">
+	<input type="hidden" name="pagePerCnt" value="10">
+	<input type="hidden" name="SITE_NO" value="3">
+	<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+	<input type="hidden" name="CONTENTS_NO" value="1">
+	<input type="hidden" name="uperCd" value="1">
+	<input type="hidden" name="ctgySn" value="406">
+	<input type="hidden" name="lowerCtgySn" value="">
+	<input type="hidden" name="pRegnCd" value="01">
+	<input type="hidden" name="pNatCd" value="496">
+	<div class="sub_util">
+        <div class="radioGrp">
+            <span class="sort">비교 대상</span>
+            <span class="inp_r"><input type="radio" name="inp_r" id="inp_r1" value="0" checked=""><label for="inp_r1">2개국</label></span>
+            <span class="inp_r"><input type="radio" name="inp_r" id="inp_r2" value="1"><label for="inp_r2">4개국</label></span>
+        </div>
+		<div class="btnGrp">
+			<select id="upperIem" class="inp_s" title="정보 구분">
+			    <option value="1" data-idno="404" selected="">일반</option>
+			    <option value="2" data-idno="408">무역</option>
+			    <option value="3" data-idno="414">투자</option>
+			    <option value="4" data-idno="423">참고정보</option>
+			</select>
+			<button type="button" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></button>
+			<button type="button" class="compareOne_Btn Green" onclick="fn_view()"><span>단일국가보기</span></button>
+		</div>
+	</div>
+
+	<div id="pageTab">
+		
+			<ul class="tabList tab5" role="tablist" style="width: auto;">
+				
+					<li><a href="#" onclick="fn_compareView(1, 404)" id="404" data-idno="001001000000000" data-name="개요" role="tab" aria-selected="false" tabindex="-1">개요</a></li>
+		        
+					<li><a href="#" onclick="fn_compareView(1, 405)" id="405" data-idno="001002000000000" data-name="한국과의 관계" role="tab" aria-selected="false" tabindex="-1">한국과의 관계</a></li>
+		        
+					<li><a href="#" onclick="fn_compareView(1, 406)" id="406" data-idno="001003000000000" data-name="경제현황" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨">경제현황</a></li>
+		        
+					<li><a href="#" onclick="fn_compareView(1, 486)" id="486" data-idno="001004000000000" data-name="정치" role="tab" aria-selected="false" tabindex="-1">정치</a></li>
+		        
+					<li><a href="#" onclick="fn_compareView(1, 487)" id="487" data-idno="001005000000000" data-name="주요산업" role="tab" aria-selected="false" tabindex="-1">주요산업</a></li>
+		        
+		    </ul>
+	    
+	</div>
+
+	<div class="nation_areainfo border_vCustom_contBottom" id="compDiv">
+		<div class="view_country_overview selectOption multi">
+			<div class="list_Item">
+				<div class="select_Opt">
+					<div class="s_Group">
+						<span class="sort">대륙</span>
+						<select class="inp_s" title="대륙 선택" name="pRegnCd">
+							<option value="">대륙 선택</option>
+                            
+                                
+                                    <option value="01" selected="selected">아시아</option>
+                                
+                                    <option value="02">중동</option>
+                                
+                                    <option value="03">유럽</option>
+                                
+                                    <option value="04">북미</option>
+                                
+                                    <option value="05">중남미</option>
+                                
+                                    <option value="06">아프리카</option>
+                                
+                                    <option value="07">대양주</option>
+                                
+                            
+			            </select>
+			        </div>
+			        <div class="s_Group">
+			            <span class="sort">국가</span>
+			            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+			            	<option value="">국가 선택</option>
+ 							
+                               
+                                   <option value="288">가나</option>
+                               
+                                   <option value="320">과테말라</option>
+                               
+                                   <option value="300">그리스</option>
+                               
+                                   <option value="516">나미비아</option>
+                               
+                                   <option value="566">나이지리아</option>
+                               
+                                   <option value="710">남아프리카공화국</option>
+                               
+                                   <option value="528">네덜란드</option>
+                               
+                                   <option value="554">뉴질랜드</option>
+                               
+                                   <option value="158">대만</option>
+                               
+                                   <option value="208">덴마크</option>
+                               
+                                   <option value="214">도미니카공화국</option>
+                               
+                                   <option value="276">독일</option>
+                               
+                                   <option value="418">라오스</option>
+                               
+                                   <option value="643">러시아연방</option>
+                               
+                                   <option value="642">루마니아</option>
+                               
+                                   <option value="646">르완다</option>
+                               
+                                   <option value="454">말라위</option>
+                               
+                                   <option value="458">말레이시아</option>
+                               
+                                   <option value="484">멕시코</option>
+                               
+                                   <option value="504">모로코</option>
+                               
+                                   <option value="508">모잠비크</option>
+                               
+                                   <option value="499">몬테네그로</option>
+                               
+                                   <option value="496" selected="selected">몽골</option>
+                               
+                                   <option value="842">미국</option>
+                               
+                                   <option value="104">미얀마</option>
+                               
+                                   <option value="50">방글라데시</option>
+                               
+                                   <option value="704">베트남</option>
+                               
+                                   <option value="56">벨기에</option>
+                               
+                                   <option value="112">벨라루스</option>
+                               
+                                   <option value="72">보츠와나</option>
+                               
+                                   <option value="108">부룬디</option>
+                               
+                                   <option value="100">불가리아</option>
+                               
+                                   <option value="76">브라질</option>
+                               
+                                   <option value="682">사우디아라비아</option>
+                               
+                                   <option value="686">세네갈</option>
+                               
+                                   <option value="688">세르비아</option>
+                               
+                                   <option value="690">세이셸</option>
+                               
+                                   <option value="144">스리랑카</option>
+                               
+                                   <option value="752">스웨덴</option>
+                               
+                                   <option value="757">스위스</option>
+                               
+                                   <option value="724">스페인</option>
+                               
+                                   <option value="703">슬로바키아</option>
+                               
+                                   <option value="702">싱가포르</option>
+                               
+                                   <option value="784">아랍에미리트</option>
+                               
+                                   <option value="32">아르헨티나</option>
+                               
+                                   <option value="31">아제르바이잔</option>
+                               
+                                   <option value="12">알제리</option>
+                               
+                                   <option value="218">에콰도르</option>
+                               
+                                   <option value="231">에티오피아</option>
+                               
+                                   <option value="826">영국</option>
+                               
+                                   <option value="512">오만</option>
+                               
+                                   <option value="40">오스트리아</option>
+                               
+                                   <option value="400">요르단</option>
+                               
+                                   <option value="800">우간다</option>
+                               
+                                   <option value="860">우즈베키스탄</option>
+                               
+                                   <option value="804">우크라이나</option>
+                               
+                                   <option value="368">이라크</option>
+                               
+                                   <option value="376">이스라엘</option>
+                               
+                                   <option value="818">이집트</option>
+                               
+                                   <option value="381">이탈리아</option>
+                               
+                                   <option value="699">인도</option>
+                               
+                                   <option value="360">인도네시아</option>
+                               
+                                   <option value="392">일본</option>
+                               
+                                   <option value="894">잠비아</option>
+                               
+                                   <option value="268">조지아</option>
+                               
+                                   <option value="156">중국</option>
+                               
+                                   <option value="262">지부티</option>
+                               
+                                   <option value="716">짐바브웨</option>
+                               
+                                   <option value="203">체코</option>
+                               
+                                   <option value="152">칠레</option>
+                               
+                                   <option value="398">카자흐스탄</option>
+                               
+                                   <option value="634">카타르</option>
+                               
+                                   <option value="116">캄보디아</option>
+                               
+                                   <option value="124">캐나다</option>
+                               
+                                   <option value="404">케냐</option>
+                               
+                                   <option value="384">코트디부아르</option>
+                               
+                                   <option value="170">콜롬비아</option>
+                               
+                                   <option value="192">쿠바</option>
+                               
+                                   <option value="414">쿠웨이트</option>
+                               
+                                   <option value="191">크로아티아</option>
+                               
+                                   <option value="417">키르기스스탄</option>
+                               
+                                   <option value="834">탄자니아</option>
+                               
+                                   <option value="764">태국</option>
+                               
+                                   <option value="788">튀니지</option>
+                               
+                                   <option value="792">튀르키예</option>
+                               
+                                   <option value="591">파나마</option>
+                               
+                                   <option value="600">파라과이</option>
+                               
+                                   <option value="586">파키스탄</option>
+                               
+                                   <option value="604">페루</option>
+                               
+                                   <option value="620">포르투갈</option>
+                               
+                                   <option value="616">폴란드</option>
+                               
+                                   <option value="251">프랑스</option>
+                               
+                                   <option value="242">피지</option>
+                               
+                                   <option value="246">핀란드</option>
+                               
+                                   <option value="608">필리핀</option>
+                               
+                                   <option value="348">헝가리</option>
+                               
+                                   <option value="36">호주</option>
+                               
+                                   <option value="344">홍콩</option>
+                               
+							
+			            </select>
+			        </div>
+			    </div><div class="item"><div class="country on"><p class="nation"><span class="tit">주요 경제지표</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div><div class="info_list" style="display: block;"><div class="subTab_Cont on" style="height: 1589.72px;"><div class="lineTop_tbArea" style="margin-bottom:30px"><table class="lineTop_tb2" style="min-width:640px"><caption><p>최근 5개년 경제성장률, 명목GDP, 1인당 GDP, 1인당 명목 GDP 등 경제지표에 대한 정보를 알 수 있는 표</p></caption><colgroup><col style="width:100px"><col><col><col><col><col></colgroup><tbody><tr><th scope="col">경제지표</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr><tr><th scope="col">경제성장률(%)</th><td class="txtR">1.6</td><td class="txtR">5</td><td class="txtR">7</td><td class="txtR">4.9</td><td class="txtR">7.8</td></tr><tr><th scope="col">명목 GDP<br>(십억$)</th><td class="txtR">15.3</td><td class="txtR">17.1</td><td class="txtR">17.7</td><td class="txtR">18.3</td><td class="txtR">25.3</td></tr><tr><th scope="col">1인당 GDP(PPP, $)</th><td class="txtR">-</td><td class="txtR">-</td><td class="txtR">-</td><td class="txtR">-</td><td class="txtR">-</td></tr><tr><th scope="col">1인당 명목 GDP($)</th><td class="txtR">4,657</td><td class="txtR">5,126</td><td class="txtR">6,008</td><td class="txtR">6,898</td><td class="txtR">7,380</td></tr><tr><th scope="col">정부부채<br>(% of GDP)</th><td class="txtR">55.3</td><td class="txtR">46.8</td><td class="txtR">39.9</td><td class="txtR">38</td><td class="txtR">39.4</td></tr><tr><th scope="col">물가상승률(%)</th><td class="txtR">13.4</td><td class="txtR">13.2</td><td class="txtR">7.9</td><td class="txtR">9</td><td class="txtR">10.1</td></tr><tr><th scope="col">실업률(%)</th><td class="txtR">8.1</td><td class="txtR">5.3</td><td class="txtR">3.9</td><td class="txtR">6.1</td><td class="txtR">5.7</td></tr><tr><th scope="col">수출액<br>(백만$)</th><td class="txtR">9,247</td><td class="txtR">12,538</td><td class="txtR">15,184</td><td class="txtR">15,783</td><td class="txtR">15,761</td></tr><tr><th scope="col">수입액<br>(백만$)</th><td class="txtR">6,849</td><td class="txtR">8,704</td><td class="txtR">9,252</td><td class="txtR">11,612</td><td class="txtR">11,393</td></tr><tr><th scope="col">무역수지<br>(백만$)	</th><td class="txtR">2,398</td><td class="txtR">3,834</td><td class="txtR">5,932</td><td class="txtR">4,171</td><td class="txtR">4,368</td></tr><tr><th scope="col">외환 보유고(백만$)	</th><td class="txtR">4,159</td><td class="txtR">3,389</td><td class="txtR">4,920</td><td class="txtR">5,509</td><td class="txtR">7,321</td></tr><tr><th scope="col">이자율(%)	</th><td class="txtR">6</td><td class="txtR">11</td><td class="txtR">12</td><td class="txtR">12</td><td class="txtR">12</td></tr><tr><th scope="col">환율<br>(자국통화)	</th><td class="txtR">2,849</td><td class="txtR">3,141</td><td class="txtR">3,466</td><td class="txtR">3,390</td><td class="txtR">3,575</td></tr></tbody></table><p class="exclamS">자료원 : IMF, 몽골중앙은행, 통계청, 관세청</p></div></div></div></div><div class="item"><div class="country on"><p class="nation"><span class="tit">경제 동향</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div><div class="info_list" style="display: block;"><div class="subTab_Cont on" style=""><div class="txtContArea"><p class="txtMid">경제 동향</p><ul><li class="alignPre">(대외무역) 2025년 몽골의 교역규모는 271억 5,497만 달러를 기록했으며, 전년 대비 0.9% 감소한 것으로 나타났다. 몽골의 대외교역은 ‘20년 이후 증가세를 유지해왔으나, 2025년에는 중국의 석탄 수요 감소 등의 영향으로 소폭 감소세를 보였다. 2025년 수출액은 157억 6,115만 달러로 전년 대비 0.1% 감소했고, 수입액은 113억 9,382만 달러로 전년 대비 1.9% 감소했다. 무역수지는 43억 6,733만 달러 흑자를 기록했다. 주요 수출품인 석탄 및 광물 자원의 대중국 수출 의존도가 높은 구조로 인해 중국 경기 및 수요 변화가 몽골 교역에 큰 영향을 미치는 것으로 분석된다.
+
+(물가) 2021년 13.8%, 2022년 13.2% 등 몽골 물가는 세계 팬데믹으로 인한 국경 봉쇄 및 러-우 사태 등으로 인해 급상승했다. 이후 2023년 7.9%, 2024년 8.4%를 기록하며 안정세를 보였으나, 2025년에는 식료품 가격 및 수입물가 상승 등의 영향으로 물가상승률이 10.1%를 기록했다. 광물 수출 확대에 따른 외환보유고 증가 및 환율 안정이 수입 공산품 가격 안정에 긍정적인 영향을 주고 있으나, 대외 여건 변화에 따라 물가 변동성이 지속되는 것으로 분석된다.
+
+(외채) 2025년 기준 몽골의 총 외채 잔액은 404억 6,020만 달러로 집계됐다. 광업 개발 및 인프라 투자 확대에 따라 외채 규모가 증가하는 추세를 보이고 있으며, 대외 경제 의존도가 높은 몽골 경제 구조상 외채 비중이 비교적 높은 수준을 유지하고 있다. 한편 정부부채는 GDP 대비 약 39.4% 수준으로 나타났으며, 광물 수출 증가에 따른 재정수입 확대와 경제성장에 힘입어 비교적 안정적으로 관리되고 있는 것으로 평가된다.
+
+(외환보유고) 몽골 외환보유고는 2022년에 소폭 감소하였으나 이후 점진적으로 증가하여 2024년에는 역대 최고 수준을 기록했다. 코로나19 및 러-우 사태로 인한 수출입 감소로 외환보유고는 2022년 감소세를 보였으나, 주요 수출품인 광물의 수출 호조에 힘입어 회복세를 나타냈다. 2025년 기준 몽골 외환보유고는 73억 2,707만 달러를 기록하며 안정적인 수준을 유지하고 있다.
+
+(금리) 2020년 코로나19로 인해 기준금리가 6% 수준까지 하락했으나, 이후 인플레이션 대응을 위해 기준금리를 지속 인상하면서 2023년에는 13% 수준을 유지했다. 이후 2024년 중 일부 인하가 있었으나, 현재 기준금리는 12% 수준으로 유지되고 있다.
+
+(외국인직접투자) 몽골 외국인투자는 광업 중심으로 지속 유입되고 있다. 2025년 기준 누적 외국인직접투자(FDI) 잔액은 362억 3,100만 달러로 집계됐으며, 이 중 50.3%는 외국인투자기업의 모회사 차입금, 49.7%는 지분투자 형태로 구성되어 있다.
+
+국가별로는 네덜란드가 44%(159억 1,400만 달러)로 가장 높은 비중을 차지하고 있으며, 이어 중국 15%, 싱가포르 8%, 영국 6%, 홍콩 4% 순으로 나타났다. 외국인투자는 주로 광업 분야에 집중되고 있으며, 몽골 최대 광산인 오유 톨고이(Oyu Tolgoi) 개발사업이 투자 유입의 주요 요인으로 분석된다.
+
+네덜란드의 대몽골 투자는 주로 광업 분야에 집중되고 있으며, 중국의 대몽골 투자는 광업, 무역, 요식업 분야에서 활발하게 이루어지고 있다. 몽골의 최대 규모 광산인 OT(오유 톨고이)의 최대 투자자인 리오틴토(Rio Tinto)의 투자가 싱가포르, 네덜란드, 홍콩, 룩셈부르크 등 제3국을 경유해 유입되는 것으로 분석된다.</li></ul></div></div></div></div><div class="item"><div class="country on"><p class="nation"><span class="tit">경제 전망</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div><div class="info_list" style="display: block;"><div class="subTab_Cont on" style="height: 392.062px;"><div class="txtContArea"><p class="txtMid">경제 전망</p><ul><li>몽골 경제는 광업 부문의 성장과 구리 생산 확대에 힘입어 견조한 성장세를 이어가고 있다. 몽골 통계청에 따르면 2026년 5월 기준 경제성장률은 7.8%를 기록했으며, 이는 전년 성장률인 4.9%를 크게 상회하는 수준이다. 오유 톨고이(Oyu Tolgoi) 광산의 생산 확대와 광물 수출 증가가 경제성장의 주요 요인으로 작용한 것으로 분석된다.
+
+한편, 중국 경기 둔화에 따른 석탄 수요 변동, 국제 원자재 가격 변동성 및 높은 물가상승률은 몽골 경제의 주요 리스크 요인으로 지적되고 있다. 그럼에도 불구하고 구리 생산 확대와 광업 부문의 지속적인 투자, 농축산업 회복 등에 힘입어 당분간 안정적인 성장세가 이어질 것으로 전망된다. 아시아개발은행(ADB)은 몽골 경제가 2026년 5.7%, 2027년 6.0% 성장할 것으로 전망하고 있으며, 오유 톨고이 광산의 생산 확대와 내수 회복이 성장을 견인할 것으로 분석하고 있다.</li></ul></div></div></div></div><p class="dateInfo">최종수정 : 2026-09-10 15:02</p><div class="board_area" style="display:block"><div class="lineList_v"><dl><dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[경제현황] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd></dl></div></div>
+
+				
+			</div> 
+                    
+			<div class="list_Item">
+				<div class="select_Opt">
+					<div class="s_Group">
+						<span class="sort">대륙</span>
+						<select class="inp_s" title="대륙 선택" name="pRegnCd">
+							<option value="">대륙 선택</option>
+                            
+                                
+                                    <option value="01">아시아</option>
+                                
+                                    <option value="02">중동</option>
+                                
+                                    <option value="03">유럽</option>
+                                
+                                    <option value="04">북미</option>
+                                
+                                    <option value="05">중남미</option>
+                                
+                                    <option value="06">아프리카</option>
+                                
+                                    <option value="07">대양주</option>
+                                
+                            
+			            </select>
+			        </div>
+			        <div class="s_Group">
+			            <span class="sort">국가</span>
+			            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd"><option value="">국가 선택</option><option value="504">모로코</option><option value="682">사우디아라비아</option><option value="784">아랍에미리트</option><option value="12">알제리</option><option value="512">오만</option><option value="400">요르단</option><option value="368">이라크</option><option value="376">이스라엘</option><option value="818">이집트</option><option value="634">카타르</option><option value="414">쿠웨이트</option><option value="788">튀니지</option></select>
+			        </div>
+			    </div><div class="item"><div class="country on"><p class="nation"><span class="tit">주요 경제지표</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div><div class="info_list" style="display: block;"><div class="subTab_Cont on"><div class="lineTop_tbArea" style="margin-bottom:30px"><table class="lineTop_tb2" style="min-width:640px"><caption><p>최근 5개년 경제성장률, 명목GDP, 1인당 GDP, 1인당 명목 GDP 등 경제지표에 대한 정보를 알 수 있는 표</p></caption><colgroup><col style="width:100px"><col><col><col><col><col></colgroup><tbody><tr><th scope="col">경제지표</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr><tr><th scope="col">경제성장률(%)</th><td class="txtR">3.4</td><td class="txtR">3.2</td><td class="txtR">4.1</td><td class="txtR">3.7</td><td class="txtR">3.8</td></tr><tr><th scope="col">명목 GDP<br>(십억$)</th><td class="txtR">163.5</td><td class="txtR">194.8</td><td class="txtR">211.1</td><td class="txtR">260.1</td><td class="txtR">285.7</td></tr><tr><th scope="col">1인당 GDP(PPP, $)</th><td class="txtR">11,900</td><td class="txtR">12,890</td><td class="txtR">13,630</td><td class="txtR">16,483</td><td class="txtR">18,666</td></tr><tr><th scope="col">1인당 명목 GDP($)</th><td class="txtR">3,620</td><td class="txtR">4,230</td><td class="txtR">4,490</td><td class="txtR">4,720</td><td class="txtR">6,047</td></tr><tr><th scope="col">정부부채<br>(% of GDP)</th><td class="txtR">55.1</td><td class="txtR">48.1</td><td class="txtR">49.5</td><td class="txtR">45.7</td><td class="txtR">54</td></tr><tr><th scope="col">물가상승률(%)</th><td class="txtR">6.6</td><td class="txtR">9.7</td><td class="txtR">9.3</td><td class="txtR">5.3</td><td class="txtR">1.8</td></tr><tr><th scope="col">실업률(%)</th><td class="txtR">18.8</td><td class="txtR">16.9</td><td class="txtR">17.1</td><td class="txtR">12.7</td><td class="txtR">9.7</td></tr><tr><th scope="col">수출액<br>(백만$)</th><td class="txtR">38,600</td><td class="txtR">65,500</td><td class="txtR">55,000</td><td class="txtR">60,300</td><td class="txtR">56,400</td></tr><tr><th scope="col">수입액<br>(백만$)</th><td class="txtR">37,400</td><td class="txtR">38,700</td><td class="txtR">42,900</td><td class="txtR">56,700</td><td class="txtR">42,600</td></tr><tr><th scope="col">무역수지<br>(백만$)	</th><td class="txtR">1,200</td><td class="txtR">26,800</td><td class="txtR">12,100</td><td class="txtR">3,600</td><td class="txtR">13,800</td></tr><tr><th scope="col">외환 보유고(백만$)	</th><td class="txtR">45,300</td><td class="txtR">61,000</td><td class="txtR">68,900</td><td class="txtR">69,500</td><td class="txtR">51,700</td></tr><tr><th scope="col">이자율(%)	</th><td class="txtR">8</td><td class="txtR">8</td><td class="txtR">8</td><td class="txtR">8</td><td class="txtR">8</td></tr><tr><th scope="col">환율<br>(자국통화)	</th><td class="txtR">135</td><td class="txtR">142.11</td><td class="txtR">135.96</td><td class="txtR">134.59</td><td class="txtR">132.36</td></tr></tbody></table><p class="exclamS">자료원 : IMF(정부부채, 외환보유고), EIU(나머지)</p></div></div></div></div><div class="item"><div class="country on"><p class="nation"><span class="tit">경제 동향</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div><div class="info_list" style="display: block;"><div class="subTab_Cont on" style="height: 1334.66px;"><div class="txtContArea"><p class="txtMid">경제 동향</p><ul><li class="alignPre">2014년 이래로 저유가 기조가 지속됨에 따라 원유 수출 의존도가 높은 알제리의 경제지표는 전반적으로 악화되어 왔다. 2018년 유가가 회복세를 보이며 알제리 경제도 회복될 것으로 기대되었으나 유가 회복의 폭이 예상보다 저조했고 원유수출 이외의 부문에서 전반적인 침체를 벗어나지 못해 2018년 1.4%의 기대 이하의 경제 성장률을 기록한 것에 이어 2019년 한 해 동안 대통령 선거를 둘러싼 정치 사회적인 갈등이 장기화되며 이로 인한 영향이 경제 전반으로 확산되며 경제지표 전반이 크게 악화되었다. 2019년 알제리의 경제성장률은 1.0%를 기록했으며 2014년 2천억 달러를 상회했던 알제리의 외환 보유고는 2020년 482억 달러로 급감하였다. 
+
+2019년 한 해 동안 지속되었던 긴 정치 사회적 갈등 끝에 수립된 알제리 신정부는 2020년 초부터 알제리 경제의 체질을 개선하여 지속 가능한 성장을 위한 개혁을 추진하고자 하였다. 그러나 전 세계적인 코로나19 팬데믹 및 이로 인한 유가 폭락으로 알제리 경제는 이중고를 겪으며 정부의 개혁 의지마저 우선 과제에서 밀리게 되었다. 코로나19 확산 방지를 위해 알제리 정부가 통행제한을 실시하고 사회적 거리 확보를 위해 비 필수분야에 대해 조업 인력 1/2 감축 등의 조치를 취하게 되며 알제리 내 기업들의 경제 활동은 큰 타격을 받게 되었으며, 여기에 전 세계적 경제활동 축소로 유가가 큰 폭으로 하락하며 원유 수출에 의존하던 알제리의 대외경제 지표는 빠른 속도로 악화되었다. 원유, 가스 수출이 국가 수출의 약 90%, 정부 재정수입의 약 60%를 차지하고 있는 알제리 경제 구조 특징상 유가 폭락은 큰 악재일 수밖에 없었으며, 이에 따라 알제리 정부는 2020년 재정법 개정을 통해 정부 지출의 50%를 감축하고 부유세 증세 등 세수확보를 위한 각종 증세조치를 도입하였다. 이와 동시에 침체된 경기를 부양하고 민심의 동요를 최소화하기 위해 일반 소비자 구매력 확충 및 저소득층 지원을 위한 조치의 일환으로 최저임금 인상, 소득세 면제 대상 확대 등의 조치를 도입하였다. 알제리 정부의 이러한 노력에도 불구하고 코로나19 펜데믹이 장기화되며 2020년 실질 GDP 성장률이 -5.1%를 기록하고 원유 수출에 의존하던 재정 수입이 크게 감소하여 정부 재정 적자는 12년 연속 적자를 기록하였으며 2020년 말 기준 정부부채는 GDP의 약 46%를 기록했다. 원유 수출 감소에 따른 무역적자 또한 큰 폭으로 확대되며 2020년 경상수지 적자도 182억 달러로 GDP의 약 12% 규모로 확대된 바 있다. 이 같은 쌍둥이 적자 상황에서 알제리 정부는 정부 재정을 지탱하기 위해 외환보유고에 의존할 수밖에 없었으나 2021년 말 기준 453억 달러까지 외환보유고가 급감하면서 위기감이 증폭된 바 있다. 
+
+그러나, 2021년부터 세계 경기 회복으로 석유·가스 가격이 인상되어 산유국 알제리에는 호재로 작용하고 있다. 2020년 평균 45달러 수준이었던 유가는 2022년 100달러 이상으로 상승하였고 2024년 70달러 수준을 유지하였다. 이에 2021년 알제리 경제는 3.4% 성장으로 반등하였으며 무역수지도 흑자로 반전하였다. 2022년과 2023년에도 각각 3.2%, 4.1% 성장하여 본격적인 회복세를 이어 갔으며 2024년에는 다소 감소하긴 했으나 세계 평균보다는 높은 3.7%를 기록하였다. 2025년에도 3.8%의 경제성장률을 보이며 견조한 흐름세 유지 중이다. 가장 최신 통계 기준, 2025년 2분기 민간소비 3.9%, 공공소비 3.1%로 총소비 3.7% 증가하였다. 다만 외환보유고가 2025년 6월 기준 396억 달러로 '24년 대비 43% 감소하였는데 유가하락, 무역적자, 수입식량 가격 상승, 디나르 가치 하락 등이 주요 원인으로 꼽힌다.</li></ul></div></div></div></div><div class="item"><div class="country on"><p class="nation"><span class="tit">경제 전망</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div><div class="info_list" style="display: block;"><div class="subTab_Cont on"><div class="txtContArea"><p class="txtMid">경제 전망</p><ul><li>2025년의 경우 외부와 내부의 시각 차이가 있지만, 3% 이상의 견조한 성장흐름을 이어갈 것으로 보인다. 세계은행은 2025년 GDP 성장률을 3.4%로 예상하는데, 이는 세계 평균인 2.7%보다 높다. 국제통화기금(IMF)은 3%로 전망했다. 알제리 정부는 외부에 비해 더 긍정적으로 보고 있다. 비탄화수소 부문(석유, 가스 등 화석연료를 제외)이 5% 증가하면서 전체 경제성장률은 4.5%가 될 것으로 보고 있으며, 부문별로는 공업 6.2%, 농업 4.4%, 건설 및 공공사업 4.3%, 탄화수소 부문 2.4%가 될 것으로 예상했다. 다만, 미국과 중국 간의 무역 갈등 고조, OPEC+의 생산량 증가, 세계 석유 공급 과잉 전망 등에 따른 유가하락은 알제리 경제성장에 부정적인 영향을 미칠 수도 있을 것으로 보인다.
+
+ 2026년 알제리 경제성장률 전망 관련, 세계은행 3.8%, IMF 3.7% 예상하였고, 알제리 재무부는 4.1% 로 예산안에 발표하였다. GDP 기준 아프리카에서 4번째로 큰 국가이다. (남아공-이집트-나이지리아-알제리 순)</li></ul></div></div></div></div><p class="dateInfo">최종수정 : 2026-06-04 22:43</p><div class="board_area" style="display:block"><div class="lineList_v"><dl><dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[경제현황] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd></dl></div></div>
+
+				
+			</div> 
+		</div>
+	</div>
+	<div class="nation_areainfo border_vCustom_contBottom" id="addCompDiv" style="display: block;">
+		<div class="view_country_overview selectOption multi">
+			<div class="list_Item">
+				<div class="select_Opt">
+					<div class="s_Group">
+						<span class="sort">대륙</span>
+						<select class="inp_s" title="대륙 선택" name="pRegnCd">
+							<option value="">대륙 선택</option>
+                            
+                                
+                                    <option value="01">아시아</option>
+                                
+                                    <option value="02">중동</option>
+                                
+                                    <option value="03">유럽</option>
+                                
+                                    <option value="04">북미</option>
+                                
+                                    <option value="05">중남미</option>
+                                
+                                    <option value="06">아프리카</option>
+                                
+                                    <option value="07">대양주</option>
+                                
+                            
+			            </select>
+			        </div>
+			        <div class="s_Group">
+			            <span class="sort">국가</span>
+			            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+			            	<option value="">국가 선택</option>
+ 							
+                               
+                                   <option value="288">가나</option>
+                               
+                                   <option value="320">과테말라</option>
+                               
+                                   <option value="300">그리스</option>
+                               
+                                   <option value="516">나미비아</option>
+                               
+                                   <option value="566">나이지리아</option>
+                               
+                                   <option value="710">남아프리카공화국</option>
+                               
+                                   <option value="528">네덜란드</option>
+                               
+                                   <option value="554">뉴질랜드</option>
+                               
+                                   <option value="158">대만</option>
+                               
+                                   <option value="208">덴마크</option>
+                               
+                                   <option value="214">도미니카공화국</option>
+                               
+                                   <option value="276">독일</option>
+                               
+                                   <option value="418">라오스</option>
+                               
+                                   <option value="643">러시아연방</option>
+                               
+                                   <option value="642">루마니아</option>
+                               
+                                   <option value="646">르완다</option>
+                               
+                                   <option value="454">말라위</option>
+                               
+                                   <option value="458">말레이시아</option>
+                               
+                                   <option value="484">멕시코</option>
+                               
+                                   <option value="504">모로코</option>
+                               
+                                   <option value="508">모잠비크</option>
+                               
+                                   <option value="499">몬테네그로</option>
+                               
+                                   <option value="496">몽골</option>
+                               
+                                   <option value="842">미국</option>
+                               
+                                   <option value="104">미얀마</option>
+                               
+                                   <option value="50">방글라데시</option>
+                               
+                                   <option value="704">베트남</option>
+                               
+                                   <option value="56">벨기에</option>
+                               
+                                   <option value="112">벨라루스</option>
+                               
+                                   <option value="72">보츠와나</option>
+                               
+                                   <option value="108">부룬디</option>
+                               
+                                   <option value="100">불가리아</option>
+                               
+                                   <option value="76">브라질</option>
+                               
+                                   <option value="682">사우디아라비아</option>
+                               
+                                   <option value="686">세네갈</option>
+                               
+                                   <option value="688">세르비아</option>
+                               
+                                   <option value="690">세이셸</option>
+                               
+                                   <option value="144">스리랑카</option>
+                               
+                                   <option value="752">스웨덴</option>
+                               
+                                   <option value="757">스위스</option>
+                               
+                                   <option value="724">스페인</option>
+                               
+                                   <option value="703">슬로바키아</option>
+                               
+                                   <option value="702">싱가포르</option>
+                               
+                                   <option value="784">아랍에미리트</option>
+                               
+                                   <option value="32">아르헨티나</option>
+                               
+                                   <option value="31">아제르바이잔</option>
+                               
+                                   <option value="12">알제리</option>
+                               
+                                   <option value="218">에콰도르</option>
+                               
+                                   <option value="231">에티오피아</option>
+                               
+                                   <option value="826">영국</option>
+                               
+                                   <option value="512">오만</option>
+                               
+                                   <option value="40">오스트리아</option>
+                               
+                                   <option value="400">요르단</option>
+                               
+                                   <option value="800">우간다</option>
+                               
+                                   <option value="860">우즈베키스탄</option>
+                               
+                                   <option value="804">우크라이나</option>
+                               
+                                   <option value="368">이라크</option>
+                               
+                                   <option value="376">이스라엘</option>
+                               
+                                   <option value="818">이집트</option>
+                               
+                                   <option value="381">이탈리아</option>
+                               
+                                   <option value="699">인도</option>
+                               
+                                   <option value="360">인도네시아</option>
+                               
+                                   <option value="392">일본</option>
+                               
+                                   <option value="894">잠비아</option>
+                               
+                                   <option value="268">조지아</option>
+                               
+                                   <option value="156">중국</option>
+                               
+                                   <option value="262">지부티</option>
+                               
+                                   <option value="716">짐바브웨</option>
+                               
+                                   <option value="203">체코</option>
+                               
+                                   <option value="152">칠레</option>
+                               
+                                   <option value="398">카자흐스탄</option>
+                               
+                                   <option value="634">카타르</option>
+                               
+                                   <option value="116">캄보디아</option>
+                               
+                                   <option value="124">캐나다</option>
+                               
+                                   <option value="404">케냐</option>
+                               
+                                   <option value="384">코트디부아르</option>
+                               
+                                   <option value="170">콜롬비아</option>
+                               
+                                   <option value="192">쿠바</option>
+                               
+                                   <option value="414">쿠웨이트</option>
+                               
+                                   <option value="191">크로아티아</option>
+                               
+                                   <option value="417">키르기스스탄</option>
+                               
+                                   <option value="834">탄자니아</option>
+                               
+                                   <option value="764">태국</option>
+                               
+                                   <option value="788">튀니지</option>
+                               
+                                   <option value="792">튀르키예</option>
+                               
+                                   <option value="591">파나마</option>
+                               
+                                   <option value="600">파라과이</option>
+                               
+                                   <option value="586">파키스탄</option>
+                               
+                                   <option value="604">페루</option>
+                               
+                                   <option value="620">포르투갈</option>
+                               
+                                   <option value="616">폴란드</option>
+                               
+                                   <option value="251">프랑스</option>
+                               
+                                   <option value="242">피지</option>
+                               
+                                   <option value="246">핀란드</option>
+                               
+                                   <option value="608">필리핀</option>
+                               
+                                   <option value="348">헝가리</option>
+                               
+                                   <option value="36">호주</option>
+                               
+                                   <option value="344">홍콩</option>
+                               
+							
+			            </select>
+			        </div>
+			    </div><div class="item"><div class="info_list" style="display: block;"><div class="subTab_Cont noData on"><div class="iconTop_infoBox"><img src="https://dream.kotra.or.kr/type/dream/img/nation_areainfo/icon_noDataInfo.png" alt=""><p class="txt sDot">대륙 선택 후 해당 대륙에 존재하는 국가의 일반, 무역, 투자, 참고정보를 상세하게 확인하실 수 있습니다.</p></div></div></div></div>
+
+				
+			</div> 
+                    
+			<div class="list_Item">
+				<div class="select_Opt">
+					<div class="s_Group">
+						<span class="sort">대륙</span>
+						<select class="inp_s" title="대륙 선택" name="pRegnCd">
+							<option value="">대륙 선택</option>
+                            
+                                
+                                    <option value="01">아시아</option>
+                                
+                                    <option value="02">중동</option>
+                                
+                                    <option value="03">유럽</option>
+                                
+                                    <option value="04">북미</option>
+                                
+                                    <option value="05">중남미</option>
+                                
+                                    <option value="06">아프리카</option>
+                                
+                                    <option value="07">대양주</option>
+                                
+                            
+			            </select>
+			        </div>
+			        <div class="s_Group">
+			            <span class="sort">국가</span>
+			            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+			            	<option value="">국가 선택</option>
+ 							
+                               
+                                   <option value="288">가나</option>
+                               
+                                   <option value="320">과테말라</option>
+                               
+                                   <option value="300">그리스</option>
+                               
+                                   <option value="516">나미비아</option>
+                               
+                                   <option value="566">나이지리아</option>
+                               
+                                   <option value="710">남아프리카공화국</option>
+                               
+                                   <option value="528">네덜란드</option>
+                               
+                                   <option value="554">뉴질랜드</option>
+                               
+                                   <option value="158">대만</option>
+                               
+                                   <option value="208">덴마크</option>
+                               
+                                   <option value="214">도미니카공화국</option>
+                               
+                                   <option value="276">독일</option>
+                               
+                                   <option value="418">라오스</option>
+                               
+                                   <option value="643">러시아연방</option>
+                               
+                                   <option value="642">루마니아</option>
+                               
+                                   <option value="646">르완다</option>
+                               
+                                   <option value="454">말라위</option>
+                               
+                                   <option value="458">말레이시아</option>
+                               
+                                   <option value="484">멕시코</option>
+                               
+                                   <option value="504">모로코</option>
+                               
+                                   <option value="508">모잠비크</option>
+                               
+                                   <option value="499">몬테네그로</option>
+                               
+                                   <option value="496">몽골</option>
+                               
+                                   <option value="842">미국</option>
+                               
+                                   <option value="104">미얀마</option>
+                               
+                                   <option value="50">방글라데시</option>
+                               
+                                   <option value="704">베트남</option>
+                               
+                                   <option value="56">벨기에</option>
+                               
+                                   <option value="112">벨라루스</option>
+                               
+                                   <option value="72">보츠와나</option>
+                               
+                                   <option value="108">부룬디</option>
+                               
+                                   <option value="100">불가리아</option>
+                               
+                                   <option value="76">브라질</option>
+                               
+                                   <option value="682">사우디아라비아</option>
+                               
+                                   <option value="686">세네갈</option>
+                               
+                                   <option value="688">세르비아</option>
+                               
+                                   <option value="690">세이셸</option>
+                               
+                                   <option value="144">스리랑카</option>
+                               
+                                   <option value="752">스웨덴</option>
+                               
+                                   <option value="757">스위스</option>
+                               
+                                   <option value="724">스페인</option>
+                               
+                                   <option value="703">슬로바키아</option>
+                               
+                                   <option value="702">싱가포르</option>
+                               
+                                   <option value="784">아랍에미리트</option>
+                               
+                                   <option value="32">아르헨티나</option>
+                               
+                                   <option value="31">아제르바이잔</option>
+                               
+                                   <option value="12">알제리</option>
+                               
+                                   <option value="218">에콰도르</option>
+                               
+                                   <option value="231">에티오피아</option>
+                               
+                                   <option value="826">영국</option>
+                               
+                                   <option value="512">오만</option>
+                               
+                                   <option value="40">오스트리아</option>
+                               
+                                   <option value="400">요르단</option>
+                               
+                                   <option value="800">우간다</option>
+                               
+                                   <option value="860">우즈베키스탄</option>
+                               
+                                   <option value="804">우크라이나</option>
+                               
+                                   <option value="368">이라크</option>
+                               
+                                   <option value="376">이스라엘</option>
+                               
+                                   <option value="818">이집트</option>
+                               
+                                   <option value="381">이탈리아</option>
+                               
+                                   <option value="699">인도</option>
+                               
+                                   <option value="360">인도네시아</option>
+                               
+                                   <option value="392">일본</option>
+                               
+                                   <option value="894">잠비아</option>
+                               
+                                   <option value="268">조지아</option>
+                               
+                                   <option value="156">중국</option>
+                               
+                                   <option value="262">지부티</option>
+                               
+                                   <option value="716">짐바브웨</option>
+                               
+                                   <option value="203">체코</option>
+                               
+                                   <option value="152">칠레</option>
+                               
+                                   <option value="398">카자흐스탄</option>
+                               
+                                   <option value="634">카타르</option>
+                               
+                                   <option value="116">캄보디아</option>
+                               
+                                   <option value="124">캐나다</option>
+                               
+                                   <option value="404">케냐</option>
+                               
+                                   <option value="384">코트디부아르</option>
+                               
+                                   <option value="170">콜롬비아</option>
+                               
+                                   <option value="192">쿠바</option>
+                               
+                                   <option value="414">쿠웨이트</option>
+                               
+                                   <option value="191">크로아티아</option>
+                               
+                                   <option value="417">키르기스스탄</option>
+                               
+                                   <option value="834">탄자니아</option>
+                               
+                                   <option value="764">태국</option>
+                               
+                                   <option value="788">튀니지</option>
+                               
+                                   <option value="792">튀르키예</option>
+                               
+                                   <option value="591">파나마</option>
+                               
+                                   <option value="600">파라과이</option>
+                               
+                                   <option value="586">파키스탄</option>
+                               
+                                   <option value="604">페루</option>
+                               
+                                   <option value="620">포르투갈</option>
+                               
+                                   <option value="616">폴란드</option>
+                               
+                                   <option value="251">프랑스</option>
+                               
+                                   <option value="242">피지</option>
+                               
+                                   <option value="246">핀란드</option>
+                               
+                                   <option value="608">필리핀</option>
+                               
+                                   <option value="348">헝가리</option>
+                               
+                                   <option value="36">호주</option>
+                               
+                                   <option value="344">홍콩</option>
+                               
+							
+			            </select>
+			        </div>
+			    </div><div class="item"><div class="info_list" style="display: block;"><div class="subTab_Cont noData on"><div class="iconTop_infoBox"><img src="https://dream.kotra.or.kr/type/dream/img/nation_areainfo/icon_noDataInfo.png" alt=""><p class="txt sDot">대륙 선택 후 해당 대륙에 존재하는 국가의 일반, 무역, 투자, 참고정보를 상세하게 확인하실 수 있습니다.</p></div></div></div></div>
+
+				
+			</div> 
+		</div>
+	</div>
+          </form>
+        </article>
+      </main>
+    </div>
+    <!-- 푸터 -->
+    <div id="footer"></div>
+  </body>
+</html>

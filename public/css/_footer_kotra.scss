@@ -196,7 +196,7 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
 
     .copyright {
       font-size: 15px;
-      font-weight: normal;
+      // font-weight: normal;
     }
 
   }
@@ -208,7 +208,7 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
       display: flex;
       flex-direction: column;
       gap: 50px;
-      font-weight: normal;
+      // font-weight: normal;
 
       &::after {
         display: none;

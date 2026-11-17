@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>출장정보 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+	<meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 출장정보, 국가지역정보" />
+	<meta name="description" content="출장정보 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:title" content="출장정보 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:description" content="출장정보 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+	<link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+	<link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+	<script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+	<!-- slider / scroll -->
+	<link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+	<script src="../js/lib/slick/slick.min.js"></script>
+	<script src="../js/lib/slick/slick.acc.js"></script>
+	<script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+	<!-- datepicker + UI 위젯 -->
+	<script src="../js/lib/datepicker_master/datepicker.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+	<script src="../js/lib/jquery-ui.min.js"></script>
+	<link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+	<link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+	<!-- board UI / form / ajax / tmpl -->
+	<script src="../js/lib/board.js"></script>
+	<script src="../js/lib/jquery.form.js"></script>
+	<script src="../js/lib/comm_fr.js"></script>
+	<script src="../js/lib/util.js"></script>
+	<script src="../js/lib/jquery.tmpl.js"></script>
+
+	<!-- utility -->
+	<script src="../js/lib/clipboard.min.js"></script>
+	<script src="../js/lib/printThis.js"></script>
+	<script src="../js/lib/bluebird.min.js"></script>
+	<script src="../js/lib/jspdf.min.js"></script>
+	<script src="../js/lib/html2canvas.min.js"></script>
+	<script src="../js/cms_file.js"></script>
+
+	<!-- layout -->
+	<script src="../js/layout_common.js"></script>
+	<script src="../js/header_news.js"></script>
+	<script src="../js/breadcrumb.js"></script>
+
+	<!-- SNS / logger -->
+	<script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+	<script src="../js/logger.js"></script>
+
+	<!-- page board -->
+	<script src="../js/board_list.js"></script>
+	<script src="../js/board_nation.js"></script>
+
+</head>
+
+<body class="typeSub">
+	<!-- 스킵 메뉴 -->
+	<div id="skip_menu"></div>
+
+	<form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+		<input type="hidden" name="searchTxt" />
+		<input type="hidden" name="tDiv" value="ALL" />
+		<input type="hidden" name="pRetUrl" />
+	</form>
+	<!-- 헤더 -->
+	<div id="dim"></div>
+	<div id="gnb_dim"></div>
+	<div id="masthead_kotra"></div>
+	<div id="header"></div>
+	<!-- 사이트맵 -->
+	<!-- <section class="sitemapBox"></section> -->
+
+	<!-- container -->
+	<div id="container">
+		<div id="snb_board"></div>
+		<main id="contents">
+			<!-- 브레드크럼, 페이지 SNS 공유 -->
+			<div id="pnb"></div>
+			<article>
+				<h3 class="sr-only">출장정보</h3>
+				<form id="listForm" method="post">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="104">
+				</form>
+				<form id="sendForm" method="post">
+					<input type="hidden" name="pageNo" id="pageNo" value="">
+					<input type="hidden" name="pagePerCnt" value="10">
+					<input type="hidden" name="SITE_NO" value="3">
+					<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+					<input type="hidden" name="CONTENTS_NO" value="1">
+					<input type="hidden" name="uperCd" value="4">
+					<input type="hidden" name="ctgySn" value="429">
+					<input type="hidden" name="lowerCtgySn" value="">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="104">
+					<div class="sub_util">
+						<div class="btnGrp">
+							<!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+							<select id="upperIem" class="inp_s" title="정보 구분">
+								<option value="1" data-idno="404">일반</option>
+								<option value="2" data-idno="408">무역</option>
+								<option value="3" data-idno="414">투자</option>
+								<option value="4" data-idno="423" selected="">참고정보</option>
+							</select>
+							<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+							<button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+						</div>
+					</div>
+					<div class="contTit_line nationTit">미얀마</div>
+					<div id="pageTab">
+
+						<ul class="tabList tab11" role="tablist">
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 423)" id="423" data-idno="004001000000000" data-name="시장특성" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">시장특성
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:11:52.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 424)" id="424" data-idno="004002000000000" data-name="비즈니스 에티켓" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">비즈니스 에티켓
+								<span class="iUpdate" data-updt-dt="2026-11-06 13:52:27.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 490)" id="490" data-idno="004120000000000" data-name="주요 전자 상거래 플랫폼" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">주요 전자 상거래 플랫폼
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:54:24.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 425)" id="425" data-idno="004003000000000" data-name="현지 진출 성공사례" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">현지 진출 성공사례
+								<span class="iUpdate" data-updt-dt="2026-11-06 14:28:36.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 426)" id="426" data-idno="004004000000000" data-name="출입국 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출입국 안내
+								<span class="iUpdate" data-updt-dt="2026-11-06 10:15:50.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 427)" id="427" data-idno="004005000000000" data-name="유관기관" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">유관기관
+								<span class="iUpdate" data-updt-dt="2026-10-29 22:17:13.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 428)" id="428" data-idno="004006000000000" data-name="물가정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">물가정보
+								<span class="iUpdate" data-updt-dt="2026-10-30 11:40:28.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 429)" id="429" data-idno="004007000000000" data-name="출장정보" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">출장정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:06:10.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 430)" id="430" data-idno="004008000000000" data-name="생활정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">생활정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:21:52.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 431)" id="431" data-idno="004009000000000" data-name="KOTRA 무역관 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">KOTRA 무역관 안내
+								<span class="iUpdate" data-updt-dt="2026-10-29 21:54:02.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(4, 488)" id="488" data-idno="004011000000000" data-name="전시회 정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">전시회 정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:26:56.0">update</span>
+			        	</a>
+			        </li>
+
+						</ul>
+
+					</div>
+
+					<div id="tabpanel-page" role="tabpanel" aria-labelledby="429">
+
+						<div id="contTab_line">
+
+							<ul class="tabList tab7" role="tablist">
+
+
+
+								<li><a href="#" id="545" data-idno="0" class="lowerCtgy lowerCtgy_0 on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-cont">환전</a></li>
+
+
+								<li><a href="#" id="546" data-idno="1" class="lowerCtgy lowerCtgy_1" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">교통</a></li>
+
+
+								<li><a href="#" id="547" data-idno="2" class="lowerCtgy lowerCtgy_2" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">통신</a></li>
+
+
+								<li><a href="#" id="548" data-idno="3" class="lowerCtgy lowerCtgy_3" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">주요명소</a></li>
+
+
+								<li><a href="#" id="549" data-idno="4" class="lowerCtgy lowerCtgy_4" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">식당</a></li>
+
+
+								<li><a href="#" id="550" data-idno="5" class="lowerCtgy lowerCtgy_5" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">호텔</a></li>
+
+
+								<li><a href="#" id="551" data-idno="6" class="lowerCtgy lowerCtgy_6" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">치안</a></li>
+
+							</ul>
+
+						</div>
+
+						<div id="tabpanel-cont" role="tabpanel" aria-labelledby="545">
+							<div class="nation_areainfo border_vCustom_contBottom">
+								<div class="view_country_overview selectOption">
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">환전</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">통화체계</p>
+													<ul><li>미얀마의 화폐는 짜트(Kyat)로서 ကျပ် 로 표기한다. 약어로는 Ks, K 또는 Kt로 표기하기도 한다. 권종은 50, 100, 200, 500, 1,000, 5,000, 10,000짜트(Kyat)로 구성되어 있으며, 동전없이 모든 권종이 지폐로 유통되는 것이 특징이다.</li>
+													</ul><p class="txtMid">환전방법</p>
+													<ul><li class="alignPre">시내 호텔, 대형마트에 있는 환전소와 일반 환전소 등에서 환전이 가능하며 여행자 수표는 통용되지 않는다. 다만 호텔에서 환전할 경우 일반 시장 환율보다 낮은 환율이 적용되는 경우가 많다. 고시환율은 미화 $100권 지폐에 적용되는 교환비를 의미하며, 미화 $50 이상의 고액권과 낮은 권종에 적용되는 환율이 상이하므로 환전 시 유의가 필요하다. 특히 경미한 접힘 및 오염에도 환전을 거부하거나 환율을 삭감하는 것이 일반적이므로 반드시 미화 신권을 준비해야 하며, 운반 중 지폐가 손상되지 않도록 해야 한다.</li>
+													</ul><p class="txtMid">신용카드 이용</p>
+													<ul><li class="alignPre">신용카드는 일부 호텔과 고급 레스토랑, 대형 마트에서만 사용이 가능하다. 또한 카드 사용에 대한 수수료로 평균 3~5%를 추가 청구되는 경우가 많으며 매장의 결제 오류로 신용카드를 사용하지 못하는 상황이 자주 발생하므로 항시 현금사용을 가정하는 것이 좋다.</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">교통</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">교통상황</p>
+													<ul><li class="alignPre">광대한 국토에 비해 육상 교통 인프라가 매우 열악한 편이며 이 때문에 도시간 원거리 이동에는 국내선 항공편이 자주 활용되고 있다. 현재는 양곤을 중심으로 주요 도시 간 정기, 비정기 노선이 개설되어 있다. 고속도로는 양곤-네피도-만달레이를 연결하는 구간이 개통되어 있으며, 양곤에서 네피도까지 편도 약 4시간, 만달레이까지는 8시간 소요된다. 
+
+양곤 시내에서 대중 교통 수단으로는 택시가 가장 유용하다. 버스는 혼잡하며 위생 상태가 좋지 못하고 위험한 상황이 발생하는 경우도 있기 때문에 외국인은 탑승하지 않는 것이 좋다. 택시는 미터기 없이 흥정으로 가격을 정하는 경우가 대부분이므로 '그랩(Grab)' 어플리케이션을 이용해 사전에 가격을 정하고 탑승하는 것이 좋다. 양곤 시내 평균적인 동선에 적용되는 택시 요금은 약 5,000짜트에서 15,000짜트(미화 약 2~4달러) 사이로 매우 저렴한 편이다. 
+
+참고로 차량번호판은 등록차량의 용도에 따라 3가지 색상으로 구분되며 적색은 영업용, 흑색은 개인용, 흰색은 외교관용 차량을 의미한다. 드물게 확인되는 청색 번호판은 특수 차량이다. 교통체계는 우리나라와 같이 좌측 운전석을 기준으로 맞춰져 있으나 실제로는 일본에서 수입되는 중고 차량이 많아 공도에도 우측 운전석 차량이 다수 혼재하고 있다. 정전으로 교통신호가 작동하지 않는 경우도 많으며, 현지인들의 무단 횡단이 일반화되어 있으므로 운전에 주의가 요구된다.</li>
+													</ul><p class="txtMid">버스</p>
+													<ul><li class="alignPre">양곤 시내에는 YBS 버스가 운행 중이며 기본 요금은 400짜트로 교통카드 지불도 가능하다. 교통카드 가격은 3,000짜트이며, 주요 정류장 및 GG편의점에서 구매하거나 충전할 수 있다. </li>
+													</ul><p class="txtMid">택시</p>
+													<ul><li class="alignPre">양곤 등 도시지역에서 외국인이 이용할 수 있는 대중교통수단은 사실상 택시가 유일하다. 차량 상부에는 택시 표식이 있으며 승차 전에 가격을 협상해야 한다. 최근에는 '그랩(Grab)' 에플리케이션을 사용해서 탑승전에 가격할 수 있으며, 정한 가격 그대로 지불이 가능하다. 택시 요금은 공항에서 양곤 시내까지의 이동에 6~8달러(30,000짜트) 정도가 청구되며 시내 이동은 2~4달러(4천~8천 짜트)선이다. 일부 호텔에서는 호텔 차량으로 공항 픽업 서비스를 제공하는데 40~55달러 정도의 요금이 청구된다.</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">통신</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">핸드폰</p>
+													<ul><li class="alignPre">미얀마에서 운영 중인 통신사는 MPT,  Atom, U9, MyTel 등 4개사가 대표적이다. 핸드폰은 앞번호는 0980, 0985, 0950, 0951, 0943, 0979 등으로 통신사에 따라 다르다. 심카드는 하나에 25,000짜트로 구매가 가능하며, 심카드 구매 시 신원 등록이 의무화되어 있다. 외국인의 경우 여권으로 등록할 수 있다. 
+
+통신사 회선이 부족하기 때문에 통화 연결이 한번에 되지 않는 경우가 많다. 또한 대부분의 휴대 전화가 양곤 시내 외곽 지대에서 신호를 잡지 못한다. 한국 핸드폰을 사용할 경우 SKT, KT, LG  3개 통신사 모두 로밍이 가능하다.</li>
+													</ul><p class="txtMid">인터넷(와이파이)</p>
+													<ul><li class="alignPre">서비스 제공사로는 MPT(Myanmar Post and Telecommunication), Red Link사 등이 있으며, 최근에는 Myanmar Net, 5BB, Anada, ATOM, U9, MyTel 등의 신규 통신사들도 시장에 등장했다. 상업용 인터넷은 10Mbps 속도를 기준으로 한 달에 40만 짜트의 요금이 청구되며, 일반 가정용 인터넷 요금은 사양에 따라 19,000짜트(7Mbps)에서 40,000짜트(20Mbps)까지 다양하다. 와이파이는 대형 호텔이나 사무실 외에는 설치되어 있지 않으므로 건물 밖을 이동할때는 4G나 LTE망을 이용해 인터넷을 사용해야 한다.</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">주요명소</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<ul class="list_dotBlack" style="margin-top:15px"><li>미얀마 국립박물관(양곤)(Myanmar National Museum(Yangon) )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>명소명, 도시명, 주소, 운영시간, 휴무일, 명소소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤</td>
+															</tr>
+															<tr>
+																<th scope="col">주소</th>
+																<td class="txtL">No.66, Pyay Road, Dagon Township, Yangon. </td>
+															</tr>
+															<tr>
+																<th scope="col">운영시간 </th>
+																<td class="txtL alignPre">9:30~16:30</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">월요일, 공휴일 </td>
+															</tr>
+															<tr>
+																<th scope="col">명소소개 </th>
+																<td class="txtL alignPre">미얀마 국립박물관(양곤)은 1952년에 설립되었으며,5층짜리 건물이다. 버마 사람들의 역사, 문화, 문명과 관련된 고대 유물, 장식품, 예술 작품, 비문, 역사적 기념품들이 광범위하게 소장되어 있다. 미얀마 국립박물관은 종교문화부가 관리하고 있다. 미얀마 국립박물관(네피도)은 미얀마 행정수도인 네피디에 위치한다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">입장료는 외국인은 10,000짜트, 현지인은 1,000짜트 </td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>쉐다곤 파고다(Shwedagon Pagoda)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>명소명, 도시명, 주소, 운영시간, 휴무일, 명소소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">주소</th>
+																<td class="txtL">Bahan Road, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">운영시간 </th>
+																<td class="txtL alignPre">05:00~21:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">없음</td>
+															</tr>
+															<tr>
+																<th scope="col">명소소개 </th>
+																<td class="txtL alignPre">금(Shwe는 Golden을 의미)으로 된 다곤의 불탑 파고다라는 의미로, 미얀마인의 신성한 종교 성지이다. 2,500년 전 석가모니 부처 생존 시 미얀마 상인이 부처의 머리카락 8개를 받아와 안치한 후 불탑을 건립했으며, 초기 약 20미터에 불과했으나 계속 증축되어 현재 99m에 달한다.
+
+쉐다곤 파고다 경내에서 흔히 볼 수 있는 따자웅(Tazaung)은 불탑 주변의 건물들을 뜻한다. 따자웅은 1857년 민돈 왕의 명으로 건립이 시작되어 그 안에 많은 불상을 보존하고 있다. 이 건물들은 1895년에 전면 보수했으며, 1931년 화재로 인해 거의 전소해 1941년 다시 개축했다.
+
+미얀마에서 가장 크고 화려한 불교 유적지 중 하나로, 미얀마 불교의 다양한 관습과 전통을 한눈에 접할 수 있는 곳이다. 외국인 입장료는 20,000짜트이며, 매일 오전 6시부터 오후 10시까지 개방된다. 파고다에 들어갈 때는 신발과 양말을 벗어야 하며, 벗은 신발은 입구에 맡기거나 개인 가방에 넣어 휴대할 수 있다. 복장 규정도 엄격해, 남성은 반바지, 여성은 타이트한 바지나 짧은 치마, 깊게 파인 상의 착용 시 입장이 제한된다. 복장이 적절하지 않은 경우, 입구에서 전통의상인 롱지(Longyi)를 보증금(약 3,000짜트)을 내고 대여할 수 있다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>보족마켓(Bogyoke Aung San Market )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>명소명, 도시명, 주소, 운영시간, 휴무일, 명소소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">주소</th>
+																<td class="txtL">Bogyoke Road, Pabedan Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">운영시간 </th>
+																<td class="txtL alignPre">9:30~17:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">월요일</td>
+															</tr>
+															<tr>
+																<th scope="col">명소소개 </th>
+																<td class="txtL alignPre">시내 중심부의 최대 전통시장으로 보석, 기념품, 일상용품 등 다양한 품목이 진열되어 있다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">보족마켓은 외국인 관광객이 많이 찾는 시장이며, 코로나19로 인해 외국인 관광객 감소로 현재는 일부 가계만 운영하고 있다. </td>
+															</tr>
+														</tbody>
+													</table>
+												</div><p class="exclamS">자료원 : KOTRA양곤무역관 </p>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">식당</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on"><p class="txtMid">현지식당</p>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>양곤티하우스(Yangon Tea House )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">Golden Valley : 36 Inya Myaing Road, Golden Valley, Bahan Township, Yangon, Myanmar
+Junction Square : Room No(01-069), Crystal Tower, Junction Square, Between Pyay Road and Kyun Taw Road, Yangon, Myanmar </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">4:00~22:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">미얀마 전통 음식 중 샨누들, 전통 차, Biryani 등과 함께, Dimsum 같은 중식도 먹을 수 있는 식당이다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">https://www.rangoonteahouse.com/ </td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>르 플란테르(Le Planteur)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-791845419</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No. 80, University, Bahan Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">앙트레, 메인, 디저트 포함 시 1인당 35~105달러 선이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">11:30~20:30</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">정통 프랑스식 식당으로 분위기 있는 고급 식당이며, 가격이 다소 비싸다. 건기에는 정원에 마련된 식탁에서 남국의 정취를 느끼며 포도주를 즐길 수 있다. 12명 수용 가능한 VIP룸이 2개 있다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>로페라(L Opera)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-73030755</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No. 62 D, U Htun Nyein Street, Mayangone Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">앙트레, 메인, 디저트 포함 시 1인당 50달러 선이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">11:30~21:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">정통 이탈리아 식당으로, 스파게티나 피자를 싼 가격으로 즐길 수 있다. 건기 중 밤에는 정원에 식탁을 마련하여, 클래식 연주 속에 식사가 가능하다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>로얄거든 (Royal Garden)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-1-546923, 546202, 95-9-253000191~194</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">수프, 고기 요리, 해산물, 채소 요리 등 6-7가지 요리를 주문할 경우 1인당 20~35달러 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">6:30~21:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">깐도지 호숫가에 위치하고 있고 주변 경관이 수려하다. 요리 수준에 비해 가격이 저렴하여 현지에서 인기 있는 레스토랑이다. 딤섬을 저렴한 가격에 먹을 수 있다. 10-12명 수용 가능한 방은 4개가 있다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>복만루(Fook Mun Lau)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-1-656878, 656879</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No.102, Nawaday Cinema Garden, Kaba Aye Pagoda Road, Yangon </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">수프, 고기 요리, 해산물, 채소 요리 등 6-7가지 요리를 주문할 경우 1인당 40~55달러 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">점심 9:30~14:00
+저녁 16:30~21:30</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">중국식당으로서 음식 수준, 규모 및 시설 면에서 가장 우수한 식당으로 판단되며, 개별 룸이 많아 조용한 상담이나 접대에 편리하다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>시키데(Shikitei)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-1-250388 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">Park Royal 호텔 2층에 소재 </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">스시, 사시미, 튀김 등 코스로 할 경우 1인당 40~50달러 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">11:00~14:00
+17:00~21:30</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">Park Royal 호텔에 소재하며, 일본식 뷔폐는 30달러 수준이다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>엠포리아(Emporia )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-1-544500 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">Chatrium Hotel 1층에 소재 </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">스시, 사시미, 튀김 등 코스로 할 경우 1인당 40~60달러 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">아침 6:00~21:00
+점심 11:00~14:30
+저녁 18:00~22:00
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">분위기가 고급스럽고 정통 일본 요리를 즐길 수 있으나 가격이 다소 높은 편이다. 일요일 저녁 일식 뷔페는 50달러 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>골든크랩(Golden Crab)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-5004632, 73152892</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No.170-4/113, Anada Thuriya Road, Saw Bwa Gyi Gone Block, Mingalardon Township, Yangon. </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">수프, 고기 요리, 해산물, 채소 요리 등 4-5가지 요리를 주문할 경우, 1인당 40~50달러 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">9:00~20:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">식당 건물이 두 개 있으며 개별 룸(VIP룸)이 많아 조용한 상담이나 접대에 편리하다. 싱싱한 꽃게, 랍스터, 물고기 등을 마음대로 골라서 요리 시킬 수 있는 장점이 있다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>시드 식당 (Seeds Restaurant and Lounge )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-972784841</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No.63(A), U Htun Nyein Street, Ward 10, Mayangone Township, Yangon. </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">1인당 35~105달러 선이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">점심 11:30~14:00
+저녁 14:00 ~ 21:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">정통 유럽식과 아시아 음식을 맛 볼 수 있으며, 가격이 높은 편임. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div><p class="exclamS">자료원 : KOTRA양곤무역관 </p><p class="txtMid" style="margin-top:30px">한국식당</p>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>레알포크 식당 (Real Pork )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-887887172</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">1호점: 110, Nat Mauk Yeik Thar Lane, Bahan Township, Yangon.
+2호점: 7th Floor, No(12/A-1), Inya Yeik Thar Street, Mayangon Township, Yangon.
+3호점 : N-4B, North Wing The Secretariat Yangon, No.300, Theinphyu Road, Botatung Township, Yangon.
+4호점 : Mingalar Masoeyein Complex Compound, 80th Street, Between 26*27, Chan Aye Tharzan Township, Mandalay
+5호점 : 1st Floor,Marketplace by City Mart (6.5 Mile), Hlaing Township, Yangon.
+6호점 : Ground Floor, Wing B, Building A5, Star City, Kyaik Khauk Pagoda Road, Thanlyin Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">고기 2인분, 김치찌개, 밥 포함 세트 메뉴는 10~12 달러 수준임.
+찌개류는 2.5달러, 고기 1인분 3.2 달러 수준임. </td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">1호점 : 11:30~20:30
+2호점 : 11:30~21:00
+3호점 : 14:00~20:30
+4호점 : 11:00~20:00
+5호점 : 11:30~21:00
+6호점 : 10:00~21:00 </td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">한국 교민 사회 뿐만 아닌, 현지인 사이에도 유명함. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>강남 식당 (Gangnam Restaurant)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-421035190</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">Aung Thukha Street, (9) Miles, Mayangone Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">찌개랑 밥 포함 시 1인당 가격 8,000짜트(6달러) 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>수랏간 (Soo Rak Gan)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-799063435</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No.8K, Min Dhamma Road, Yangon
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">찌개랑 밥 포함 시 1인당 가격 8,000짜트(6달러) 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">10:00~21:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">양곤시에서 인기가 가장 많은 한식당으로서 한국 맛과 비슷하며, 회식 등을 위해 방이 마련되어 있다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>아리랑 식당 (Arirang Restaurant  )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-1-536508</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No.8, Thirimingalar Road, Kamayut Township, Yangon (Near Hledan Centre)</td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">찌개랑 밥 포함 시 1인당 가격 8,000짜트(6달러) 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">10:00~21:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">양곤시에서 인기가 가장 많은 한식당으로서 한국 맛과 비슷한 식당이다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>서라벌 (Seorabol)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-785 888999</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">1호점 : No. 15, Kan Baw Za Road, Shwe Taung Kyar ward(2), Bahan Township, Yangon
+2호점 : Unit 302D, 3rd Floor, Myanmar Plaza, No.192, Kabar Aye Pagoda Road, Bahan Township, Yangon
+3호점 : Dagon Center, Unit 68, Ground Floor, No. 262-264, Pyay Road, Yangon. </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">찌개랑 밥 포함 시 1인당 가격 8,000짜트(6달러) 수준이다.</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">1호점 : 10:00~21:00
+2호점 : 10 : 00 ~19:00
+3호점 : 10 : 00 ~19:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">양곤시에서 인기가 가장 많은 한식당으로서 한국 맛과 비슷한 식당이다. 서라벌 1호점은 Kan Baw Za Road에 위치하며, 2호점은 근처 대형 쇼핑몰인 미얀마프라쟈에 있다. 1호점에는 회식 및 대형 손님들을 위해 방이 따로 있다. 3호점(프라임호텔, M29마일호텔 '사이에2,3층'과 4호점(다곤 쇼핑센터)에 오픈하였다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>홍콩반점 (MGM Hong Kong )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-267246733</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No(6), C-2, West May Kha Lane93), Mayangone Township, Yangon, Myanmar </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">찌개랑 밥 포함 시 1인당 가격 8,000짜트(3달러) 수준이다. </td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">8:00~21:00 </td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">없음 </td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">양곤시에서 인기가 많은 한국 식당이며, 한국 맛과 비슷한 식당이다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>유가네 식당 (Yoogane Restaurant )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-79102440, 979102440</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">4층, Myanmar Plaza, Yangon. </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">9:00~16:00 </td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">유가네 식당은 미얀마 맛과 비슷한 것으로 유명함. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">유가네 식당은 1호점(Myanmar Plaza)와 2호점(Junction Mawtin) 2개 있으며, 현재 2호점은 임시 영업 중단. </td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>더 테이블 식당 (The Table Restaurant )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>식당명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호</th>
+																<td class="txtL">95-9-429994220</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL alignPre">No. 149, Parami Road, 4th Quarter, South Okkalapa Township, Yangon. </td>
+															</tr>
+															<tr>
+																<th scope="col">가격 </th>
+																<td class="txtL alignPre">김치찌개 한 개당 6500짜트로 적당한 가격 </td>
+															</tr>
+															<tr>
+																<th scope="col">영업시간 </th>
+																<td class="txtL alignPre">11:00~20:00</td>
+															</tr>
+															<tr>
+																<th scope="col">휴무일 </th>
+																<td class="txtL alignPre">수요일 </td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div><p class="exclamS">자료원 : KOTRA 양곤무역관 </p>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">호텔</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on"><p class="txtMid">호텔</p>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>파크로얄호텔 (Park Royal Hotel Yangon )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">33 Alan Pya Phaya Road, Dagon Township, Yangon,</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-8250388</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="https://www.panpacific.com/en/hotels-and-resorts/pr-yangon.html" target="_blank" title="홈페이지 이동">https://www.panpacific.com/en/hotels-and-resorts/pr-yangon.html</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Deluxe Room : USD 70.81net(Single), USD 82.14net(Double)
+Premier Room : USD 82.71 net(Single), USD 94.04net(Double)
+Orchid Club Room : USD 99.70net(Single), USD 136.53 net(Double)
+Orchid Club Studio Room : USD 125.20 net(Single), USD 162.02 net(Double)
+Orchid Club Ambassador Suite Room : USD 154.94 net(Single), USD 191.77 net(Double)
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">파크로얄호텔 은 양곤 국제공항과 45분~60분 거리에 위치하며, 관광명소인 Shwedagon Pagoda, Bogyoke Aung San시장과 15분 거리에 있다. 양곤 시내하고는 10분 거리에 위치한다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>윈덤 그랜드 양곤 호텔(Wyndhamgrand Yangon Hotel)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">No.11, Corner of Kan Yeik Thar Road U Aung Myat Road, Mingalar Taung Nyunt Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-9377188</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="https://www.wyndhamgrandyangon.com/" target="_blank" title="홈페이지 이동">https://www.wyndhamgrandyangon.com/</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Superior Room : USD 110net(Single), USD 120net(Double)
+Delux Room : USD 130net(Single), USD 140net(Double)
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">윈덤 그랜드 양곤 호텔은 5성급 호텔이며, 양곤국제공항에서 약 45분 거리에 위치한다. 주변에 양곤 관광명소인 깐도지호수(Kandawgyi Lake) 맞은 편에 있다. 호텔은 Kan Thar Yar 쇼핑 센터가 있다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>노보텔 호텔 (Novotel Yangon Max Hotel )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">459 Pyay Rd, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-2305858</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="https://novotelyangonmax.com/" target="_blank" title="홈페이지 이동">https://novotelyangonmax.com/</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Deluxe Room : USD 90net(Single), USD 100net(Double)
+Deluxe Suite Room : USD 130net(Single), USD 140net(Double)
+Executive Room : USD 110net(Single), USD 133net(Double)
+Executive Suite Room : USD 144net(Single), USD 167net(Double)
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">노보텔 호텔은 5성급 호텔이며, 양곤 국제공항에서 20분 거리, 주미얀마 한국 대사관과는 15분 거리에 위치한다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>판패시픽 호텔 (Panpacific Hotel )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">Corner of Bogyoke Aung San Road and Shwedagon Pagoda Road, Pabedan Township, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-9253810</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="https://www.panpacific.com/en/hotels-and-resorts/pp-yangon.html" target="_blank" title="홈페이지 이동">https://www.panpacific.com/en/hotels-and-resorts/pp-yangon.html</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Deluxe Room : USD 118net(Single), USD 135 net(Double)
+Premier Corner : USD 154 net(Single), USD 170 net(Double)
+Premier Studio : USD 178 net(Single), USD 195 net(Double)
+Junior Suite : USD 300 net(Single), USD 300 net(Double)
+
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">판패시픽호텔은 시내에 위치하며, 관광명소인 Shwedagon 파고다와 10분 거리, Bogyoke Aung San시장과 5분 거리에 위치한다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>롯데호텔 (Lotte Hotel)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">No. 82, Sin Phyu Shin Avenue Pyay Road, 6½ Mile, Ward 11 MM, Yangon 11052</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1- 935 1000</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="https://www.lottehotel.com/yangon-hotel/en.html" target="_blank" title="홈페이지 이동">https://www.lottehotel.com/yangon-hotel/en.html</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Deluxe Room : USD 115net(Single/Double)
+Premier Room : USD 135net(Single/Double)
+Junior Suite Room : USD 182net(Single/Double)
+Superior Suite Room : USD 305net(Single/Double)
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">롯데호텔 양곤은 미얀마인들의 성지인 쉐다곤 파고다의 북쪽, 양곤 최고 유원지인 인야 호수의 서쪽에 위치하고 있다. 아름다운 인야호수가 내려다보이는 객실, 대규모 국제행사 및 세미나를 위한 연회장, 다양한 레스토랑 등 차별화된 시설을 갖추고 있다. 또한, 카바나, 인피니티 야외수영장, 풀 바 등 다양한 야외 부대시설을 갖추고 있다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>인야레이크호텔(Inya Lake Hotel )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">No.37, Kaba Aye Pagoda Road, Yangon, Myanmar </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-966 2866</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="http://www.dusit.com" target="_blank" title="홈페이지 이동">http://www.dusit.com</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Superior Room : USD 71net
+Deluxe Room : USD 68net</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">1962년 건립 후 1995년 개축되었으며 호수(Inya Lake)를 바로 접하고 있어 자연경관이 매우 뛰어나다. 양곤 공항과 도심의 중간 위치에 있다. 양곤 공항에서 승용차로 30분 소요, 도심에서 20분 소요된다. 근처에 양곤시 최대 전시장 YCC(Yangon Convention Center)가 있다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>차트리움호텔(Chatrium(구 Nikko Royal Lake) Hotel)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>호텔명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤시</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">No.40, Natmauk Road, Yangon, Myanmar </td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-544500 </td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL"><a href="http://www.chatrium.com" target="_blank" title="홈페이지 이동">http://www.chatrium.com</a></td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">Grand Deluxe Room - USD 70net(Single), USD 80 net(Double)
+Club Deluxe Room - USD 120net(Single), USD 130 net(Double)
+Family Suite - USD 250net(Single), USD 300 net(Double)
+
+
+																</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">1998년에 오픈한 현대식 호텔로 주변에 깐도지 호수가 있어 한적한 분위기를 좋아하는 사람들에게 추천할 만하며 일본 투숙객이 많은 편이다. 양곤 공항에서 승용차로 30분 소요, 도심에서 10분이 소요된다.</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div><p class="exclamS">자료원 : KOTRA 양곤무역관 </p><p class="txtMid" style="margin-top:30px">게스트하우스</p>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>채리 게스트 하우스 (Cherry Guest House)</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>게스트하우스명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤</td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">Maha Bandula Park Street, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-9-5340623</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">MMK 35,000~40,000</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">양곤 시내에 위치하여 와이파이 사용 가능 및 조식 포함한다. 양곤 시내 유명한 파고다인 슐레 파고다와 가까워 양곤 시청, 쉐다곤 파고다와 5km 거리에 있다. 교통이 편하여 양곤 시내 길가 음식 및 현지 시장 등을 볼 수 있는 곳이다. </td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+												<ul class="list_dotBlack" style="margin-top:15px"><li>찬메이게스트하우스 (Chan Myae Guest House )</li>
+												</ul>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>게스트하우스명, 도시명, 전화번호, 주소, 영업시간, 휴무일, 소개, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col style="width:20%">
+															<col style="width:80%">
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">도시명</th>
+																<td class="txtL">양곤 </td>
+															</tr>
+															<tr>
+																<th scope="col">주소 </th>
+																<td class="txtL">Maha Bandula Park Street, Yangon</td>
+															</tr>
+															<tr>
+																<th scope="col">전화번호 </th>
+																<td class="txtL">95-1-8255870</td>
+															</tr>
+															<tr>
+																<th scope="col">홈페이지 </th>
+																<td class="txtL">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">숙박료 </th>
+																<td class="txtL alignPre">MMK 24,000~30,000</td>
+															</tr>
+															<tr>
+																<th scope="col">소개 </th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td class="txtL alignPre">내용 없음</td>
+															</tr>
+														</tbody>
+													</table>
+												</div><p class="exclamS">자료원 : KOTRA 양곤무역관 </p>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">치안</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">치안상황</p>
+													<ul><li class="alignPre">미얀마는 군부 독재와 불교 신앙의 영향으로 범죄율이 낮았으며 이로 인해 치안 상황이 매우 양호한 국가로 분류됐다. 또한 국경 지역과 일부 지역에서는 과거부터 이어져온 소수민족 무장단체와의 교전이 계속되고 있어 해당 지역 방문은 지양하는 것이 좋다. 외국인의 통행이 제한된 지역은 주미얀마 대한민국대사관의 안전 공지를 수시로 확인할 필요가 있다. 
+
+외교부는 2010년부터 카친, 샨, 라카인, 까야, 카인, 몬, 타닌타리 주 국경지대를 적색경보(철수 권고) 지역으로 구분해온바 있으며 2021년 군부 쿠데타 이후에는 전 지역에 적색경보가 내려져 있다. 2021년 국가비상사태 발생 이후 일부 지역에는 국민방위군, 소수민족무장단체와 군부 군이 교전이 일부 지역에 자주 일어나고 있다. 특히 샨(Shan)주 북부 지역, 까친(Kachin)주 북부 지역, 사가잉주(Sagaing)주 일부 지역, 꺼인(Kayin)주 일부 지역에는 교전이 자주 발생한다. 양곤시(Yangon)와 만달레이(Mandalay)시 등 대도시에는 대부분 안전하나 밤 늦게 다니는 것을 가능할 경우 피하는 게 좋다. 그리고 경찰서, 군부 시설 등을 대상으로 한 폭탄 사건이 자주 일어났으며, 해당 건물 근처를 다닐 경우 조심해야 한다. </li>
+													</ul><p class="txtMid">응급상황 대처요령</p>
+													<ul><li class="alignPre">교통사고가 발생할 경우 당사자끼리 해결하는 방법보다는 교통 경찰에 신고하는 것이 바람직하다. 신고처는 아래와 같다.
+  ㅇ 교통경찰 연락처 (양곤): 95-1-291284, 291285
+  ㅇ 앰뷸런스 (교통경찰): 95-1-500-005
+
+여권이나 지갑을 분실했을 경우에도 경찰서에 바로 신고하는 것이 좋다. 특히 선진국처럼 분실물관리시설(Lost and Found)을 운영하고 있지 않음에 유의해야 한다. 경찰신고는 국번없이 199로 가능하다.
+
+방서, 앰뷸런스, 양곤종합병원, 의료기관은 아래 번호로 연결할 수 있다.
+  ㅇ 소방서: 191, 95-291-284~5
+  ㅇ 앰뷸런스(양곤종합병원): 95-1-256-112~131
+  ㅇ 콜센터(양곤종합병원): 95-1-256-112
+
+또한 양곤시내에서 외국인이 이용할 수 있는 병원은 아래와 같다. 
+  ㅇ Kan Thar Yar Hospital : 95-1-505284
+  ㅇ Grand Hantha International Hospital : 95-9-422049911
+  ㅇ Ar Yu International Hospital : 95-1-9376200
+  ㅇ Victoria Hospital : 95-1-9666141
+  ㅇ Pinlon Hospital : 95-9-777779005
+  ㅇ Asia Royal Hospital : 95-1-538 055, 503 261
+  ㅇ Pun Hlaing International Hospital : 95-1-684-322</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div><p class="dateInfo">최종수정 : 2026-11-06 15:06</p>
+							</div>
+						</div>
+
+						<div class="board_area">
+
+						</div>
+
+						<div class="lineList_tb noCateg">
+							<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+							<table>
+								<caption><p>국가정보 - 관련뉴스</p>
+								</caption>
+								<colgroup>
+									<col style="width:7%">
+									<col>
+									<col style="width:12%">
+									<col style="width:12%">
+									<col style="width:12%">
+								</colgroup>
+								<thead>
+									<tr>
+										<th scope="col">No</th>
+										<th scope="col">제목</th>
+										<th scope="col">국가</th>
+										<th scope="col">무역관</th>
+										<th scope="col">게시일</th>
+									</tr>
+								</thead>
+								<tbody id="newsBody">
+								</tbody>
+							</table>
+							<div class="board_area">
+								<div class="lineList_v">
+									<dl><dt class="sr-only">저작권 안내</dt>
+										<dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[출장정보] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</article>
+		</main>
+	</div>
+	<!-- 푸터 -->
+	<div id="footer"></div>
+</body>
+
+</html>

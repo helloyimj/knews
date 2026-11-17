@@ -3078,7 +3078,7 @@
 #stamp_target_check .stamp_target_check{ display: grid;padding:20px; background-color: #4286ea21;grid-template-columns: repeat(auto-fill, minmax(300px, auto));grid-gap: 20px;}
 #stamp_target_check .stamp_target_check>li{}
 #stamp_target_check .stamp_target_check>li>span{display: flex;justify-content: space-between;align-items: center;}
-#stamp_target_check ul.stamp_target_check>li>span>p{margin-left: 30px;}
+#stamp_target_check ul.stamp_target_check>li>span>p{margin-left: 30px;font-size:16px;line-height:1.6;}
 #stamp_target_check .stamp_target_check>li>.inp_c>input[type=checkbox]{top: 7px;}
 #stamp_target_check .stamp_target_check>li>.inp_c>label{line-height: 30px !important;}
 #stamp_target_check .stamp_target_check>li>.inp_c>label:before{top: 7px;}
@@ -3107,6 +3107,7 @@
 }
 
 @media (max-width:1023px) {
+    #stamp_target_check ul.stamp_target_check>li>span>p{font-size:14px;line-height:1.4;}
     #stamp_target_check .stamp_target_check>li>.inp_c>label:before { top: 7px;}
     #stamp_target_check .stamp_target_check>li>.inp_c>input[type=checkbox] { top: 8px;}
     .stamp_title{height: 30px;font-size: 25px;}

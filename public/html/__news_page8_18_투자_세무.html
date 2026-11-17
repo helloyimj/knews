@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>세무 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+  <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 세무, 국가지역정보" />
+  <meta name="description" content="세무 - KOTRA 해외시장뉴스|해외경제정보드림" />
+  <meta property="og:title" content="세무 - KOTRA 해외시장뉴스|해외경제정보드림" />
+  <meta property="og:description" content="세무 - KOTRA 해외시장뉴스|해외경제정보드림" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+  <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+  <link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+  <script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+  <!-- slider / scroll -->
+  <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+  <script src="../js/lib/slick/slick.min.js"></script>
+  <script src="../js/lib/slick/slick.acc.js"></script>
+  <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+  <!-- datepicker + UI 위젯 -->
+  <script src="../js/lib/datepicker_master/datepicker.js"></script>
+  <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+  <script src="../js/lib/jquery-ui.min.js"></script>
+  <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+  <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+  <!-- board UI / form / ajax / tmpl -->
+  <script src="../js/lib/board.js"></script>
+  <script src="../js/lib/jquery.form.js"></script>
+  <script src="../js/lib/comm_fr.js"></script>
+  <script src="../js/lib/util.js"></script>
+  <script src="../js/lib/jquery.tmpl.js"></script>
+
+  <!-- utility -->
+  <script src="../js/lib/clipboard.min.js"></script>
+  <script src="../js/lib/printThis.js"></script>
+  <script src="../js/lib/bluebird.min.js"></script>
+  <script src="../js/lib/jspdf.min.js"></script>
+  <script src="../js/lib/html2canvas.min.js"></script>
+  <script src="../js/cms_file.js"></script>
+
+  <!-- layout -->
+  <script src="../js/layout_common.js"></script>
+  <script src="../js/header_news.js"></script>
+  <script src="../js/breadcrumb.js"></script>
+
+  <!-- SNS / logger -->
+  <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+  <script src="../js/logger.js"></script>
+
+  <!-- page board -->
+  <script src="../js/board_list.js"></script>
+  <script src="../js/board_nation.js"></script>
+
+</head>
+
+<body class="typeSub">
+  <!-- 스킵 메뉴 -->
+  <div id="skip_menu"></div>
+
+  <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+    <input type="hidden" name="searchTxt" />
+    <input type="hidden" name="tDiv" value="ALL" />
+    <input type="hidden" name="pRetUrl" />
+  </form>
+  <!-- 헤더 -->
+  <div id="dim"></div>
+  <div id="gnb_dim"></div>
+  <div id="masthead_kotra"></div>
+  <div id="header"></div>
+  <!-- 사이트맵 -->
+  <!-- <section class="sitemapBox"></section> -->
+
+  <!-- container -->
+  <div id="container">
+    <div id="snb_board"></div>
+    <main id="contents">
+      <!-- 브레드크럼, 페이지 SNS 공유 -->
+      <div id="pnb"></div>
+      <article>
+        <h3 class="sr-only">세무</h3>
+        <form id="listForm" method="post">
+          <input type="hidden" name="pRegnCd" value="01">
+          <input type="hidden" name="pNatCd" value="458">
+        </form>
+        <form id="sendForm" method="post">
+          <input type="hidden" name="pageNo" id="pageNo" value="">
+          <input type="hidden" name="pagePerCnt" value="10">
+          <input type="hidden" name="SITE_NO" value="3">
+          <input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+          <input type="hidden" name="CONTENTS_NO" value="1">
+          <input type="hidden" name="uperCd" value="3">
+          <input type="hidden" name="ctgySn" value="420">
+          <input type="hidden" name="lowerCtgySn" value="">
+          <input type="hidden" name="pRegnCd" value="01">
+          <input type="hidden" name="pNatCd" value="458">
+          <div class="sub_util">
+            <div class="btnGrp">
+              <!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+              <select id="upperIem" class="inp_s" title="정보 구분">
+                <option value="1" data-idno="404">일반</option>
+                <option value="2" data-idno="408">무역</option>
+                <option value="3" data-idno="414" selected="">투자</option>
+                <option value="4" data-idno="423">참고정보</option>
+              </select>
+              <a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+              <button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+            </div>
+          </div>
+          <div class="contTit_line nationTit">말레이시아</div>
+          <div id="pageTab">
+
+            <ul class="tabList tab9" role="tablist">
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 414)" id="414" data-idno="003001000000000" data-name="투자환경" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">투자환경
+								<span class="iUpdate" data-updt-dt="2026-08-31 10:17:25.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 415)" id="415" data-idno="003002000000000" data-name="외국인직접투자" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">외국인직접투자
+								<span class="iUpdate" data-updt-dt="2026-09-15 12:55:54.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 416)" id="416" data-idno="003003000000000" data-name="한국기업 투자" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">한국기업 투자
+								<span class="iUpdate" data-updt-dt="2026-09-15 14:40:36.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 417)" id="417" data-idno="003004000000000" data-name="투자진출방식" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">투자진출방식
+								<span class="iUpdate" data-updt-dt="2026-09-09 11:16:11.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 421)" id="421" data-idno="003008000000000" data-name="외환" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">외환
+								<span class="iUpdate" data-updt-dt="2026-06-05 09:52:44.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 419)" id="419" data-idno="003006000000000" data-name="노무" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">노무
+								<span class="iUpdate" data-updt-dt="2026-09-09 11:17:49.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 420)" id="420" data-idno="003007000000000" data-name="세무" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">세무
+								<span class="iUpdate" data-updt-dt="2026-09-09 11:19:31.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 483)" id="483" data-idno="003009000000000" data-name="지식재산권" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">지식재산권
+								<span class="iUpdate" data-updt-dt="2026-06-04 12:12:11.0">update</span>
+			        	</a>
+			        </li>
+
+              <li>
+			        	<a href="#" onclick="fn_view(3, 418)" id="418" data-idno="003005000000000" data-name="청산 및 철수" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">청산 및 철수
+								<span class="iUpdate" data-updt-dt="2026-06-04 12:12:31.0">update</span>
+			        	</a>
+			        </li>
+
+            </ul>
+
+          </div>
+
+          <div id="tabpanel-page" role="tabpanel" aria-labelledby="420">
+
+            <div id="contTab_line">
+
+              <ul class="tabList tab1" role="tablist">
+
+                <li><a href="#" id="534" data-idno="0" class="lowerCtgy lowerCtgy_0 on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-cont">조세제도</a></li>
+
+              </ul>
+
+            </div>
+
+            <div id="tabpanel-cont" role="tabpanel" aria-labelledby="534">
+              <div class="nation_areainfo border_vCustom_contBottom">
+                <div class="view_country_overview selectOption">
+                  <div class="list_Item">
+                    <div class="country on"><p class="nation"><span class="tit">조세제도</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+                    <div class="info_list" style="display: block;">
+                      <div class="subTab_Cont on">
+                        <div class="txtContArea"><p class="txtMid">법인세</p>
+                          <ul><li class="alignPre">ㅇ 거주 여부와 관계없이, 과세 연도 개시일 현재 납입 자본금이 250만 링깃 이상인 기업: 법인세율 24% 적용
+
+ㅇ 납입 자본금 250만 링깃 이하이며, 총소득 5천만 링깃 이하, 관련 회사와 연결되어 있지 않음, 외국 주주의 직접·간접 지분율 20% 미만 요건을 충족하는 기업은 다음의 중소기업 우대세율이 적용됨
+- 과세소득 최초 15만 링깃: 15%
+- 15만 링깃 초과 ~ 60만 링깃 이하: 17%
+- 60만 링깃 초과: 24% - 총소득 5천만 링깃 이하
+→ 과세소득 중 최초 60만 링깃까지 17%, 초과분은 24%
+
+ㅇ 원천징수세(Withholding Tax)는 지급 유형에 따라 다음과 같이 부과됨
+- 서비스 제공료(말레이시아 내 수행): 10%
+- 로열티: 10%
+- 이자소득: 15%
+- 배당소득: 0% (말레이시아는 배당소득에 대해 비과세)
+※ 원천징수세는 사전 납부 후, 해당 비용이 업무상 필요경비로 인정될 경우 법인세 계산 시 비용처리 가능하며, 이에 따라 일부 환급 또는 세액 조정 가능함 (단, 순수익의 일정 비율 환급이라는 고정 규정은 없음)
+
+ㅇ 외국기업 지사의 경우
+- 말레이시아 내 순이익에 대해 일반 법인세율인 24% 적용
+- 별도 지점세(Branch Profit Tax)는 현재 부과되지 않음
+- 다만, 지사 구조 및 본·지사 간 지급 거래의 성격에 따라 추가 원천세 이슈가 발생할 수 있으므로 개별 검토 필요
+- 법인세 신고 및 납부는 회계연도 종료 후 7개월 이내, 일반적으로 7월 말까지 납부
+
+ㅇ 석유 산업의 석유 채굴 등 상류 부문(petroleum upstream) 사업을 영위하는 회사에 대해서는 38%의 석유 소득세(Petroleum Income Tax)가 부과된다.
+* 한계 유정의 경우 실질 과세율 25% 부과</li>
+                          </ul><p class="txtMid">개인소득세</p>
+                          <ul><li class="alignPre">  ㅇ&nbsp;말레이시아의 개인소득세는 연간 소득구간에 따라 0%에서 30% 부과 중이다. 현재 버전의 소득구간은 2025년 2월 28일까지 다음과 같은 비율로 부과된다. 
+1) RM5,000까지의 과세 소득: 0%
+2) 과세 소득 RM5,001 ~ RM20,000: 1%
+3) 과세 소득 RM20,001 ~ RM35,000: 3%
+4) 과세 소득 RM35,001 ~ RM50,000: 6%
+5) 과세 소득 RM50,001 ~ RM70,000: 11%
+6) 과세 소득 RM70,001 ~ RM100,000: 19%
+7) 과세 소득 RM100,001 ~ RM400,000: 25%
+8) 과세 소득 RM400,001 ~ RM600,000: 26%
+9) 과세 소득 RM600,001 ~ RM1,000,000: 28%
+10) 과세 소득 RM1,000,001 ~ RM2,000,000: 28%
+11) RM2,000,000 초과 과세 소득: 30%
+- 비거주자(non-resident) : 30% 부과
+*2025년 소득구간(Assessment Year 2023,20242025)은 2025년 3월 1일에 아래 사이트에 업데이트되었으며, 다음 링크를 통해 확인 가능하다.
+- https://www.hasil.gov.my/en/individual/individual-life-cycle/how-to-declare-income/tax-rate/
+
+  ㅇ 모든 개인은 말레이시아에서 발생, 파생되거나 말레이시아로 송금되는 소득에 대해 납세 의무가 있다. 그러나 비거주자는 말레이시아 내의 소득에 대하여만 납세 의무가 있다. 
+- 비거주자란 말레이시아 내 과세연도 기준 182일 이하 체류한 개인을 말한다.
+- 다만, 신규 입사자의 경우 향후 체류일 수가 182일을 초과할 것으로 예상된다면, 고용주는 초기부터 '거주자' 세율을 적용하여 급여세(PPCB)를 원천징수할 수 있다.
+
+  ㅇ 개인에 대한 세율은 '거주자' 여부에 따라 차등 적용되며, 거주자 여부는 말레이시아 소득세법(Income Tax Act 1967) 제7조에 따라 체류 기간을 기준으로 판단한다. 일반적으로 해당 과세연도에 말레이시아 내에 182일을 초과하여 체류한 개인은 거주자로 간주된다.
+
+  ㅇ 국외 원천소득(Foreign-Sourced Income, FSI)은 원칙적으로 말레이시아 송금 시 과세 이슈가 발생할 수 있으나, 일정 조건을 충족하는 경우 2036년까지 과세 면제 대상이 될 수 있다.
+1) 말레이시아 세법상 거주자일 것
+2)국외 원천소득에 대해 본국에서 소득세 신고를 할 것
+3)  말레이시아로 송금하는 경우, 소득세 신고 시 송금 내역도 함께 신고할 것
+
+※ 한국과 말레이시아 간 이중과세방지협정(DTA)에 따라, 이중과세가 발생한 경우 양국 중 한 국가의 세무당국을 통해 환급 또는 세액공제를 신청할 수 있으며, 비자 종류와 관계없이 말레이시아에서 근무하기 위해 비자를 발급받은 경우, 말레이시아와 대한민국 양국에서 발생한 소득에 대해 납세 의무가 문제될 수 있다. 취업비자 없이 소득 활동을 하는 경우 불법 소득으로 간주될 수 있으므로 주의가 필요하다.</li>
+                          </ul><p class="txtMid">부가가치세</p>
+                          <ul><li class="alignPre">ㅇ 판매 및 서비스세(SST: Sales and Service Tax)
+말레이시아는 2018년 9월 1일부로 이전의 GST(Goods and Services Tax, 6%) 제도를 폐지하고 SST 제도를 다시 도입하였다. 참고로 GST는 2015년 4월 1일에 시행되었으며, 2018년 6월 1일부터 세율이 0%로 조정된 후 폐지되었다. 이로써 1970년대에 도입된 기존 SST 제도로 회귀하게 된 것이다.
+SST는 다음과 같이 구성된다:
+- 판매세(Sales Tax): 말레이시아 내 등록된 제조업자가 제조한 과세 상품 또는 과세 상품의 수입에 대해 단일 단계로 부과되는 세금.
+- 서비스세(Service Tax): 말레이시아 내 등록된 사업자가 제공하거나, 말레이시아로 수입되는 과세 대상 서비스에 대해 부과됨.
+
+SST는 일반 소비자를 대상으로 부과되며, 대부분의 경우 중간단계(예: 유통)는 과세 대상에서 제외된다. 단, 기름 등의 특정 품목은 과세에서 제외된다.
+
+말레이시아 정부는 향후 GST 재도입을 고려하고 있으며, 최근 SST 범위의 확대도 이에 대한 사전 조치로 평가되고 있다. 다만, 소비자 및 업계 반발로 인해 실제 시행은 지연 중이다.
+
+ㅇ SST 등록 요건
+- 판매세(Sales Tax): 연간 매출 50만 링깃 이상인 제조업자는 등록 필수
+- 서비스세(Service Tax):
+1) 음식 및 음료 서비스: 연간 매출 150만 링깃 이상
+2) 신용카드/체크카드, 세관 반출 서비스: 등록 기준 없음
+3) 기타 전문 서비스, 숙박, 나이트클럽, 프라이빗 클럽, 골프장, 베팅 및 게임, 물류 등: 연간 매출 50만 링깃 이상
+
+ㅇ 세율
+- 판매세: 일반적으로 5%, 10%, 일부 특정 품목은 개별 세율 적용
+- 서비스세: 6% 또는 8%
+→ 2024년 3월 1일부터 대부분의 서비스에 대해 8%로 인상되었으나음식 및 음료, 통신, 주차, 물류 서비스는 6% 유지
+- 2025년 7월 1일부터 판매세 및 서비스세 적용 범위가 확대됨.
+→ 판매세의 경우 신규 품목이 과세 대상에 추가되며, 품목별로 5% 또는 10% 세율 적용
+→ 서비스세의 경우 건설, 의료, 임대/리스, 사립교육, 금융 서비스 등이 새롭게 과세 대상에 포함되며, 서비스 성격에 따라 6% 또는 8% 세율 적용
+
+ㅇ SST 관련 법령
+세율 및 면세 품목 관련 사항은 아래 법령에 명시되어 있음:
+- Sales Tax (Rates of Tax) Order 2022
+- Service Tax (Rate of Tax) Order 2018
+- Sales Tax (Goods Exempted from Tax) Order 2022
+- Excise Duties Order 2022
+- Customs Duties Order 2022
+
+ㅇ SST 신고 및 환급
+- SST 등록 여부는 MySST 포털(http://mysst.customs.gov.my/)의 [Registration Status]에서 확인 가능
+- 서비스세는 2개월마다 신고 및 납부
+- 과오납 또는 정산 오류 발생 시 포털을 통해 SST 환급 신청 가능
+
+ㅇ e-Invoice 전면 시행
+- 말레이시아는 e-Invoice 제도 도입을 통해 국세청 서버와의 실시간 API 전송 및 자동 검증 체계를 강화하고 있다. e-Invoice는 단순 세금계산서 발급 제도가 아니라 거래 데이터, 세무 신고, 물류 및 회계 시스템을 연계하는 디지털 세무관리 체계로 이해할 필요가 있다.
+- 연매출 규모와 관계없이 말레이시아 내 법인 활동을 하는 모든 비즈니스 주체가 e-Invoice 적용 대상
+- 실제 물류 흐름, 관세 신고서(K1/K2), e-Invoice 내용이 불일치할 경우 세무 리스크 발생 가능
+- 해외 본사와 현지 법인 간 Management Fee, IT 사용료 등 관계사 간 거래에 대한 규격 증빙 관리 필요
+- 특정 매입 거래, 커미션 지급 등 Self-Billing 대상 전표의 국세청 승인 번호 보관 필요
+- ERP와 국세청 시스템 간 연계 오류 발생 시 거래 처리 지연 또는 중단 리스크가 있으므로 상시 모니터링 필요
+
+ㅇ 인지세 자진신고제(Self-Assessment System) :말레이시아 인지세는 단계적으로 자진신고제 방식으로 전환된다.
+- 2026년 1월 1일: 임대/임차 관련 문서, 일반 문서 날인, 유가증권 관련 문서
+- 2027년 1월 1일: 부동산 소유권 이전 문서
+- 2028년 1월 1일: 기타 문서 전반
+
+ㅇ 기존에는 서명된 문서를 제출하면 IRB 평가 및 Stamp Office 고지서 발행 후 30일 이내 인지세를 납부하는 방식이었으나, 자진신고제 시행 이후에는 납세자가 스스로 과세 여부와 세액을 평가하고 기한 내 신고·납부해야 한다.
+
+ㅇ 신고 오류 시 벌금이 부과될 수 있으므로, 기업은 계약서 체결·날인·보관·인지세 납부 여부를 내부적으로 통합 관리할 필요가 있다.</li>
+                          </ul><p class="txtMid">특별소비세</p>
+                          <ul><li class="alignPre">  ㅇ 소비세(Excise Duty)는 1976년 제정된 Excise Duties Act에 따라 말레이시아 내에서 제조되거나 수입되는 특정 상품에 대해 부과된다. 과세 대상 품목과 세율은 2022년 개정된 Excise Duties Order에 명시되어 있다. 
+
+[주요 과세 품목 및 세율]
+
+1) 사륜차: 60~105%
+
+2) 이륜차: 10~30%
+
+3) 주류
+- 정액 과세: 알코올 도수 기준으로 단위당 고정 금액을 부과 (예: 100% 알코올 기준 1리터당 40~450링깃, 또는 22.50링깃, 1.10링깃 등)
+- 정률 과세: 물품 가격의 일정 비율을 부과 (예: 15%)
+- 두 과세가 병행 적용되는 경우, 아래와 같이 계산
+예시 1: 1리터당 1.10링깃 + 15%
+- 2리터, 물품가 1,000링깃 → 1.10×2 + (1,000×0.15) = 152.20링깃
+예시 2: 1리터당 22.50링깃(도수 기준) + 15%
+- 2리터, 48% 도수, 물품가 1,000링깃 → 22.50×2×0.48 + 1,000×0.15 = 171.60링깃
+
+4) 담배
+- Kg당 7.50링깃 ~ 778링깃
+- 담배가치의 5% 추가 부과
+- 개비당 0.40링깃
+
+5) 유당음료(Sweetened Beverages, 설탕세)
+- 1리터당 0.50링깃
+- * 2025년 예산안에 따라, 2025년 1월 1일부터 리터당 0.40링깃 추가 인상
+
+  ㅇ 개정된 예산안 2023에 따르면, 말레이시아 정부는 전기 자동차 산업의 발전을 지원하기 위해 다음과 같이 세금 인센티브를 확대했다.
+1) 2027년 12월 31일까지 현지 조립(CKD) 전기차(EV)에 사용되는 부품에 대한 수입관세, 소비세 및 판매세 면제.
+2) 2025년 12월 31일까지 완전 수입된 CBU 전기차(EV)에 대한 수입관세 및 소비세 면제.
+* 2025년 이후 CBU 전기차에 대한 관세 및 소비세 면제 인센티브 대안은 재무부 및 산업통상부에서 협의중 
+
+2024년 1월 1일부터 말레이시아 관세청(Royal Malaysian Customs Department, RMCD)은 온라인 플랫폼을 통해 저가치 상품(Low Value Goods, LVG)을 판매하거나 저가치 상품의 판매 및 구매를 위한 온라인 마켓플레이스를 운영하는 모든 자에게 10%의 판매세를 부과한다. 이 세금은 저가치 상품의 가격이 RM500을 초과하지 않는 경우에 적용된다. 말레이시아 외부에서 12개월 내 육로, 해로 또는 항공으로 말레이시아에 수입된 저가치 상품의 총 판매 금액이 50만 링깃을 초과하는 경우(Historical Method or Future Method) 판매자는 말레이시아 관세청에 RS(Registered Seller)로 등록해야 하며, 모든 LVG 상품에 대해 각 10%의 판매세가 부과된다. 
+* 근거법령: Sales Tax Act 2018, Sales Tax (Low Value Goods) Regulations 2022 (Attachment 4)
+
+  ㅇ 2026년 예산안에 제안된 개정안은 다음과 같다. 
+- 2025년 11월 1일부터 담배 소비세율이 단계적으로 인상된다.
+- 2025년 11월 1일부터 주류 소비세가 10% 인상된다. 
+- 니코틴 대체요법에 대한 수입 관세 및 판매세 면제가 2027년 12월 31일까지 연장된다. 
+- 2026년 1월 1일부터 랑카위 및 라부안 지역의 차량 세금 면제는 30만 링깃 이하인 차량으로 제한된다. </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><p class="dateInfo">최종수정 : 2026-09-09 11:19</p>
+              </div>
+            </div>
+
+            <div class="board_area">
+
+            </div>
+
+            <div class="lineList_tb noCateg">
+              <strong class="contTit_line">국가정보 - 관련뉴스</strong>
+              <table>
+                <caption><p>국가정보 - 관련뉴스</p>
+                </caption>
+                <colgroup>
+                  <col style="width:7%">
+                  <col>
+                  <col style="width:12%">
+                  <col style="width:12%">
+                  <col style="width:12%">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">No</th>
+                    <th scope="col">제목</th>
+                    <th scope="col">국가</th>
+                    <th scope="col">무역관</th>
+                    <th scope="col">게시일</th>
+                  </tr>
+                </thead>
+                <tbody id="newsBody">
+                  <tr data-idno="244257" class="nttTr ">
+                    <td class="no">1</td>
+                    <td class="txtL"><a href="/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&amp;MENU_ID=100&amp;CONTENTS_NO=1&amp;bbsSn=322&amp;pNttSn=244257" class="subjectTxt">말레이시아 e-Invoice 적용 확대</a></td>
+                    <td><em class="mSort">국가</em>말레이시아</td>
+                    <td><em class="mSort">무역관</em>쿠알라룸푸르무역관</td>
+                    <td><em class="mSort">게시일</em>2026-09-23</td>
+                  </tr>
+                  <tr data-idno="241178" class="nttTr ">
+                    <td class="no">2</td>
+                    <td class="txtL"><a href="/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&amp;MENU_ID=310&amp;CONTENTS_NO=1&amp;bbsSn=261&amp;pNttSn=241178" class="subjectTxt">2026 딜로이트-Lucanet, IFRS 18 세무 세미나</a></td>
+                    <td><em class="mSort">국가</em>말레이시아</td>
+                    <td><em class="mSort">무역관</em>쿠알라룸푸르무역관</td>
+                    <td><em class="mSort">게시일</em>2026-05-12</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="board_area">
+                <div class="lineList_v">
+                  <dl><dt class="sr-only">저작권 안내</dt>
+                    <dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[세무] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </article>
+    </main>
+  </div>
+  <!-- 푸터 -->
+  <div id="footer"></div>
+</body>
+
+</html>

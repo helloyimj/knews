@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+    <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 국별비교하기, 국가지역정보" />
+    <meta name="description" content="국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:title" content="국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:description" content="국별비교하기 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+    <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+    <link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+    <script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+    <!-- slider / scroll -->
+    <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+    <script src="../js/lib/slick/slick.min.js"></script>
+    <script src="../js/lib/slick/slick.acc.js"></script>
+    <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+    <!-- datepicker + UI 위젯 -->
+    <script src="../js/lib/datepicker_master/datepicker.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+    <script src="../js/lib/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+    <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+    <!-- board UI / form / ajax / tmpl -->
+    <script src="../js/lib/board.js"></script>
+    <script src="../js/lib/jquery.form.js"></script>
+    <script src="../js/lib/comm_fr.js"></script>
+    <script src="../js/lib/util.js"></script>
+    <script src="../js/lib/jquery.tmpl.js"></script>
+
+    <!-- utility -->
+    <script src="../js/lib/clipboard.min.js"></script>
+    <script src="../js/lib/printThis.js"></script>
+    <script src="../js/lib/bluebird.min.js"></script>
+    <script src="../js/lib/jspdf.min.js"></script>
+    <script src="../js/lib/html2canvas.min.js"></script>
+    <script src="../js/cms_file.js"></script>
+
+    <!-- layout -->
+    <script src="../js/layout_common.js"></script>
+    <script src="../js/header_news.js"></script>
+    <script src="../js/breadcrumb.js"></script>
+
+    <!-- SNS / logger -->
+    <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <script src="../js/logger.js"></script>
+    <!-- page board -->
+    <script src="../js/board_list.js"></script>
+    <script src="../js/board_nation_compare.js"></script>
+  </head>
+
+  <body class="typeSub">
+    <!-- 스킵 메뉴 -->
+    <div id="skip_menu"></div>
+
+    <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+      <input type="hidden" name="searchTxt" />
+      <input type="hidden" name="tDiv" value="ALL" />
+      <input type="hidden" name="pRetUrl" />
+    </form>
+    <!-- 헤더 -->
+    <div id="dim"></div>
+    <div id="gnb_dim"></div>
+    <div id="masthead_kotra"></div>
+    <div id="header"></div>
+    <!-- 사이트맵 -->
+    <!-- <section class="sitemapBox"></section> -->
+
+    <!-- container -->
+    <div id="container">
+      <div id="snb_board"></div>
+      <main id="contents">
+        <!-- 브레드크럼, 페이지 SNS 공유 -->
+        <div id="pnb"></div>
+        <article>
+          <h3 class="sr-only">국별비교하기</h3>
+<form id="listForm" method="post">
+	<input type="hidden" name="uperCd" value="1">
+	<input type="hidden" name="ctgySn" value="406">
+	<input type="hidden" name="pRegnCd" value="01">
+	<input type="hidden" name="pNatCd" value="496">
+</form>
+<form id="sendForm" method="post">
+	<input type="hidden" name="pageNo" id="pageNo" value="">
+	<input type="hidden" name="pagePerCnt" value="10">
+	<input type="hidden" name="SITE_NO" value="3">
+	<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+	<input type="hidden" name="CONTENTS_NO" value="1">
+	<input type="hidden" name="uperCd" value="1">
+	<input type="hidden" name="ctgySn" value="406">
+	<input type="hidden" name="lowerCtgySn" value="">
+	<input type="hidden" name="pRegnCd" value="01">
+	<input type="hidden" name="pNatCd" value="496">
+	<div class="sub_util">
+        <div class="radioGrp">
+            <span class="sort">비교 대상</span>
+            <span class="inp_r"><input type="radio" name="inp_r" id="inp_r1" value="0" checked=""><label for="inp_r1">2개국</label></span>
+            <span class="inp_r"><input type="radio" name="inp_r" id="inp_r2" value="1"><label for="inp_r2">4개국</label></span>
+        </div>
+		<div class="btnGrp">
+			<select id="upperIem" class="inp_s" title="정보 구분">
+			    <option value="1" data-idno="404" selected="">일반</option>
+			    <option value="2" data-idno="408">무역</option>
+			    <option value="3" data-idno="414">투자</option>
+			    <option value="4" data-idno="423">참고정보</option>
+			</select>
+			<button type="button" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></button>
+			<button type="button" class="compareOne_Btn Green" onclick="fn_view()"><span>단일국가보기</span></button>
+		</div>
+	</div>
+
+	<div id="pageTab">
+		
+			<ul class="tabList tab5" role="tablist" style="width: auto;">
+				
+					<li><a href="#" onclick="fn_compareView(1, 404)" id="404" data-idno="001001000000000" data-name="개요" role="tab" aria-selected="false" tabindex="-1">개요</a></li>
+                            <li><a href="#" onclick="fn_compareView(1, 405)" id="405" data-idno="001002000000000" data-name="한국과의 관계" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">한국과의 관계</a></li>
+                            <li>
+                                    <a href="#" onclick="fn_compareView(1, 406)" id="406" data-idno="001003000000000" data-name="경제현황" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">경제현황</a>
+                                </li>
+                            <li><a href="#" onclick="fn_compareView(1, 486)" id="486" data-idno="001004000000000" data-name="정치" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">정치</a></li>
+                            <li><a href="#" onclick="fn_compareView(1, 487)" id="487" data-idno="001005000000000" data-name="주요산업" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">주요산업</a></li>
+                        </ul>
+                    </div>
+                    <div id="tabpanel-page" role="tabpanel" aria-labelledby="406">
+                        <div class="nation_areainfo border_vCustom_contBottom" id="compDiv">
+                            <div class="view_country_overview selectOption multi">
+                                <div class="list_Item">
+                                    <div class="select_Opt">
+                                        <div class="s_Group">
+                                            <span class="sort">대륙</span>
+                                            <select class="inp_s" title="대륙 선택" name="pRegnCd">
+                                                <option value="">대륙 선택</option>
+                                                <option value="01" selected="selected">아시아</option>
+                                                <option value="02">중동</option>
+                                                <option value="03">유럽</option>
+                                                <option value="04">북미</option>
+                                                <option value="05">중남미</option>
+                                                <option value="06">아프리카</option>
+                                                <option value="07">대양주</option>
+                                            </select>
+                                        </div>
+                                        <div class="s_Group">
+                                            <span class="sort">국가</span>
+                                            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+                                                <option value="">국가 선택</option>
+                                                <option value="288">가나</option>
+                                                <option value="320">과테말라</option>
+                                                <option value="300">그리스</option>
+                                                <option value="516">나미비아</option>
+                                                <option value="566">나이지리아</option>
+                                                <option value="710">남아프리카공화국</option>
+                                                <option value="528">네덜란드</option>
+                                                <option value="554">뉴질랜드</option>
+                                                <option value="158">대만</option>
+                                                <option value="208">덴마크</option>
+                                                <option value="214">도미니카공화국</option>
+                                                <option value="276">독일</option>
+                                                <option value="418">라오스</option>
+                                                <option value="643">러시아연방</option>
+                                                <option value="642">루마니아</option>
+                                                <option value="646">르완다</option>
+                                                <option value="454">말라위</option>
+                                                <option value="458">말레이시아</option>
+                                                <option value="484">멕시코</option>
+                                                <option value="504">모로코</option>
+                                                <option value="508">모잠비크</option>
+                                                <option value="496" selected="selected">몽골</option>
+                                                <option value="842">미국</option>
+                                                <option value="104">미얀마</option>
+                                                <option value="50">방글라데시</option>
+                                                <option value="704">베트남</option>
+                                                <option value="56">벨기에</option>
+                                                <option value="112">벨라루스</option>
+                                                <option value="72">보츠와나</option>
+                                                <option value="108">부룬디</option>
+                                                <option value="100">불가리아</option>
+                                                <option value="76">브라질</option>
+                                                <option value="682">사우디아라비아</option>
+                                                <option value="686">세네갈</option>
+                                                <option value="688">세르비아</option>
+                                                <option value="690">세이셸</option>
+                                                <option value="144">스리랑카</option>
+                                                <option value="752">스웨덴</option>
+                                                <option value="757">스위스</option>
+                                                <option value="724">스페인</option>
+                                                <option value="703">슬로바키아</option>
+                                                <option value="702">싱가포르</option>
+                                                <option value="784">아랍에미리트</option>
+                                                <option value="32">아르헨티나</option>
+                                                <option value="31">아제르바이잔</option>
+                                                <option value="12">알제리</option>
+                                                <option value="218">에콰도르</option>
+                                                <option value="231">에티오피아</option>
+                                                <option value="826">영국</option>
+                                                <option value="512">오만</option>
+                                                <option value="40">오스트리아</option>
+                                                <option value="400">요르단</option>
+                                                <option value="800">우간다</option>
+                                                <option value="860">우즈베키스탄</option>
+                                                <option value="804">우크라이나</option>
+                                                <option value="368">이라크</option>
+                                                <option value="376">이스라엘</option>
+                                                <option value="818">이집트</option>
+                                                <option value="381">이탈리아</option>
+                                                <option value="699">인도</option>
+                                                <option value="360">인도네시아</option>
+                                                <option value="392">일본</option>
+                                                <option value="894">잠비아</option>
+                                                <option value="268">조지아</option>
+                                                <option value="156">중국</option>
+                                                <option value="262">지부티</option>
+                                                <option value="716">짐바브웨</option>
+                                                <option value="203">체코</option>
+                                                <option value="152">칠레</option>
+                                                <option value="398">카자흐스탄</option>
+                                                <option value="634">카타르</option>
+                                                <option value="116">캄보디아</option>
+                                                <option value="124">캐나다</option>
+                                                <option value="404">케냐</option>
+                                                <option value="384">코트디부아르</option>
+                                                <option value="170">콜롬비아</option>
+                                                <option value="192">쿠바</option>
+                                                <option value="414">쿠웨이트</option>
+                                                <option value="191">크로아티아</option>
+                                                <option value="417">키르기스스탄</option>
+                                                <option value="834">탄자니아</option>
+                                                <option value="764">태국</option>
+                                                <option value="788">튀니지</option>
+                                                <option value="792">튀르키예</option>
+                                                <option value="591">파나마</option>
+                                                <option value="600">파라과이</option>
+                                                <option value="586">파키스탄</option>
+                                                <option value="604">페루</option>
+                                                <option value="620">포르투갈</option>
+                                                <option value="616">폴란드</option>
+                                                <option value="251">프랑스</option>
+                                                <option value="242">피지</option>
+                                                <option value="246">핀란드</option>
+                                                <option value="608">필리핀</option>
+                                                <option value="348">헝가리</option>
+                                                <option value="36">호주</option>
+                                                <option value="344">홍콩</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="country on">
+                                            <p class="nation"><span class="tit">주요 경제지표</span></p>
+                                            <button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button>
+                                        </div>
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont on">
+                                                <div class="lineTop_tbArea">
+                                                    <table class="lineTop_tb2">
+                                                        <caption>
+                                                            <p>최근 5개년 경제성장률, 명목GDP, 1인당 GDP, 1인당 명목 GDP 등 경제지표에 대한 정보를 알 수 있는 표</p>
+                                                        </caption>
+                                                        <colgroup>
+                                                            <col style="width:100px">
+                                                            <col>
+                                                            <col>
+                                                            <col>
+                                                            <col>
+                                                            <col>
+                                                        </colgroup>
+                                                        <tbody>
+                                                            <tr>
+                                                                <th scope="col">경제지표</th>
+                                                                <th scope="col">2021</th>
+                                                                <th scope="col">2022</th>
+                                                                <th scope="col">2023</th>
+                                                                <th scope="col">2024</th>
+                                                                <th scope="col">2025</th>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">경제성장률(%)</th>
+                                                                <td class="txtR">1.6</td>
+                                                                <td class="txtR">5</td>
+                                                                <td class="txtR">7</td>
+                                                                <td class="txtR">4.9</td>
+                                                                <td class="txtR">7.8</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">명목 GDP<br>(십억$)</th>
+                                                                <td class="txtR">15.3</td>
+                                                                <td class="txtR">17.1</td>
+                                                                <td class="txtR">17.7</td>
+                                                                <td class="txtR">18.3</td>
+                                                                <td class="txtR">25.3</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">1인당 GDP(PPP, $)</th>
+                                                                <td class="txtR">-</td>
+                                                                <td class="txtR">-</td>
+                                                                <td class="txtR">-</td>
+                                                                <td class="txtR">-</td>
+                                                                <td class="txtR">-</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">1인당 명목 GDP($)</th>
+                                                                <td class="txtR">4,657</td>
+                                                                <td class="txtR">5,126</td>
+                                                                <td class="txtR">6,008</td>
+                                                                <td class="txtR">6,898</td>
+                                                                <td class="txtR">7,380</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">정부부채<br>(% of GDP)</th>
+                                                                <td class="txtR">55.3</td>
+                                                                <td class="txtR">46.8</td>
+                                                                <td class="txtR">39.9</td>
+                                                                <td class="txtR">38</td>
+                                                                <td class="txtR">39.4</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">물가상승률(%)</th>
+                                                                <td class="txtR">13.4</td>
+                                                                <td class="txtR">13.2</td>
+                                                                <td class="txtR">7.9</td>
+                                                                <td class="txtR">9</td>
+                                                                <td class="txtR">10.1</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">실업률(%)</th>
+                                                                <td class="txtR">8.1</td>
+                                                                <td class="txtR">5.3</td>
+                                                                <td class="txtR">3.9</td>
+                                                                <td class="txtR">6.1</td>
+                                                                <td class="txtR">5.7</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">수출액<br>(백만$)</th>
+                                                                <td class="txtR">9,247</td>
+                                                                <td class="txtR">12,538</td>
+                                                                <td class="txtR">15,184</td>
+                                                                <td class="txtR">15,783</td>
+                                                                <td class="txtR">15,761</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">수입액<br>(백만$)</th>
+                                                                <td class="txtR">6,849</td>
+                                                                <td class="txtR">8,704</td>
+                                                                <td class="txtR">9,252</td>
+                                                                <td class="txtR">11,612</td>
+                                                                <td class="txtR">11,393</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">무역수지<br>(백만$)	</th>
+                                                                <td class="txtR">2,398</td>
+                                                                <td class="txtR">3,834</td>
+                                                                <td class="txtR">5,932</td>
+                                                                <td class="txtR">4,171</td>
+                                                                <td class="txtR">4,368</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">외환 보유고(백만$)	</th>
+                                                                <td class="txtR">4,159</td>
+                                                                <td class="txtR">3,389</td>
+                                                                <td class="txtR">4,920</td>
+                                                                <td class="txtR">5,509</td>
+                                                                <td class="txtR">7,321</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">이자율(%)	</th>
+                                                                <td class="txtR">6</td>
+                                                                <td class="txtR">11</td>
+                                                                <td class="txtR">12</td>
+                                                                <td class="txtR">12</td>
+                                                                <td class="txtR">12</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">환율<br>(자국통화)	</th>
+                                                                <td class="txtR">2,849</td>
+                                                                <td class="txtR">3,141</td>
+                                                                <td class="txtR">3,466</td>
+                                                                <td class="txtR">3,390</td>
+                                                                <td class="txtR">3,575</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                    <p class="exclamS">자료원 : IMF, 몽골중앙은행, 통계청, 관세청</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="country on">
+                                            <p class="nation"><span class="tit">경제 동향</span></p>
+                                            <button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button>
+                                        </div>
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont on">
+                                                <div class="txtContArea">
+                                                    <p class="txtMid">경제 동향</p>
+                                                    <ul>
+                                                        <li class="alignPre">(대외무역) 2025년 몽골의 교역규모는 271억 5,497만 달러를 기록했으며, 전년 대비 0.9% 감소한 것으로 나타났다. 몽골의 대외교역은 ‘20년 이후 증가세를 유지해왔으나, 2025년에는 중국의 석탄 수요 감소 등의 영향으로 소폭 감소세를 보였다. 2025년 수출액은 157억 6,115만 달러로 전년 대비 0.1% 감소했고, 수입액은 113억 9,382만 달러로 전년 대비 1.9% 감소했다. 무역수지는 43억 6,733만 달러 흑자를 기록했다. 주요 수출품인 석탄 광물 자원의 대중국 수출 의존도가 높은 구조로 인해 중국 경기 및 수요 변화가 몽골 교역에 큰 영향을 미치는 것으로 분석된다.
+
+(물가) 2021년 13.8%, 2022년 13.2% 등 몽골 물가는 세계 팬데믹으로 인한 국경 봉쇄 및 러-우 사태 등으로 인해 급상승했다. 이후 2023년 7.9%, 2024년 8.4%를 기록하며 안정세를 보였으나, 2025년에는 식료품 가격 및 수입물가 상승 등의 영향으로 물가상승률이 10.1%를 기록했다. 광물 수출 확대에 따른 외환보유고 증가 및 환율 안정이 수입 공산품 가격 안정에 긍정적인 영향을 주고 있으나, 대외 여건 변화에 따라 물가 변동성이 지속되는 것으로 분석된다.
+
+(외채) 2025년 기준 몽골의 총 외채 잔액은 404억 6,020만 달러로 집계됐다. 광업 개발 및 인프라 투자 확대에 따라 외채 규모가 증가하는 추세를 보이고 있으며, 대외 경제 의존도가 높은 몽골 경제 구조상 외채 비중이 비교적 높은 수준을 유지하고 있다. 한편 정부부채는 GDP 대비 약 39.4% 수준으로 나타났으며, 광물 수출 증가에 따른 재정수입 확대와 경제성장에 힘입어 비교적 안정적으로 관리되고 있는 것으로 평가된다.
+
+(외환보유고) 몽골 외환보유고는 2022년에 소폭 감소하였으나 이후 점진적으로 증가하여 2024년에는 역대 최고 수준을 기록했다. 코로나19 및 러-우 사태로 인한 수출입 감소로 외환보유고는 2022년 감소세를 보였으나, 주요 수출품인 광물의 수출 호조에 힘입어 회복세를 나타냈다. 2025년 기준 몽골 외환보유고는 73억 2,707만 달러를 기록하며 안정적인 수준을 유지하고 있다.
+
+(금리) 2020년 코로나19로 인해 기준금리가 6% 수준까지 하락했으나, 이후 인플레이션 대응을 위해 기준금리를 지속 인상하면서 2023년에는 13% 수준을 유지했다. 이후 2024년 중 일부 인하가 있었으나, 현재 기준금리는 12% 수준으로 유지되고 있다.
+
+(외국인직접투자) 몽골 외국인투자는 광업 중심으로 지속 유입되고 있다. 2025년 기준 누적 외국인직접투자(FDI) 잔액은 362억 3,100만 달러로 집계됐으며, 이 중 50.3%는 외국인투자기업의 모회사 차입금, 49.7%는 지분투자 형태로 구성되어 있다.
+
+국가별로는 네덜란드가 44%(159억 1,400만 달러)로 가장 높은 비중을 차지하고 있으며, 이어 중국 15%, 싱가포르 8%, 영국 6%, 홍콩 4% 순으로 나타났다. 외국인투자는 주로 광업 분야에 집중되고 있으며, 몽골 최대 광산인 오유 톨고이(Oyu Tolgoi) 개발사업이 투자 유입의 주요 요인으로 분석된다.
+
+네덜란드의 대몽골 투자는 주로 광업 분야에 집중되고 있으며, 중국의 대몽골 투자는 광업, 무역, 요식업 분야에서 활발하게 이루어지고 있다. 몽골의 최대 규모 광산인 OT(오유 톨고이)의 최대 투자자인 리오틴토(Rio Tinto)의 투자가 싱가포르, 네덜란드, 홍콩, 룩셈부르크 등 제3국을 경유해 유입되는 것으로 분석된다.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="country on">
+                                            <p class="nation"><span class="tit">경제 전망</span></p>
+                                            <button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button>
+                                        </div>
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont on">
+                                                <div class="txtContArea">
+                                                    <p class="txtMid">경제 전망</p>
+                                                    <ul>
+                                                        <li>몽골 경제는 광업 부문의 성장과 구리 생산 확대에 힘입어 견조한 성장세를 이어가고 있다. 몽골 통계청에 따르면 2026년 5월 기준 경제성장률은 7.8%를 기록했으며, 이는 전년 성장률인 4.9%를 크게 상회하는 수준이다. 오유 톨고이(Oyu Tolgoi) 광산의 생산 확대와 광물 수출 증가가 경제성장의 주요 요인으로 작용한 것으로 분석된다.
+
+한편, 중국 경기 둔화에 따른 석탄 수요 변동, 국제 원자재 가격 변동성 및 높은 물가상승률은 몽골 경제의 주요 리스크 요인으로 지적되고 있다. 그럼에도 불구하고 구리 생산 확대와 광업 부문의 지속적인 투자, 농축산업 회복 등에 힘입어 당분간 안정적인 성장세가 이어질 것으로 전망된다. 아시아개발은행(ADB)은 몽골 경제가 2026년 5.7%, 2027년 6.0% 성장할 것으로 전망하고 있으며, 오유 톨고이 광산의 생산 확대와 내수 회복이 성장을 견인할 것으로 분석하고 있다.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="dateInfo">최종수정 : 2026-09-10 15:02</p>
+                                    <div class="board_area">
+                                        <div class="lineList_v">
+                                            <dl>
+                                                <dt class="sr-only">저작권 안내</dt>
+                                                <dd>
+                                                        <div class="add_openNoti">
+                                                            <img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg">
+                                                            <p>국가정보[경제현황] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p>
+                                                        </div>
+                                                    </dd>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list_Item">
+                                    <div class="select_Opt">
+                                        <div class="s_Group">
+                                            <span class="sort">대륙</span>
+                                            <select class="inp_s" title="대륙 선택" name="pRegnCd">
+                                                <option value="">대륙 선택</option>
+                                                <option value="01">아시아</option>
+                                                <option value="02">중동</option>
+                                                <option value="03">유럽</option>
+                                                <option value="04" selected="selected">북미</option>
+                                                <option value="05">중남미</option>
+                                                <option value="06">아프리카</option>
+                                                <option value="07">대양주</option>
+                                            </select>
+                                        </div>
+                                        <div class="s_Group">
+                                            <span class="sort">국가</span>
+                                            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+                                                <option value="">국가 선택</option>
+                                                <option value="842">미국</option>
+                                                <option value="124" selected="selected">캐나다</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="country on">
+                                            <p class="nation"><span class="tit">주요 경제지표</span></p>
+                                            <button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button>
+                                        </div>
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont on">
+                                                <div class="lineTop_tbArea">
+                                                    <table class="lineTop_tb2">
+                                                        <caption>
+                                                            <p>최근 5개년 경제성장률, 명목GDP, 1인당 GDP, 1인당 명목 GDP 등 경제지표에 대한 정보를 알 수 있는 표</p>
+                                                        </caption>
+                                                        <colgroup>
+                                                            <col style="width:100px">
+                                                            <col>
+                                                            <col>
+                                                            <col>
+                                                            <col>
+                                                            <col>
+                                                        </colgroup>
+                                                        <tbody>
+                                                            <tr>
+                                                                <th scope="col">경제지표</th>
+                                                                <th scope="col">2021</th>
+                                                                <th scope="col">2022</th>
+                                                                <th scope="col">2023</th>
+                                                                <th scope="col">2024</th>
+                                                                <th scope="col">2025</th>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">경제성장률(%)</th>
+                                                                <td class="txtR">5.3</td>
+                                                                <td class="txtR">3.8</td>
+                                                                <td class="txtR">1.2</td>
+                                                                <td class="txtR">1.5</td>
+                                                                <td class="txtR">1.7</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">명목 GDP<br>(십억$)</th>
+                                                                <td class="txtR">2,532.4</td>
+                                                                <td class="txtR">2,855.9</td>
+                                                                <td class="txtR">2,963.8</td>
+                                                                <td class="txtR">3,108.5</td>
+                                                                <td class="txtR">3,239.5</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">1인당 GDP(PPP, $)</th>
+                                                                <td class="txtR">66,281</td>
+                                                                <td class="txtR">71,440</td>
+                                                                <td class="txtR">74,113</td>
+                                                                <td class="txtR">75,336</td>
+                                                                <td class="txtR">77,651</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">1인당 명목 GDP($)</th>
+                                                                <td class="txtR">58,124</td>
+                                                                <td class="txtR">59,103</td>
+                                                                <td class="txtR">58,335</td>
+                                                                <td class="txtR">57,518</td>
+                                                                <td class="txtR">57,290</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">정부부채<br>(% of GDP)</th>
+                                                                <td class="txtR">66.5</td>
+                                                                <td class="txtR">61.4</td>
+                                                                <td class="txtR">62.2</td>
+                                                                <td class="txtR">60</td>
+                                                                <td class="txtR">59.2</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">물가상승률(%)</th>
+                                                                <td class="txtR">3.4</td>
+                                                                <td class="txtR">6.8</td>
+                                                                <td class="txtR">3.9</td>
+                                                                <td class="txtR">2.4</td>
+                                                                <td class="txtR">2.1</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">실업률(%)</th>
+                                                                <td class="txtR">7.5</td>
+                                                                <td class="txtR">5.3</td>
+                                                                <td class="txtR">5.4</td>
+                                                                <td class="txtR">2.4</td>
+                                                                <td class="txtR">6.9</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">수출액<br>(백만$)</th>
+                                                                <td class="txtR">636,900</td>
+                                                                <td class="txtR">779,200</td>
+                                                                <td class="txtR">769,900</td>
+                                                                <td class="txtR">772,300</td>
+                                                                <td class="txtR">790,500</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">수입액<br>(백만$)</th>
+                                                                <td class="txtR">613,500</td>
+                                                                <td class="txtR">755,400</td>
+                                                                <td class="txtR">750,200</td>
+                                                                <td class="txtR">761,200</td>
+                                                                <td class="txtR">800,500</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">무역수지<br>(백만$)	</th>
+                                                                <td class="txtR">23,400</td>
+                                                                <td class="txtR">23,800</td>
+                                                                <td class="txtR">19,700</td>
+                                                                <td class="txtR">11,100</td>
+                                                                <td class="txtR">-10,000</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">외환 보유고(백만$)	</th>
+                                                                <td class="txtR">132,800</td>
+                                                                <td class="txtR">139,400</td>
+                                                                <td class="txtR">159,700</td>
+                                                                <td class="txtR">166,600</td>
+                                                                <td class="txtR">177,500</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">이자율(%)	</th>
+                                                                <td class="txtR">0.25</td>
+                                                                <td class="txtR">4.25</td>
+                                                                <td class="txtR">5</td>
+                                                                <td class="txtR">3.25</td>
+                                                                <td class="txtR">2.25</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="col">환율<br>(자국통화)	</th>
+                                                                <td class="txtR">1.25</td>
+                                                                <td class="txtR">1.3</td>
+                                                                <td class="txtR">1.35</td>
+                                                                <td class="txtR">1.37</td>
+                                                                <td class="txtR">1.39</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                    <p class="exclamS">자료원 : 캐나다 통계청, 캐나다 중앙은행, World Bank, EIU</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="country on">
+                                            <p class="nation"><span class="tit">경제 동향</span></p>
+                                            <button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button>
+                                        </div>
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont on">
+                                                <div class="txtContArea">
+                                                    <p class="txtMid">경제 동향</p>
+                                                    <ul>
+                                                        <li class="alignPre">  ㅇ 2023년 1월, 캐나다 가계저축 비율은 6% 내외로 코로나19 이전 수치로 회복하였다. 가계대출에 대한 이자는 2022년 초 가처분 소득의 3.2%에서 2023년 초 4.5%로 증가하였고 이자율이 상승하며 집값은 하락세를 보이고 있다.  
+
+  ㅇ 2023년 상반기, 인플레이션이 비교적 완화됨에 따라 캐나다 중앙은행은 4월 12일 2회 연속 4.5%의 금리 동결을 발표하였다. 다만, 캐나다 중앙은행 티프 맥클럼(Tiff Macklem) 총재는 인플레이션을 목표 수치인 2.0%까지 낮추기 위해서는 금리 인상의 가능성도 배제할 수 없다며 향후 금리 변동에 대해서는 정해진 바가 없음을 알렸다. 
+
+  ㅇ 2023년 3월 캐나다 소비자 물가상승률은 전월 대비 0.9%p 하락한 4.3%를 기록하였고, 몇 개월 동안 인플레이션은 둔화하였으나 식품 및 에너지를 제외한 물가는 전년 동기 대비 4.5% 상승하면서 증가세를 보였다. 휘발유 가격은 3월, 전년 동기 대비 13.8% 하락하였으나 러-우 사태는 지속적으로 글로벌 휘발유 공급에 불확실성을 제기하고 있다. 
+
+  ㅇ 2023년 3월 캐나다 실업률은 전월과 동일한 5.0%를 기록하였고 평균 시간당 임금은 C$ 33.12로 전년 동기 대비 5.3% 증가, 총 근무 시간은 전년 동기 대비 1.6% 증가하였다. 
+
+  ㅇ 2023년 7월 캐나다 소비자 물가상승률은 전월 대비 0.5%p 상승한 3.3%를 기록하였고, 휘발유 및 천연가스 가격은 전년 동기 대비 각 12.9%, 15.7% 하락하였다. 식료품 가격(8.5%)은 전년 동기(9.9%) 대비 상승세가 둔화하였으나 여전히 높은 수준을 유지했다.
+
+  ㅇ 2023년 7월 캐나다 실업률은 전월 대비 0.1%p 상승한 5.5%를 기록하였고, 7월 총 근무 시간 및 평균 시급은 전년 대비 각 2.1%, 5.0% 증가하였다. 
+
+  ㅇ 2023년 9월, 캐나다 중앙은행은 금리를 5.0%로 동결키로 발표하였고, 금리 동결의 배경으로 캐나다 경제 내 초과수요 완화를 꼽았다.
+
+  ㅇ 2023년 9월, 소비자 물가상승률은 전월 대비 0.2%p 하락한 3.8%를 기록하였고 실업률은 전월과 동일한 5.5%를 기록하였다. 
+
+  ㅇ 2023년 10월, 캐나다 중앙은행은 9월에 이어 또 한번 5.0%로 금리 동결을 발표하였다. 다만 중앙은행이 인플레이션 수치를 예측하는데 있어 가장 크게 적용하는 변수 중 하나는 중동(이스라엘-하마스)사태로 현재까지 동 사태가 세계 석유 공급망 및 유가에 끼친 영향은 미미하나 계속해서 변화하는 양국 상황으로 글로벌 물가상승률 예측 난항, 지속 모니터링이 필요한 상태이다. 
+
+  ㅇ 2023년 10월, 캐나다 소비자 물가상승률은 전월 대비 0.7pp 하락한 3.1% 기록하였다. 물가 하락의 주요 배경은 전년 동기 대비 하락한 휘발유(-7.8%) 가격으로, 휘발유를 제외한 월 소비자 물가상승률은 3.6%이다. 
+
+  ㅇ 2023년 10월, 캐나다 실업률은 전월 대비 0.2pp 상승한 5.7% 기록하였고 전년 동기 대비 총 근무 시간은 2.1%, 평균 시급은 4.8%(+C$ 1.56~C$ 34.08) 증가하였다. 
+
+  ㅇ 2023년 12월, 캐나다 중앙은행은 인플레이션, 실업률 등 제반 지표상 경제가 안정되어 가고 있다고 판단하여 기준금리를 5%로 4번째 연속 동결을 발표하였다. 
+ 
+  ㅇ 2024년 2월, 캐나다 중앙은행은 기본 금리를 5.0%로 6회 연속 동결을 발표하였다. 캐나다의 2월 인플레이션은 2.8%를 기록하며 물가 상승 압력은 둔화세를 보이고 있는 것은 사실이나 캐나다 중앙은행은 변동성이 비교적 큰 식량, 에너지, 주거 인플레이션이 안정권으로 진입했다고 보기에는 아직 이르다며 금리 동결 배경에 대해 설명하였다. 
+
+  ㅇ 2024년 3월, 캐나다 소비자 물가상승률은 전월 대비 0.1pp 상승한 2.9%를 기록하였고 실업률은 전월 대비 0.3pp 상승한 6.1%를 기록하였다. 
+
+  ㅇ 2024년 10월, 캐나다 중앙은행은 기본 금리를 3.75%로 0.5pp 인하하였다. 이는 코로나19 팬데믹 이후 처음으로 기준 금리를 대폭 인하한 조치로 인플레이션 상승에 대한 우려가 줄어들면서 인플레를 안정적으로 유지하고 높은 금리의 압박으로 부진했던 경제 성장을 지원하기 위해 시행되었다. 
+
+  ㅇ 2024년 10월, 캐나다 소비자 물가상승률은 전월 대비 0.4pp 상승한 2.0%를 기록하였고 실업률은 전월과 동일한 6.5%를 기록했다. 
+
+  ㅇ 2024년 10월 1일부터 온타리오주의 최저 임금이 시간당 C$ 17.20로 3.9% 인상되었다. 온타리오주의 최저 임금은 캐나다에서 두 번째로 높으며, 가장 높은 최저 임금을 가진 주는 브리티시컬럼비아주로 그 금액은 C$ 17.40이다. 서스캐처원주와 매니토바주의 최저 임금 역시 10월 1일부터 인상되었다. 서스캐처원주는 C$14에서 C$15로, 매니토바주는 C$15.30에서 C$15.80으로 인상되었다. 
+
+  ㅇ 2025년 3월, 캐나다 소비자 물가지수는 전월 대비 0.3%p 하락한 2.3%를 기록하였다. 캐나다 중앙은행(BOC)의 선호 지표 2.9%를 밑돌며 안정세를 유지하고 있다. 주요 하락 요인은 캐나다 내 미국 여행 수요 감소에 따른 여행 관련 품목 가격 인하 등이 있다. 
+
+  ㅇ 2025년 3월, 캐나다 노동시장 실업률은 전월 대비 0.1%p 상승한 6.7%를 기록하였다. 미국발 관세 영향 본격화로 일자리 3만 2600개 감소, 실업률이 상승세를 보이고 있다. 특히 정규직(full-time) 일자리가 6만 2000개 줄어든 반면, 시간제(part-time) 일자리는 일부 증가하였다. 
+
+  ㅇ 2025년 4월 16일, 캐나다 중앙은행은 기준금리를 2.75%로 동결하였다. 2024년 6월부터 7차례 연속 금리 인하 감행 이후 첫 동결 조치로, 미국의 무역 정책 변화 및 관세 부과에 따른 경제 불확실성을 반영한 것으로 보인다. 
+
+  ㅇ 2025년 7월, 캐나다 소비자 물가지수는 전월 대비 0.2%p 상승한 1.9%를 기록하였다. 의류·신발 및 승용차 등 관세에 민감한 소비재 품목 가격 상승에 따라 전월 대비 CPI가 상승하였다.
+
+  ㅇ 2025년 7월, 캐나다 노동시장 실업률은 전월 대비 0.1%p 하락한 6.9%를 기록하였다. 캐-미 무역 갈등 장기화와 이에 따른 제조·운송 불확실성이 고용시장에 부담으로 작용하였으나, 내수 서비스업 고용 소폭 증가하였다. 
+
+  ㅇ 2025년 10월, 캐나다 소비자 물가지수는 전월 대비 0.2%p 하락한 2.2%를 기록하였다.
+
+  ㅇ 2025년 10월, 캐나다 노동시장 실업률은 전월 대비 0.2%p 하락한 6.9%를 기록하였다. 7~8월 고용 급감 이후 완만한 회복세이나, 고용 구조의 불균형이 지속되고 있다. 제조·보건·농업 부문은 고용이 증가세를 보이고 있는 반면, 도소매·건설·운송 부문은 고용 부진이 계속되고 있다. 
+
+  ㅇ 캐나다 중앙은행(BoC)은 2025년 하반기 기준금리를 2.25%까지 인하한 후, 2026년 1월, 3월, 4월 통화정책 이사회에 이르기까지 연속으로 금리를 2.25% 수준에서 완전히 동결했다. 유가 등 에너지 변동성이 잔존하고 중동 분쟁에 따른 글로벌 물류 리스크를 상시 모니터링해야 한다는 판단이 동결 배경이다. 연방은행은 2026년도 캐나다의 실질 GDP 성장률을 약 1.2% 수준으로 전망하고 있다.
+
+  ㅇ 2026년 4월 소비자물가상승률은 연 2.8%를 기록했다. 직전 월인 3월(2.4%) 대비 다소 상승했는데, 이는 중동 위기로 인한 국제 유가 반등으로 휘발유 가격이 전년 동기 대비 28.6% 급등한 점이 전체 헤드라인 물가를 밀어 올렸기 때문이다. 다만 휘발유를 제외한 식료품 등 근원 물가 상승률은 2.0% 선으로 안정세를 보이고 있다.
+
+  ㅇ 캐나다 통계청의 2026년 봄철 고용 조사 보고서에 따르면 전국 평균 실업률은 6.7%로 변동 없이 전월과 동일한 수준을 유지 중이다. 대도시가 밀집한 온타리오주의 실업률은 7.6%로 전국 평균보다 높은 흐름을 보이고 있으며, 민간 부문보다 공공·보건 부문의 고용 성장이 전체 고용 규모를 지탱하고 있다.
+
+  ㅇ 온타리오주 노동부는 2026년 10월 1일부로 일반 최저임금을 현재의 시간당 17.60 CAD에서 17.95 CAD로 약 2% 추가 인상한다고 확정 발표했다. 이는 주 소비자물가지수(CPI) 상승률(1.9%)을 반영한 법적 조치이다. 이로써 온타리오주는 2026년 6월 1일부로 시간당 18.25 CAD로 인상되는 브리티시컬럼비아주(BC)에 이어 캐나다 주정부 중 두 번째로 높은 임금 가이드라인을 유지하게 된다.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="country on">
+                                            <p class="nation"><span class="tit">경제 전망</span></p>
+                                            <button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button>
+                                        </div>
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont on">
+                                                <div class="txtContArea">
+                                                    <p class="txtMid">경제 전망</p>
+                                                    <ul>
+                                                        <li>  ㅇ 2022년 상반기, 러시아-우크라이나 사태로 감자, 밀, 옥수수 등의 농산물과 우라늄, 미네랄 등 천연광물의 공급망 혼란이 일었고 전반적인 글로벌 경제에도 영향을 끼쳤다. 이에 따라 캐나다 경제 역시 영향을 받아 캐나다 소비자 물가상승률은 오랫동안 높은 상태를 유지할 것으로 전망되었다. 실제로 2022년 3월 캐나다 물가상승률은 전월 5.7%보다 1.0%p 증가한 6.7%를 기록하였으며, 이는 분석가들이 예상했던 6.1%를 상회하는 수치이다.
+
+  ㅇ 2022년 8월 16일, 미국의 인플레이션 감축법(Inflation Reduction Act, IRA)이 공식 발효되었다. 법안의 핵심 내용으로는 기후변화 대응, 에너지 안보, 보건의료 강화, 세금 감축 등이 있다. IRA는 미국뿐만 아니라 북미지역에 해당되는 법안으로 전기차 구매 세액 공제 혜택 등과 같은 조항은 미국·캐나다·멕시코에서 최종 조립된 차량에 대해 적용된다.
+
+  ㅇ IMF가 2022년 7월 발표한 세계 경제 전망 보고서에 따르면, 2022년 캐나다 경제성장률은 2022년 4월 전망 대비 0.5pp 하락한 3.4%로 하향 조정되었고, 2023년 경제성장률 또한 1.0pp 하락하여 1.8%로 하향 조정되었다. 
+
+  ㅇ 캐나다 연방정부는 ‘캐나다의 경제 성장과 더 나은 삶을 위한 계획(A Plan to Grow Our Economy and Make Life More Affordable)’을 주제로 2022/23 회계연도 예산안을 발표하였다. 이번에 신규 추가된 예산 규모는 약 C$ 600억으로 예산안의 주요 과제는 기후 변화에 따른 녹색경제 강화, 신규 일자리 창출, 부동산 정책 강화를 통한 경제 성장과 포스트 코로나 시대 대비이다.
+
+  ㅇ 캐나다 중앙은행이 2023년 1월 발표한 통화정책보고서에 따르면, 2023년 캐나다 경제성장률은 1.0%로 예상되며, 이는 전년 10월 발표한 0.9% 대비 0.1pp 증가한 수치이다. 캐나다 인플레이션은 점차 완화되고 있는 추세로, 2023년 1월에는 전월 대비 0.4pp 하락한 5.9%를 기록하였다. 2022년 6월, 8.1%의 역사적인 수치 기록 후 점진적 하락세를 보이고 있다. 
+
+  ㅇ 캐나다 연방정부는 ‘메이드인캐나다플랜(A made-in-Canada-Plan)’이라는 제목으로 2023/24 회계연도 예산안을 발표하였다. 추가된 6년 동안의 신규 순 예산 규모는 약 C$ 430억으로, 예산은 헬스케어, 저소득층 및 중위 소득층 지원, 청정에너지 투자 부문으로 나누어 배정되었다. 이 중 청정에너지 부문에 대한 투자 및 지원은 2022/23 회계연도 예산안에 이어 2023/24 회계연도 예산안에서도 큰 비중을 차지하였다.
+
+  ㅇ 2024년 2월, 캐나다 중앙은행은 기본 금리를 5.0%로 6회 연속 동결을 발표하였다. 중앙은행 티프 맥클럼(Tiff Macklem) 총재는 인플레이션 하락세는 최근에 나타난 현상으로 이 추세를 좀 더 지켜볼 것이라고 언급하였다. 그는 차기 금리 발표 시기에 금리 인하의 가능성이 있다며 금리 인하에 대해 긍정적인 입장을 표명하였다. 일각에서는 중앙은행이 5.0%의 금리를 오래 유지할수록 경제를 경기 침체에 빠뜨릴 위험이 크다는 의견을 제기하였다.
+
+  ㅇ 당시 캐나다 부총리 겸 재무부 크리스티아 프리랜드(Chrystia Freeland) 장관이 현지 시각 2024년 4월 16일 ‘모든 세대 간 공정성(Fairness For Every Generation)’을 주제로 2024/25 회계연도 예산안을 발표했다. 예산안의 총규모는 C$ 4,805억이며 2024/25 회계연도에 신규 추가된 규모는 약 C$ 529억이다. 예산안의 주요 골자는 주택난 해결, 일상생활비 절감, 혁신 경제성장이다.
+
+  ㅇ 2025년 5월 기준, 캐나다 중앙은행은 두 가지 경제 전망 시나리오를 제시하였다. 1) 미국 관세 우려 완화 시, GDP 성장률이 일시 둔화한 후 물가상승률은 2% 수준을 유지할 것으로 전망되었다. 반면 2) 무역 갈등 장기화 시, 경기 둔화 위험과 함께 2026년 물가상승률이 3.5% 수준까지 상승할 수 있다고 예측하였다.
+
+  ㅇ 2025년 11월 기준, 캐나다 경제는 미국 관세 리스크와 내수 둔화가 맞물리며 저성장 흐름이 이어질 것으로 전망되었다. 물가는 에너지·식품 중심의 공급 압력이 남아 2% 목표 달성이 지연되고, 중앙은행은 금리 인하 신호를 유지하되 재정·관세 변수로 완화 속도를 조절할 것으로 예측되었다.
+
+   ㅇ 2025년 하반기 대외 불확실성에 대응해 금리를 2.25%까지 선제적으로 인하했던 캐나다 중앙은행(BoC)은 2026년 상반기 현재까지 금리를 연 2.25% 수준에서 변동 없이 동결하고 있다. 미국 연방준비제도(Fed)의 통화정책 기조와의 금리 격차 폭을 관리하고, 환율 방어 및 수입 물가 안정을 도모하기 위한 판단이다. 중앙은행은 2026년 연간 경제성장률을 1.2%~1.4% 수준의 완만한 저성장 기조로 예측하고 있다.
+
+  ㅇ 캐나다 연방 재무부는 2026년 봄철 연방 의회에서 신규 예산안을 제출하며 재정 건전성 확보와 생산성 제고에 초점을 맞추었다. 미국 대선 이후 전개되는 북미 무역 공급망 재편(USMCA 재협상 준비 트랙)에 대응하기 위해 국내 첨단 제조 인프라 세제 혜택을 연장했다. 가계 대출 부실화 방지를 위한 모기지 규제 완화 및 핵심 광물 공급망 독자 자립화가 주요 재정 과제로 다루어지고 있다.
+
+  ㅇ 인플레이션은 연방은행의 장기 목표치인 2.0% 근방에서 안정될 것으로 추산되나, 기후 변화에 따른 식료품 단가 상승과 고환율로 인한 수입 원자재 가격 압박이 하방 경직성을 형성하고 있다. 고용 시장의 경우 이민자 유입 제한 조치 발효 등으로 인해 가계 인구 폭증세가 다소 진정되면서, 실업률은 2026년 연말까지 6.5%~6.7% 범위 내에서 완만한 균형을 이룰 것으로 전망된다.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="dateInfo">최종수정 : 2026-06-04 23:10</p>
+                                    <div class="board_area">
+                                        <div class="lineList_v">
+                                            <dl>
+                                                <dt class="sr-only">저작권 안내</dt>
+                                                <dd>
+                                                        <div class="add_openNoti">
+                                                            <img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg">
+                                                            <p>국가정보[경제현황] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p>
+                                                        </div>
+                                                    </dd>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nation_areainfo border_vCustom_contBottom" id="addCompDiv" style="display: none;">
+                            <div class="view_country_overview selectOption multi">
+                                <div class="list_Item">
+                                    <div class="select_Opt">
+                                        <div class="s_Group">
+                                            <span class="sort">대륙</span>
+                                            <select class="inp_s" title="대륙 선택" name="pRegnCd">
+                                                <option value="">대륙 선택</option>
+                                                <option value="01">아시아</option>
+                                                <option value="02">중동</option>
+                                                <option value="03">유럽</option>
+                                                <option value="04">북미</option>
+                                                <option value="05">중남미</option>
+                                                <option value="06">아프리카</option>
+                                                <option value="07">대양주</option>
+                                            </select>
+                                        </div>
+                                        <div class="s_Group">
+                                            <span class="sort">국가</span>
+                                            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+                                                <option value="">국가 선택</option>
+                                                <option value="288">가나</option>
+                                                <option value="320">과테말라</option>
+                                                <option value="300">그리스</option>
+                                                <option value="516">나미비아</option>
+                                                <option value="566">나이지리아</option>
+                                                <option value="710">남아프리카공화국</option>
+                                                <option value="528">네덜란드</option>
+                                                <option value="554">뉴질랜드</option>
+                                                <option value="158">대만</option>
+                                                <option value="208">덴마크</option>
+                                                <option value="214">도미니카공화국</option>
+                                                <option value="276">독일</option>
+                                                <option value="418">라오스</option>
+                                                <option value="643">러시아연방</option>
+                                                <option value="642">루마니아</option>
+                                                <option value="646">르완다</option>
+                                                <option value="454">말라위</option>
+                                                <option value="458">말레이시아</option>
+                                                <option value="484">멕시코</option>
+                                                <option value="504">모로코</option>
+                                                <option value="508">모잠비크</option>
+                                                <option value="499">몬테네그로</option>
+                                                <option value="496">몽골</option>
+                                                <option value="842">미국</option>
+                                                <option value="104">미얀마</option>
+                                                <option value="50">방글라데시</option>
+                                                <option value="704">베트남</option>
+                                                <option value="56">벨기에</option>
+                                                <option value="112">벨라루스</option>
+                                                <option value="72">보츠와나</option>
+                                                <option value="108">부룬디</option>
+                                                <option value="100">불가리아</option>
+                                                <option value="76">브라질</option>
+                                                <option value="682">사우디아라비아</option>
+                                                <option value="686">세네갈</option>
+                                                <option value="688">세르비아</option>
+                                                <option value="690">세이셸</option>
+                                                <option value="144">스리랑카</option>
+                                                <option value="752">스웨덴</option>
+                                                <option value="757">스위스</option>
+                                                <option value="724">스페인</option>
+                                                <option value="703">슬로바키아</option>
+                                                <option value="702">싱가포르</option>
+                                                <option value="784">아랍에미리트</option>
+                                                <option value="32">아르헨티나</option>
+                                                <option value="31">아제르바이잔</option>
+                                                <option value="12">알제리</option>
+                                                <option value="218">에콰도르</option>
+                                                <option value="231">에티오피아</option>
+                                                <option value="826">영국</option>
+                                                <option value="512">오만</option>
+                                                <option value="40">오스트리아</option>
+                                                <option value="400">요르단</option>
+                                                <option value="800">우간다</option>
+                                                <option value="860">우즈베키스탄</option>
+                                                <option value="804">우크라이나</option>
+                                                <option value="368">이라크</option>
+                                                <option value="376">이스라엘</option>
+                                                <option value="818">이집트</option>
+                                                <option value="381">이탈리아</option>
+                                                <option value="699">인도</option>
+                                                <option value="360">인도네시아</option>
+                                                <option value="392">일본</option>
+                                                <option value="894">잠비아</option>
+                                                <option value="268">조지아</option>
+                                                <option value="156">중국</option>
+                                                <option value="262">지부티</option>
+                                                <option value="716">짐바브웨</option>
+                                                <option value="203">체코</option>
+                                                <option value="152">칠레</option>
+                                                <option value="398">카자흐스탄</option>
+                                                <option value="634">카타르</option>
+                                                <option value="116">캄보디아</option>
+                                                <option value="124">캐나다</option>
+                                                <option value="404">케냐</option>
+                                                <option value="384">코트디부아르</option>
+                                                <option value="170">콜롬비아</option>
+                                                <option value="192">쿠바</option>
+                                                <option value="414">쿠웨이트</option>
+                                                <option value="191">크로아티아</option>
+                                                <option value="417">키르기스스탄</option>
+                                                <option value="834">탄자니아</option>
+                                                <option value="764">태국</option>
+                                                <option value="788">튀니지</option>
+                                                <option value="792">튀르키예</option>
+                                                <option value="591">파나마</option>
+                                                <option value="600">파라과이</option>
+                                                <option value="586">파키스탄</option>
+                                                <option value="604">페루</option>
+                                                <option value="620">포르투갈</option>
+                                                <option value="616">폴란드</option>
+                                                <option value="251">프랑스</option>
+                                                <option value="242">피지</option>
+                                                <option value="246">핀란드</option>
+                                                <option value="608">필리핀</option>
+                                                <option value="348">헝가리</option>
+                                                <option value="36">호주</option>
+                                                <option value="344">홍콩</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont noData on">
+                                                <div class="iconTop_infoBox">
+                                                    <img src="https://dream.kotra.or.kr/type/dream/img/nation_areainfo/icon_noDataInfo.png" alt="">
+                                                    <p class="txt sDot">대륙 선택 후 해당 대륙에 존재하는 국가의 일반, 무역, 투자, 참고정보를 상세하게 확인하실 수 있습니다.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list_Item">
+                                    <div class="select_Opt">
+                                        <div class="s_Group">
+                                            <span class="sort">대륙</span>
+                                            <select class="inp_s" title="대륙 선택" name="pRegnCd">
+                                                <option value="">대륙 선택</option>
+                                                <option value="01">아시아</option>
+                                                <option value="02">중동</option>
+                                                <option value="03">유럽</option>
+                                                <option value="04">북미</option>
+                                                <option value="05">중남미</option>
+                                                <option value="06">아프리카</option>
+                                                <option value="07">대양주</option>
+                                            </select>
+                                        </div>
+                                        <div class="s_Group">
+                                            <span class="sort">국가</span>
+                                            <select class="inp_s pNatCd" title="국가 선택" name="pNatCd">
+                                                <option value="">국가 선택</option>
+                                                <option value="288">가나</option>
+                                                <option value="320">과테말라</option>
+                                                <option value="300">그리스</option>
+                                                <option value="516">나미비아</option>
+                                                <option value="566">나이지리아</option>
+                                                <option value="710">남아프리카공화국</option>
+                                                <option value="528">네덜란드</option>
+                                                <option value="554">뉴질랜드</option>
+                                                <option value="158">대만</option>
+                                                <option value="208">덴마크</option>
+                                                <option value="214">도미니카공화국</option>
+                                                <option value="276">독일</option>
+                                                <option value="418">라오스</option>
+                                                <option value="643">러시아연방</option>
+                                                <option value="642">루마니아</option>
+                                                <option value="646">르완다</option>
+                                                <option value="454">말라위</option>
+                                                <option value="458">말레이시아</option>
+                                                <option value="484">멕시코</option>
+                                                <option value="504">모로코</option>
+                                                <option value="508">모잠비크</option>
+                                                <option value="499">몬테네그로</option>
+                                                <option value="496">몽골</option>
+                                                <option value="842">미국</option>
+                                                <option value="104">미얀마</option>
+                                                <option value="50">방글라데시</option>
+                                                <option value="704">베트남</option>
+                                                <option value="56">벨기에</option>
+                                                <option value="112">벨라루스</option>
+                                                <option value="72">보츠와나</option>
+                                                <option value="108">부룬디</option>
+                                                <option value="100">불가리아</option>
+                                                <option value="76">브라질</option>
+                                                <option value="682">사우디아라비아</option>
+                                                <option value="686">세네갈</option>
+                                                <option value="688">세르비아</option>
+                                                <option value="690">세이셸</option>
+                                                <option value="144">스리랑카</option>
+                                                <option value="752">스웨덴</option>
+                                                <option value="757">스위스</option>
+                                                <option value="724">스페인</option>
+                                                <option value="703">슬로바키아</option>
+                                                <option value="702">싱가포르</option>
+                                                <option value="784">아랍에미리트</option>
+                                                <option value="32">아르헨티나</option>
+                                                <option value="31">아제르바이잔</option>
+                                                <option value="12">알제리</option>
+                                                <option value="218">에콰도르</option>
+                                                <option value="231">에티오피아</option>
+                                                <option value="826">영국</option>
+                                                <option value="512">오만</option>
+                                                <option value="40">오스트리아</option>
+                                                <option value="400">요르단</option>
+                                                <option value="800">우간다</option>
+                                                <option value="860">우즈베키스탄</option>
+                                                <option value="804">우크라이나</option>
+                                                <option value="368">이라크</option>
+                                                <option value="376">이스라엘</option>
+                                                <option value="818">이집트</option>
+                                                <option value="381">이탈리아</option>
+                                                <option value="699">인도</option>
+                                                <option value="360">인도네시아</option>
+                                                <option value="392">일본</option>
+                                                <option value="894">잠비아</option>
+                                                <option value="268">조지아</option>
+                                                <option value="156">중국</option>
+                                                <option value="262">지부티</option>
+                                                <option value="716">짐바브웨</option>
+                                                <option value="203">체코</option>
+                                                <option value="152">칠레</option>
+                                                <option value="398">카자흐스탄</option>
+                                                <option value="634">카타르</option>
+                                                <option value="116">캄보디아</option>
+                                                <option value="124">캐나다</option>
+                                                <option value="404">케냐</option>
+                                                <option value="384">코트디부아르</option>
+                                                <option value="170">콜롬비아</option>
+                                                <option value="192">쿠바</option>
+                                                <option value="414">쿠웨이트</option>
+                                                <option value="191">크로아티아</option>
+                                                <option value="417">키르기스스탄</option>
+                                                <option value="834">탄자니아</option>
+                                                <option value="764">태국</option>
+                                                <option value="788">튀니지</option>
+                                                <option value="792">튀르키예</option>
+                                                <option value="591">파나마</option>
+                                                <option value="600">파라과이</option>
+                                                <option value="586">파키스탄</option>
+                                                <option value="604">페루</option>
+                                                <option value="620">포르투갈</option>
+                                                <option value="616">폴란드</option>
+                                                <option value="251">프랑스</option>
+                                                <option value="242">피지</option>
+                                                <option value="246">핀란드</option>
+                                                <option value="608">필리핀</option>
+                                                <option value="348">헝가리</option>
+                                                <option value="36">호주</option>
+                                                <option value="344">홍콩</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="info_list" style="display: block;">
+                                            <div class="subTab_Cont noData on">
+                                                <div class="iconTop_infoBox">
+                                                    <img src="https://dream.kotra.or.kr/type/dream/img/nation_areainfo/icon_noDataInfo.png" alt="">
+                                                    <p class="txt sDot">대륙 선택 후 해당 대륙에 존재하는 국가의 일반, 무역, 투자, 참고정보를 상세하게 확인하실 수 있습니다.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </article>
+        </main>
+    </div>
+    <!-- 푸터 -->
+    <div id="footer">
+    </div>
+</body>
+
+</html>

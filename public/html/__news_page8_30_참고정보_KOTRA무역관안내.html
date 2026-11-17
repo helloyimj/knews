@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>KOTRA 무역관 안내 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+	<meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, KOTRA 무역관 안내, 국가지역정보" />
+	<meta name="description" content="KOTRA 무역관 안내 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:title" content="KOTRA 무역관 안내 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:description" content="KOTRA 무역관 안내 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+	<link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+	<link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+	<script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+	<!-- slider / scroll -->
+	<link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+	<script src="../js/lib/slick/slick.min.js"></script>
+	<script src="../js/lib/slick/slick.acc.js"></script>
+	<script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+	<!-- datepicker + UI 위젯 -->
+	<script src="../js/lib/datepicker_master/datepicker.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+	<script src="../js/lib/jquery-ui.min.js"></script>
+	<link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+	<link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+	<!-- board UI / form / ajax / tmpl -->
+	<script src="../js/lib/board.js"></script>
+	<script src="../js/lib/jquery.form.js"></script>
+	<script src="../js/lib/comm_fr.js"></script>
+	<script src="../js/lib/util.js"></script>
+	<script src="../js/lib/jquery.tmpl.js"></script>
+
+	<!-- utility -->
+	<script src="../js/lib/clipboard.min.js"></script>
+	<script src="../js/lib/printThis.js"></script>
+	<script src="../js/lib/bluebird.min.js"></script>
+	<script src="../js/lib/jspdf.min.js"></script>
+	<script src="../js/lib/html2canvas.min.js"></script>
+	<script src="../js/cms_file.js"></script>
+
+	<!-- layout -->
+	<script src="../js/layout_common.js"></script>
+	<script src="../js/header_news.js"></script>
+	<script src="../js/breadcrumb.js"></script>
+
+	<!-- SNS / logger -->
+	<script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+	<script src="../js/logger.js"></script>
+	<!-- page board -->
+	<script src="../js/board_list.js"></script>
+	<script src="../js/board_nation.js"></script>
+</head>
+
+<body class="typeSub">
+	<!-- 스킵 메뉴 -->
+	<div id="skip_menu"></div>
+
+	<form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+		<input type="hidden" name="searchTxt" />
+		<input type="hidden" name="tDiv" value="ALL" />
+		<input type="hidden" name="pRetUrl" />
+	</form>
+	<!-- 헤더 -->
+	<div id="dim"></div>
+	<div id="gnb_dim"></div>
+	<div id="masthead_kotra"></div>
+	<div id="header"></div>
+	<!-- 사이트맵 -->
+	<!-- <section class="sitemapBox"></section> -->
+
+	<!-- container -->
+	<div id="container">
+		<div id="snb_board"></div>
+		<main id="contents">
+			<!-- 브레드크럼, 페이지 SNS 공유 -->
+			<div id="pnb"></div>
+			<article>
+				<h3 class="sr-only">KOTRA 무역관 안내</h3>
+				<form id="listForm" method="post">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="104">
+				</form>
+				<form id="sendForm" method="post">
+					<input type="hidden" name="pageNo" id="pageNo" value="">
+					<input type="hidden" name="pagePerCnt" value="10">
+					<input type="hidden" name="SITE_NO" value="3">
+					<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+					<input type="hidden" name="CONTENTS_NO" value="1">
+					<input type="hidden" name="uperCd" value="4">
+					<input type="hidden" name="ctgySn" value="431">
+					<input type="hidden" name="lowerCtgySn" value="">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="104">
+					<div class="sub_util">
+						<div class="btnGrp">
+							<!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+							<select id="upperIem" class="inp_s" title="정보 구분">
+								<option value="1" data-idno="404">일반</option>
+								<option value="2" data-idno="408">무역</option>
+								<option value="3" data-idno="414">투자</option>
+								<option value="4" data-idno="423" selected="">참고정보</option>
+							</select>
+							<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+							<button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+						</div>
+					</div>
+					<div class="contTit_line nationTit">미얀마</div>
+					<div id="pageTab">
+
+						<ul class="tabList tab11" role="tablist">
+							<li>
+			        	<a href="#" onclick="fn_view(4, 423)" id="423" data-idno="004001000000000" data-name="시장특성" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">시장특성
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:11:52.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 424)" id="424" data-idno="004002000000000" data-name="비즈니스 에티켓" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">비즈니스 에티켓
+								<span class="iUpdate" data-updt-dt="2026-11-06 13:52:27.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 490)" id="490" data-idno="004120000000000" data-name="주요 전자 상거래 플랫폼" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">주요 전자 상거래 플랫폼
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:54:24.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 425)" id="425" data-idno="004003000000000" data-name="현지 진출 성공사례" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">현지 진출 성공사례
+								<span class="iUpdate" data-updt-dt="2026-11-06 14:28:36.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 426)" id="426" data-idno="004004000000000" data-name="출입국 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출입국 안내
+								<span class="iUpdate" data-updt-dt="2026-11-06 10:15:50.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 427)" id="427" data-idno="004005000000000" data-name="유관기관" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">유관기관
+								<span class="iUpdate" data-updt-dt="2026-10-29 22:17:13.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 428)" id="428" data-idno="004006000000000" data-name="물가정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">물가정보
+								<span class="iUpdate" data-updt-dt="2026-10-30 11:40:28.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 429)" id="429" data-idno="004007000000000" data-name="출장정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출장정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:06:10.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 430)" id="430" data-idno="004008000000000" data-name="생활정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">생활정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:21:52.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 431)" id="431" data-idno="004009000000000" data-name="KOTRA 무역관 안내" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">KOTRA 무역관 안내
+								<span class="iUpdate" data-updt-dt="2026-10-29 21:54:02.0">update</span>
+			        	</a>
+			        </li>
+							<li>
+			        	<a href="#" onclick="fn_view(4, 488)" id="488" data-idno="004011000000000" data-name="전시회 정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">전시회 정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:26:56.0">update</span>
+			        	</a>
+			        </li>
+						</ul>
+					</div>
+
+					<div id="tabpanel-page" role="tabpanel" aria-labelledby="431">
+
+						<div id="contTab_line">
+
+							<ul class="tabList tab1" role="tablist">
+
+
+
+								<li><a href="#" id="560" data-idno="0" class="lowerCtgy lowerCtgy_0 on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-cont">무역관 위치</a></li>
+
+							</ul>
+
+						</div>
+
+						<div id="tabpanel-cont" role="tabpanel" aria-labelledby="560">
+							<div class="nation_areainfo border_vCustom_contBottom">
+								<div class="view_country_overview selectOption">
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">무역관 위치</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">KOTRA 양곤무역관</p>
+													<ul class="list_dotBlack" style="margin-bottom:10px; font-weight:bold;"><li>무역관 주소 및 우편배송지	<ul><li class="alignPre">  ㅇ 주소: #07-3/4/5, Junction City Tower, Corner of 27 Street  Bogyoke Aung San Road, Pabedan Township, Yangon, Myanmar
+  ㅇ 전화번호: (95-1) 9253346~50
+  ㅇ 이메일: yangonkwak@kotra.or.kr
+  ㅇ 홈페이지: https://www.kotra.or.kr/subList/20000005998/ovrssKbc/selectOvrssKbcDetail.do?deptCd=9112</li>
+													</ul>
+													</li>
+													</ul>
+													<ul class="list_dotBlack"><li>공항 - 무역관 이동<ul><li class="alignPre">양곤국제공항(Yangon International Airport)에서 Grab 잡을 수 있는 데스크에서 Grab 택시를 이용할 수 있다. 양곤국제공항에서 양곤무역관까지 택시 요금은 20,000~35,000짜트(약 5~8달러)이며 이동 시간은 약 40~60분 정도가 소요된다.
+
+건물 도착 후 로비에 위치한 Information Desk에서 방문처를 'KOTRA'로 밝힌뒤 신분증 또는 여권을 맡겨 건물 출입카드를 임시로 받을 수 있다. 이후 무역관이 소재한 7층을 방문가능하다. 단, 무역관의 원활한 지원을 위해 이메일이나 유선으로 방문 관련 사전 문의할 것을 권장한다. </li>
+													</ul>
+													</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div><p class="dateInfo">최종수정 : 2026-10-29 21:54</p>
+							</div>
+						</div>
+
+						<div class="board_area">
+
+						</div>
+
+						<div class="lineList_tb noCateg">
+							<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+							<table>
+								<caption><p>국가정보 - 관련뉴스</p>
+								</caption>
+								<colgroup>
+									<col style="width:7%">
+									<col>
+									<col style="width:12%">
+									<col style="width:12%">
+									<col style="width:12%">
+								</colgroup>
+								<thead>
+									<tr>
+										<th scope="col">No</th>
+										<th scope="col">제목</th>
+										<th scope="col">국가</th>
+										<th scope="col">무역관</th>
+										<th scope="col">게시일</th>
+									</tr>
+								</thead>
+								<tbody id="newsBody">
+								</tbody>
+							</table>
+							<div class="board_area">
+								<div class="lineList_v">
+									<dl><dt class="sr-only">저작권 안내</dt>
+										<dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[KOTRA 무역관 안내] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</article>
+		</main>
+	</div>
+	<!-- 푸터 -->
+	<div id="footer"></div>
+</body>
+
+</html>

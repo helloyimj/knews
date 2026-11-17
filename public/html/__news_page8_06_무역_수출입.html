@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>수출입 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+	<meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 수출입, 국가지역정보" />
+	<meta name="description" content="수출입 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:title" content="수출입 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:description" content="수출입 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+	<link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+	<link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+	<script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+	<!-- slider / scroll -->
+	<link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+	<script src="../js/lib/slick/slick.min.js"></script>
+	<script src="../js/lib/slick/slick.acc.js"></script>
+	<script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+	<!-- datepicker + UI 위젯 -->
+	<script src="../js/lib/datepicker_master/datepicker.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+	<script src="../js/lib/jquery-ui.min.js"></script>
+	<link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+	<link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+	<!-- board UI / form / ajax / tmpl -->
+	<script src="../js/lib/board.js"></script>
+	<script src="../js/lib/jquery.form.js"></script>
+	<script src="../js/lib/comm_fr.js"></script>
+	<script src="../js/lib/util.js"></script>
+	<script src="../js/lib/jquery.tmpl.js"></script>
+
+	<!-- utility -->
+	<script src="../js/lib/clipboard.min.js"></script>
+	<script src="../js/lib/printThis.js"></script>
+	<script src="../js/lib/bluebird.min.js"></script>
+	<script src="../js/lib/jspdf.min.js"></script>
+	<script src="../js/lib/html2canvas.min.js"></script>
+	<script src="../js/cms_file.js"></script>
+
+	<!-- layout -->
+	<script src="../js/layout_common.js"></script>
+	<script src="../js/header_news.js"></script>
+	<script src="../js/breadcrumb.js"></script>
+
+	<!-- SNS / logger -->
+	<script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+	<script src="../js/logger.js"></script>
+	<!-- page board -->
+	<script src="../js/board_list.js"></script>
+	<script src="../js/board_nation.js"></script>
+</head>
+
+<body class="typeSub">
+	<!-- 스킵 메뉴 -->
+	<div id="skip_menu"></div>
+
+	<form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+		<input type="hidden" name="searchTxt" />
+		<input type="hidden" name="tDiv" value="ALL" />
+		<input type="hidden" name="pRetUrl" />
+	</form>
+	<!-- 헤더 -->
+	<div id="dim"></div>
+	<div id="gnb_dim"></div>
+	<div id="masthead_kotra"></div>
+	<div id="header"></div>
+	<!-- 사이트맵 -->
+	<!-- <section class="sitemapBox"></section> -->
+
+	<!-- container -->
+	<div id="container">
+		<div id="snb_board"></div>
+		<main id="contents">
+			<!-- 브레드크럼, 페이지 SNS 공유 -->
+			<div id="pnb"></div>
+			<article>
+				<h3 class="sr-only">수출입</h3>
+				<form id="listForm" method="post">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="418">
+				</form>
+				<form id="sendForm" method="post">
+					<input type="hidden" name="pageNo" id="pageNo" value="">
+					<input type="hidden" name="pagePerCnt" value="10">
+					<input type="hidden" name="SITE_NO" value="3">
+					<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+					<input type="hidden" name="CONTENTS_NO" value="1">
+					<input type="hidden" name="uperCd" value="2">
+					<input type="hidden" name="ctgySn" value="408">
+					<input type="hidden" name="lowerCtgySn" value="">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="418">
+					<div class="sub_util">
+						<div class="btnGrp">
+							<!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+							<select id="upperIem" class="inp_s" title="정보 구분">
+								<option value="1" data-idno="404">일반</option>
+								<option value="2" data-idno="408" selected="">무역</option>
+								<option value="3" data-idno="414">투자</option>
+								<option value="4" data-idno="423">참고정보</option>
+							</select>
+							<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+							<button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+						</div>
+					</div>
+					<div class="contTit_line nationTit">라오스</div>
+					<div id="pageTab">
+
+						<ul class="tabList tab6" role="tablist">
+
+
+							<li>
+			        	<a href="#" onclick="fn_view(2, 408)" id="408" data-idno="002001000000000" data-name="수출입" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">수출입
+								<span class="iUpdate" data-updt-dt="2026-06-01 13:19:07.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(2, 409)" id="409" data-idno="002002000000000" data-name="한국과의 수출입" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">한국과의 수출입
+								<span class="iUpdate" data-updt-dt="2026-07-15 19:06:58.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(2, 489)" id="489" data-idno="002007000000000" data-name="수출 유망항목" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">수출 유망항목
+								<span class="iUpdate" data-updt-dt="2026-08-12 14:22:44.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(2, 410)" id="410" data-idno="002003000000000" data-name="무역협정" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">무역협정
+								<span class="iUpdate" data-updt-dt="2026-06-03 12:44:08.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(2, 411)" id="411" data-idno="002004000000000" data-name="수입규제 및 관세" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">수입규제 및 관세
+								<span class="iUpdate" data-updt-dt="2026-08-12 14:50:07.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(2, 412)" id="412" data-idno="002005000000000" data-name="통관ㆍ물류" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">통관ㆍ물류
+								<span class="iUpdate" data-updt-dt="2026-07-15 14:05:03.0">update</span>
+			        	</a>
+			        </li>
+
+						</ul>
+
+					</div>
+
+					            <div id="tabpanel-page" role="tabpanel" aria-labelledby="408">
+              <div id="contTab_line">
+                <ul class="tabList tab2" role="tablist">
+                  <li><a aria-controls="tabpanel-cont" aria-selected="true" class="lowerCtgy lowerCtgy_0 on" data-idno="0" href="#" id="508" role="tab" tabindex="0" title="선택됨">국가별수출입</a></li>
+                  <li><a aria-controls="tabpanel-cont" aria-selected="false" class="lowerCtgy lowerCtgy_1" data-idno="1" href="#" id="509" role="tab" tabindex="-1">품목별수출입</a></li>
+                </ul>
+              </div>
+              <div id="tabpanel-cont" role="tabpanel" aria-labelledby="508">
+                <div class="nation_areainfo border_vCustom_contBottom">
+                  <div class="view_country_overview selectOption">
+                    <div class="list_Item">
+                      <div class="country on"><p class="nation"><span class="tit">개요 및 동향</span></p><button aria-expanded="true" class="dropIcon" type="button">내용확장됨</button></div>
+                      <div class="info_list" style="display: block;">
+                        <div class="subTab_Cont on">
+                          <div class="txtContArea">
+                            <p class="txtMid">개요 및 동향</p>
+                            <ul>
+                              <li class="alignPre">Global Trade Atlas 통계에 따르면 2020년 라오스 무역수지가 흑자로 전환된 이후 꾸준히 흑자 기조를 유지하고 있다. 2025년 교역규모는 280억 달러를 넘어서며 전년 대비 약 31% 증가하여 세계 시장에서 라오스의 교역 활동이 점차 확대되고 있음을 알 수 있다. 2025년 무역수지 흑자폭은 최근 5년 중 역대 최고치로 41억 달러를 상회하였다. 전년(22억 달러) 대비 약 두 배 가까이 증가하였는데, 수출은 161억 달러로 전년 대비 31.6% 증가하였다. 중국, 태국, 베트남, 미국 등 주요 교역국으로의 수출이 모두 크게 증가한 가운데, 특히 라-중 철도(LCR)를 통한 화물 운송량 확대가 수출 호조의 핵심 인프라로 작용하였다. 수입 측면에서는 태국(50.2%)과 중국(36.9%)이 전체 수입의 87.1%를 차지하는 양강 구조가 심화되고 있어 특정국 의존도에 따른 구조적 취약성은 여전히 과제로 남아 있다.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list_Item">
+                      <div class="country">
+                        <p class="nation"><span class="tit">국가별 수출입</span></p>
+                        <button type="button" class="dropIcon" aria-expanded="false">내용축소됨</button>
+                      </div>
+                      <div class="info_list" style="display: none;">
+                        <div class="subTab_Cont on">
+                          <p class="txtMid">국가별 수출입 현황</p>
+                          <ul>
+                            <li class="alignPre" style="margin-bottom:15px">2025년 라오스 주요 수출국은 중국(34.0%), 태국(24.9%), 베트남(13.2%) 순으로 운송비, 운송기간, 거래조건 측면에서 인접국과의 거래를 선호하는 구조가 여전히 공고하다. 2025년 라오스의 최대 수입국은 태국(50.2%), 중국(36.9%), 베트남(9.3%) 순이다. 라오스는 제조업 발달이 더뎌 생활소비재 대부분을 수입에 의존하고 있으며, 지리적·문화적으로 가까운 태국에 대한 의존도가 높다. 한국은 2025년 라오스 주요 수출대상국 중 순위권 밖이나, 수입국 기준으로는 4위를 유지하고 있다.</li>
+                          </ul>
+                          <p class="txtMid">수출 상위 10개국</p>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2023년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:45%">
+                                <col style="width:45%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">국가명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>중국</td>
+                                  <td class="txtR">3,403,887,889</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>태국</td>
+                                  <td class="txtR">2,963,642,485</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>호주</td>
+                                  <td class="txtR">366,861,107</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>미국</td>
+                                  <td class="txtR">306,122,501</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>독일</td>
+                                  <td class="txtR">188,480,119</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>일본</td>
+                                  <td class="txtR">162,930,359</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>인도</td>
+                                  <td class="txtR">145,697,028</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>덴마크</td>
+                                  <td class="txtR">91,854,704</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>스위스</td>
+                                  <td class="txtR">84,914,678</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>인도네시아</td>
+                                  <td class="txtR">82,805,510</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2024년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:45%">
+                                <col style="width:45%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">국가명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>중국</td>
+                                  <td class="txtR">4,156,501,594</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>태국</td>
+                                  <td class="txtR">3,295,572,191</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>미국</td>
+                                  <td class="txtR">845,218,375</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>EU</td>
+                                  <td class="txtR">488,068,414</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>호주</td>
+                                  <td class="txtR">431,132,368</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>독일</td>
+                                  <td class="txtR">294,520,972</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>스위스</td>
+                                  <td class="txtR">194,943,695</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>일본</td>
+                                  <td class="txtR">156,147,197</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>한국</td>
+                                  <td class="txtR">95,355,470</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>멕시코</td>
+                                  <td class="txtR">84,772,436</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2025년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:45%">
+                                <col style="width:45%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">국가명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>미국</td>
+                                  <td class="txtR">2,150,487,474</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>호주</td>
+                                  <td class="txtR">672,245,341</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>EU</td>
+                                  <td class="txtR">504,363,947</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>독일</td>
+                                  <td class="txtR">307,947,745</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>스위스</td>
+                                  <td class="txtR">217,393,682</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>일본</td>
+                                  <td class="txtR">167,538,757</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>한국</td>
+                                  <td class="txtR">95,135,448</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>덴마크</td>
+                                  <td class="txtR">75,127,416</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>멕시코</td>
+                                  <td class="txtR">69,611,890</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>인도네시아</td>
+                                  <td class="txtR">68,421,813</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <p class="exclamS" style="margin-bottom:15px">자료원 : UN Comtrade, Global Trade Atlas</p>
+                          <p class="txtMid">수입 상위 10개국</p>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2023년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:45%">
+                                <col style="width:45%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">국가명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>태국</td>
+                                  <td class="txtR">4,358,509,752</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>중국</td>
+                                  <td class="txtR">2,883,111,336</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>일본</td>
+                                  <td class="txtR">98,369,311</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>싱가포르</td>
+                                  <td class="txtR">60,255,630</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>독일</td>
+                                  <td class="txtR">44,220,445</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>브라질</td>
+                                  <td class="txtR">27,896,013</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>말레이시아</td>
+                                  <td class="txtR">27,082,556</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>미국</td>
+                                  <td class="txtR">21,990,577</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>벨기에</td>
+                                  <td class="txtR">20,557,800</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>프랑스</td>
+                                  <td class="txtR">18,657,050</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2024년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:45%">
+                                <col style="width:45%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">국가명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>태국</td>
+                                  <td class="txtR">4,553,639,170</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>중국</td>
+                                  <td class="txtR">3,183,252,635</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>EU</td>
+                                  <td class="txtR">142,122,454</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>한국</td>
+                                  <td class="txtR">103,787,383</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>일본</td>
+                                  <td class="txtR">89,064,089</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>싱가포르</td>
+                                  <td class="txtR">60,844,659</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>대만</td>
+                                  <td class="txtR">37,259,599</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>독일</td>
+                                  <td class="txtR">36,389,852</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>벨기에</td>
+                                  <td class="txtR">25,164,554</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>미국</td>
+                                  <td class="txtR">24,229,539</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2025년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:45%">
+                                <col style="width:45%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">국가명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>한국</td>
+                                  <td class="txtR">124,612,089</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>EU</td>
+                                  <td class="txtR">114,762,092</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>일본</td>
+                                  <td class="txtR">105,961,649</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>독일</td>
+                                  <td class="txtR">29,188,388</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>벨기에</td>
+                                  <td class="txtR">22,332,999</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>브라질</td>
+                                  <td class="txtR">21,692,013</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>미국</td>
+                                  <td class="txtR">19,254,799</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>말레이시아</td>
+                                  <td class="txtR">16,812,518</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>홍콩</td>
+                                  <td class="txtR">16,541,891</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>호주</td>
+                                  <td class="txtR">15,321,806</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <p class="exclamS" style="margin-bottom:15px">자료원 : UN Comtrade, Global Trade Atlas</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list_Item">
+                      <div class="country on"><p class="nation"><span class="tit">품목별 수출입</span></p><button aria-expanded="true" class="dropIcon" type="button">내용확장됨</button></div>
+                      <div class="info_list" style="display: block;">
+                        <div class="subTab_Cont on">
+                          <p class="txtMid">품목별 수출입 현황</p>
+                          <ul>
+                            <li class="alignPre" style="margin-bottom:15px">2025년 라오스 주요 수출 품목을 보면 전력과 광물(금, 염화칼륨, 철광석, 구리 등) 자원이 수출의 핵심을 이루며 외화획득의 주 수입원이 되고 있다. 라오스는 메콩강의 풍부한 수자원을 활용한 수력발전 수출이 높은 편으로, 2025년 전기에너지 수출비중은 17.5%를 차지하며 지난 5년간 수출품목 점유율 1위를 압도적으로 유지하고 있다. 한편 2025년 들어 태양광 관련 품목(광전지·태양광 모듈)의 수출이 급격히 증가하였는데, 이는 미국의 동남아 태양광 제품 관세 재적용을 피해 중국계 기업들이 라오스로 생산거점을 이전한 결과다. 다만 2026년 2월 미 상무부가 라오스산 제품에 잠정 상계관세 80.67%를 부과하면서 성장세 지속 여부는 불투명한 상황이다. 희토류 화합물 수출도 2023년 대비 3배 가까이 급증하며 수출 9위로 새롭게 진입하는 등, 라오스가 희귀 광물 수출 거점으로서 새로운 역할을 맡아가고 있다. 라오스 정부는 풍부하고 다양한 천연자원을 지속 가능하고 친환경적인 방식으로 개발하는 동시에 희귀 광물 자원 개발을 위한 투자자를 선택적으로 유치하여 국가 경제난 극복에 일조하고자 하고 있다.
+              2025년 라오스 주요 수입 품목을 보면 석유·역청유가 수입 1위(11.2억 달러)를 유지하는 가운데, 태양광 모듈과 풍력 발전용 발전세트가 수입 상위권에 새롭게 진입하며 재생에너지 전환 흐름이 나타나고 있다. 세콩·아타프 남부 지역을 중심으로 600MW 규모의 대형 육상 풍력단지 건설이 본격화되면서 관련 기자재 수입이 집중됐으며, 2025년 5월에는 그린 수소·암모니아 전략 로드맵을 발표해 수소 생산 및 수출 기반 구축에도 나섰다. 호텔, 도로, 철도 등 다양한 인프라 프로젝트가 지속되면서 화물자동차와 굴착기 등 건설기계 수요도 여전히 높은 상황이다. 다만 화석연료 의존 구조는 여전하여, 전력 생산의 95% 이상을 수력에 의존하는 라오스는 건기마다 약 500MW를 재수입해야 하는 구조적 한계를 안고 있으며 재생에너지 설비 투자와 화석연료 수입이 동시에 늘어나는 이중 구조는 당분간 지속될 전망이다.</li>
+                          </ul>
+                          <p class="txtMid">상위 10개 수출품목</p>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2023년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:15%">
+                                <col style="width:45%">
+                                <col style="width:30%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">HS CODE</th>
+                                  <th scope="col">품목명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>271600</td>
+                                  <td class="txtL">전기에너지</td>
+                                  <td class="txtR">1,953,964,036</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>310420</td>
+                                  <td class="txtL">염화칼륨</td>
+                                  <td class="txtR">809,027,803</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>710812</td>
+                                  <td class="txtL">그 밖의 가공하지 않은 모양인 것</td>
+                                  <td class="txtR">652,953,603</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>260300</td>
+                                  <td class="txtL">구리광과 그 정광(精鑛)</td>
+                                  <td class="txtR">427,974,648</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>260111</td>
+                                  <td class="txtL">응결시키지 않은 것</td>
+                                  <td class="txtR">384,156,499</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>071410</td>
+                                  <td class="txtL">매니옥(manioc)[카사바(cassava)]</td>
+                                  <td class="txtR">333,909,962</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>480525</td>
+                                  <td class="txtL">1제곱미터당 중량이 150그램을 초과하는 것</td>
+                                  <td class="txtR">298,157,458</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>470200</td>
+                                  <td class="txtL">화학목재펄프(용해용으로 한정한다)</td>
+                                  <td class="txtR">292,423,561</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>400129</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">243,712,171</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>480524</td>
+                                  <td class="txtL">1제곱미터당 중량이 150그램 이하인 것</td>
+                                  <td class="txtR">154,795,342</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2024년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:15%">
+                                <col style="width:45%">
+                                <col style="width:30%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">HS CODE</th>
+                                  <th scope="col">품목명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>271600</td>
+                                  <td class="txtL">전기에너지</td>
+                                  <td class="txtR">2,121,291,846</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>310420</td>
+                                  <td class="txtL">염화칼륨</td>
+                                  <td class="txtR">814,685,685</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>710812</td>
+                                  <td class="txtL">그 밖의 가공하지 않은 모양인 것</td>
+                                  <td class="txtR">725,114,897</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>260111</td>
+                                  <td class="txtL">응결시키지 않은 것</td>
+                                  <td class="txtR">479,993,601</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>260300</td>
+                                  <td class="txtL">구리광과 그 정광(精鑛)</td>
+                                  <td class="txtR">476,310,394</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>071410</td>
+                                  <td class="txtL">매니옥(manioc)[카사바(cassava)]</td>
+                                  <td class="txtR">398,668,096</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>400129</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">395,635,755</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>480525</td>
+                                  <td class="txtL">1제곱미터당 중량이 150그램을 초과하는 것</td>
+                                  <td class="txtR">313,745,979</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>470200</td>
+                                  <td class="txtL">화학목재펄프(용해용으로 한정한다)</td>
+                                  <td class="txtR">289,311,721</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>854143</td>
+                                  <td class="txtL">광전지(모듈에 조립되었거나 패널로 구성된 것으로 한정한다)</td>
+                                  <td class="txtR">276,492,026</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2025년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:15%">
+                                <col style="width:45%">
+                                <col style="width:30%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">HS CODE</th>
+                                  <th scope="col">품목명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>854143</td>
+                                  <td class="txtL">광전지(모듈에 조립되었거나 패널로 구성된 것으로 한정한다)</td>
+                                  <td class="txtR">1,017,800,248</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>710812</td>
+                                  <td class="txtL">그 밖의 가공하지 않은 모양인 것</td>
+                                  <td class="txtR">845,829,797</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>854142</td>
+                                  <td class="txtL">광전지(모듈에 조립되었거나 패널로 구성된 것은 제외한다)</td>
+                                  <td class="txtR">629,146,259</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>900150</td>
+                                  <td class="txtL">그 밖의 재료로 만든 안경렌즈</td>
+                                  <td class="txtR">200,835,218</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>620343</td>
+                                  <td class="txtL">합성섬유로 만든 것</td>
+                                  <td class="txtR">198,277,497</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>851762</td>
+                                  <td class="txtL">음성ㆍ영상이나 그 밖의 자료의 수신용ㆍ변환용ㆍ송신용ㆍ재생용 기기[교환기와 라우팅(routing)기기를 포함한다]</td>
+                                  <td class="txtR">146,087,353</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>310420</td>
+                                  <td class="txtL">염화칼륨</td>
+                                  <td class="txtR">89,948,491</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>640399</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">80,739,053</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>900490</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">80,084,824</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>640391</td>
+                                  <td class="txtL">발목을 덮는 것</td>
+                                  <td class="txtR">76,435,659</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <p class="exclamS" style="margin-bottom:15px">자료원 : UN Comtrade, Global Trade Atlas</p>
+                          <p class="txtMid">상위 10개 수입품목</p>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2023년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:15%">
+                                <col style="width:45%">
+                                <col style="width:30%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">HS CODE</th>
+                                  <th scope="col">품목명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>271019</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">972,727,497</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>271012</td>
+                                  <td class="txtL">경질유(輕質油)와 조제품</td>
+                                  <td class="txtR">270,741,729</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>170199</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">224,274,129</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>848620</td>
+                                  <td class="txtL">반도체 디바이스나 전자집적회로 제조용 기계와 기기</td>
+                                  <td class="txtR">110,752,589</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>440122</td>
+                                  <td class="txtL">활엽수류</td>
+                                  <td class="txtR">89,066,669</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>220299</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">88,642,796</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>842952</td>
+                                  <td class="txtL">360도 회전의 상부구조를 가진 기계</td>
+                                  <td class="txtR">86,950,315</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>870333</td>
+                                  <td class="txtL">실린더용량이 2,500시시를 초과하는 것</td>
+                                  <td class="txtR">85,608,067</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>721420</td>
+                                  <td class="txtL">압연공정에서 발생하는 톱니 모양의 마디ㆍ리브(rib)ㆍ홈이나 그 밖의 모양으로 된 것, 압연 후 꼬임가공된 것</td>
+                                  <td class="txtR">79,160,051</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>850300</td>
+                                  <td class="txtL">부분품(제8501호나 제8502호의 기계에 전용되거나 주로 사용되는 것으로 한정한다)</td>
+                                  <td class="txtR">74,308,785</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2024년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:15%">
+                                <col style="width:45%">
+                                <col style="width:30%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">HS CODE</th>
+                                  <th scope="col">품목명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>271019</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">1,017,563,262</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>271012</td>
+                                  <td class="txtL">경질유(輕質油)와 조제품</td>
+                                  <td class="txtR">253,671,259</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>170199</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">205,965,470</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>710812</td>
+                                  <td class="txtL">그 밖의 가공하지 않은 모양인 것</td>
+                                  <td class="txtR">173,467,541</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>842952</td>
+                                  <td class="txtL">360도 회전의 상부구조를 가진 기계</td>
+                                  <td class="txtR">166,383,317</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>220299</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">99,005,836</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>870410</td>
+                                  <td class="txtL">덤프차(비고속도로용으로 설계된 것으로 한정한다)</td>
+                                  <td class="txtR">88,433,087</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>870421</td>
+                                  <td class="txtL">총중량이 5톤 이하인 것</td>
+                                  <td class="txtR">86,664,288</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>870380</td>
+                                  <td class="txtL">그 밖의 차량(추진용 전동기만을 갖춘 것)</td>
+                                  <td class="txtR">86,062,444</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>440122</td>
+                                  <td class="txtL">활엽수류</td>
+                                  <td class="txtR">79,550,195</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <ul class="list_dotBlack">
+                            <li>
+                              2025년
+                            </li>
+                          </ul>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>NO, 국가명, 금액($) 수출 상위 10개국에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:10%">
+                                <col style="width:15%">
+                                <col style="width:45%">
+                                <col style="width:30%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">No</th>
+                                  <th scope="col">HS CODE</th>
+                                  <th scope="col">품목명</th>
+                                  <th scope="col">금액($)</th>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>870421</td>
+                                  <td class="txtL">총중량이 5톤 이하인 것</td>
+                                  <td class="txtR">46,411,224</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>870333</td>
+                                  <td class="txtL">실린더용량이 2,500시시를 초과하는 것</td>
+                                  <td class="txtR">26,689,837</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>710231</td>
+                                  <td class="txtL">원석(단순히 톱질한 것이나 쪼갠 것으로 한정한다)</td>
+                                  <td class="txtR">23,248,009</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>401011</td>
+                                  <td class="txtL">금속으로만 보강된 것</td>
+                                  <td class="txtR">21,904,884</td>
+                                </tr>
+                                <tr>
+                                  <td>5</td>
+                                  <td>470710</td>
+                                  <td class="txtL">표백하지 않은 크라프트지ㆍ판지나 물결 모양의 종이ㆍ판지로 만든 것</td>
+                                  <td class="txtR">21,366,757</td>
+                                </tr>
+                                <tr>
+                                  <td>6</td>
+                                  <td>020629</td>
+                                  <td class="txtL">기타</td>
+                                  <td class="txtR">18,664,468</td>
+                                </tr>
+                                <tr>
+                                  <td>7</td>
+                                  <td>842952</td>
+                                  <td class="txtL">360도 회전의 상부구조를 가진 기계</td>
+                                  <td class="txtR">17,046,560</td>
+                                </tr>
+                                <tr>
+                                  <td>8</td>
+                                  <td>841112</td>
+                                  <td class="txtL">추진력이 25킬로뉴턴을 초과하는 것</td>
+                                  <td class="txtR">16,000,000</td>
+                                </tr>
+                                <tr>
+                                  <td>9</td>
+                                  <td>870210</td>
+                                  <td class="txtL">압축점화식 피스톤 내연기관[디젤이나 세미디젤(semi-diesel)]만을 갖춘 것</td>
+                                  <td class="txtR">14,112,094</td>
+                                </tr>
+                                <tr>
+                                  <td>10</td>
+                                  <td>842121</td>
+                                  <td class="txtL">물의 여과용이나 청정용</td>
+                                  <td class="txtR">12,063,857</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <p class="exclamS" style="margin-bottom:15px">자료원 : UN Comtrade, Global Trade Atlas</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+						<div class="board_area">
+
+						</div>
+
+						<div class="lineList_tb noCateg">
+							<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+							<table>
+								<caption><p>국가정보 - 관련뉴스</p>
+								</caption>
+								<colgroup>
+									<col style="width:7%">
+									<col>
+									<col style="width:12%">
+									<col style="width:12%">
+									<col style="width:12%">
+								</colgroup>
+								<thead>
+									<tr>
+										<th scope="col">No</th>
+										<th scope="col">제목</th>
+										<th scope="col">국가</th>
+										<th scope="col">무역관</th>
+										<th scope="col">게시일</th>
+									</tr>
+								</thead>
+								<tbody id="newsBody">
+								</tbody>
+							</table>
+							<div class="board_area">
+								<div class="lineList_v">
+									<dl><dt class="sr-only">저작권 안내</dt>
+										<dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[수출입] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</article>
+		</main>
+	</div>
+	<!-- 푸터 -->
+	<div id="footer"></div>
+</body>
+
+</html>

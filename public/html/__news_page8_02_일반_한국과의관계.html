@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>한국과의 관계 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+    <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 한국과의 관계, 국가지역정보" />
+    <meta name="description" content="한국과의 관계 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:title" content="한국과의 관계 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:description" content="한국과의 관계 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+    <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+    <link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+    <script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+    <!-- slider / scroll -->
+    <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+    <script src="../js/lib/slick/slick.min.js"></script>
+    <script src="../js/lib/slick/slick.acc.js"></script>
+    <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+    <!-- datepicker + UI 위젯 -->
+    <script src="../js/lib/datepicker_master/datepicker.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+    <script src="../js/lib/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+    <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+    <!-- board UI / form / ajax / tmpl -->
+    <script src="../js/lib/board.js"></script>
+    <script src="../js/lib/jquery.form.js"></script>
+    <script src="../js/lib/comm_fr.js"></script>
+    <script src="../js/lib/util.js"></script>
+    <script src="../js/lib/jquery.tmpl.js"></script>
+
+    <!-- utility -->
+    <script src="../js/lib/clipboard.min.js"></script>
+    <script src="../js/lib/printThis.js"></script>
+    <script src="../js/lib/bluebird.min.js"></script>
+    <script src="../js/lib/jspdf.min.js"></script>
+    <script src="../js/lib/html2canvas.min.js"></script>
+    <script src="../js/cms_file.js"></script>
+
+    <!-- layout -->
+    <script src="../js/layout_common.js"></script>
+    <script src="../js/header_news.js"></script>
+    <script src="../js/breadcrumb.js"></script>
+
+    <!-- SNS / logger -->
+    <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <script src="../js/logger.js"></script>
+
+    <!-- page board -->
+    <script src="../js/board_list.js"></script>
+    <script src="../js/board_nation.js"></script>
+
+  </head>
+
+  <body class="typeSub">
+    <!-- 스킵 메뉴 -->
+    <div id="skip_menu"></div>
+
+    <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+      <input type="hidden" name="searchTxt" />
+      <input type="hidden" name="tDiv" value="ALL" />
+      <input type="hidden" name="pRetUrl" />
+    </form>
+    <!-- 헤더 -->
+    <div id="dim"></div>
+    <div id="gnb_dim"></div>
+    <div id="masthead_kotra"></div>
+    <div id="header"></div>
+    <!-- 사이트맵 -->
+    <!-- <section class="sitemapBox"></section> -->
+
+    <!-- container -->
+    <div id="container">
+      <div id="snb_board"></div>
+      <main id="contents">
+        <!-- 브레드크럼, 페이지 SNS 공유 -->
+        <div id="pnb"></div>
+        <article>
+          <h3 class="sr-only">한국과의 관계</h3>
+          <form id="listForm" method="post">
+          	<input type="hidden" name="pRegnCd" value="01">
+          	<input type="hidden" name="pNatCd" value="158">
+          </form>
+          <form id="sendForm" method="post">
+          	<input type="hidden" name="pageNo" id="pageNo" value="">
+          	<input type="hidden" name="pagePerCnt" value="10">
+          	<input type="hidden" name="SITE_NO" value="3">
+          	<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+          	<input type="hidden" name="CONTENTS_NO" value="1">
+          	<input type="hidden" name="uperCd" value="1">
+          	<input type="hidden" name="ctgySn" value="405">
+          	<input type="hidden" name="lowerCtgySn" value="">
+          	<input type="hidden" name="pRegnCd" value="01">
+          	<input type="hidden" name="pNatCd" value="158">
+          	<div class="sub_util">
+          	    <div class="btnGrp">
+          <!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+          			<select id="upperIem" class="inp_s" title="정보 구분">
+          			    <option value="1" data-idno="404" selected="">일반</option>
+          			    <option value="2" data-idno="408">무역</option>
+          			    <option value="3" data-idno="414">투자</option>
+          			    <option value="4" data-idno="423">참고정보</option>
+          			</select>
+          			<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+          	        <button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+          		</div>
+          	</div>
+          	<div class="contTit_line nationTit">대만</div>
+          	<div id="pageTab">
+		
+			<ul class="tabList tab5" role="tablist">
+				
+          <li>
+            <a href="#" onclick="fn_view(1, 404)" id="404" data-idno="001001000000000" data-name="개요" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">개요
+            <span class="iUpdate" data-updt-dt="2026-11-05 18:33:55.0">update</span>
+            </a>
+          </li>
+        
+          <li>
+            <a href="#" onclick="fn_view(1, 405)" id="405" data-idno="001002000000000" data-name="한국과의 관계" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">한국과의 관계
+            <span class="iUpdate" data-updt-dt="2026-11-09 18:19:37.0">update</span>
+            </a>
+          </li>
+        
+          <li>
+            <a href="#" onclick="fn_view(1, 406)" id="406" data-idno="001003000000000" data-name="경제현황" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">경제현황
+            <span class="iUpdate" data-updt-dt="2026-11-12 17:22:58.0">update</span>
+            </a>
+          </li>
+        
+          <li>
+            <a href="#" onclick="fn_view(1, 486)" id="486" data-idno="001004000000000" data-name="정치" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">정치
+            <span class="iUpdate" data-updt-dt="2026-11-12 12:50:11.0">update</span>
+            </a>
+          </li>
+        
+          <li>
+            <a href="#" onclick="fn_view(1, 487)" id="487" data-idno="001005000000000" data-name="주요산업" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">주요산업
+            <span class="iUpdate" data-updt-dt="2026-05-25 14:48:13.0">update</span>
+            </a>
+          </li>
+		        
+		    </ul>
+	    
+	</div>
+
+                        <div id="tabpanel-page" role="tabpanel" aria-labelledby="405">
+              <div id="contTab_line">
+                <ul class="tabList tab2" role="tablist">
+                  <li><a aria-controls="tabpanel-cont" aria-selected="true" class="lowerCtgy lowerCtgy_0 on" data-idno="0" href="#" id="503" role="tab" tabindex="0" title="선택됨">한국과의 국교 수립 및 교민수</a></li>
+                  <li><a aria-controls="tabpanel-cont" aria-selected="false" class="lowerCtgy lowerCtgy_1" data-idno="1" href="#" id="504" role="tab" tabindex="-1">최근 양국간 현안이슈</a></li>
+                </ul>
+              </div>
+              <div id="tabpanel-cont" role="tabpanel" aria-labelledby="503">
+                <div class="nation_areainfo border_vCustom_contBottom">
+                  <div class="view_country_overview selectOption">
+                    <div class="list_Item">
+                      <div class="country on"><p class="nation"><span class="tit">한국과의 국교 수립 및 협정 현황</span></p><button aria-expanded="false" class="dropIcon" type="button">내용축소됨</button></div>
+                      <div class="info_list" style="display: block;">
+                        <div class="subTab_Cont on">
+                          <p class="txtMid">한국과의 국교 수립 및 협정 현황</p>
+                          <div class="lineTop_tbArea">
+                            <table class="lineTop_tb2">
+                              <caption><p>국교 수립일, 한국교민수 등에 대한 정보를 알 수 있는 표</p></caption>
+                              <colgroup>
+                                <col style="width:20%">
+                                <col style="width:80%">
+                              </colgroup>
+                              <tbody>
+                                <tr>
+                                  <th scope="col">국교수립일(자료원)</th>
+                                  <td class="txtL">내용 없음(내용 없음)</td>
+                                </tr>
+                                <tr>
+                                  <th scope="col">한국교민 수(자료원)</th>
+                                  <td class="txtL">5,047명 (대만 내정부 이민서/ 2026년 3월 31일 기준)</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="txtContArea">
+                            <p class="txtMid" style="margin-top:40px">협정 발효 현황</p>
+                            <div class="lineTop_tbArea">
+                              <table class="lineTop_tb2">
+                                <caption><p>발효일자, 발효내용, 비고에 대한 정보를 알 수 있는 표</p></caption>
+                                <colgroup>
+                                  <col style="width:20%">
+                                  <col style="width:150px">
+                                  <col>
+                                  <col style="width:20%">
+                                </colgroup>
+                                <tbody>
+                                  <tr>
+                                    <th scope="col">협정명</th>
+                                    <th scope="col">발효일자</th>
+                                    <th scope="col">발효내용</th>
+                                    <th scope="col">비고</th>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">수교</td>
+                                    <td>1948-08-13</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">진해회담</td>
+                                    <td>1949-08-07</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">아시아민족반공연맹 발족을 논의하고 1954년 6월 15일 발족</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">무역협정 체결</td>
+                                    <td>1961-03-03</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">문화협정 체결</td>
+                                    <td>1965-05-15</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">단교</td>
+                                    <td>1992-08-24</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">오사카회담</td>
+                                    <td>1993-07-27</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">비공식 대표기구 설치 논의</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">주타이베이 한국대표부 개관</td>
+                                    <td>1993-11-25</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">주한국 타이베이대표부 개관</td>
+                                    <td>1994-01-25</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">민간항공협정 체결</td>
+                                    <td>2004-09-01</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">워킹홀리데이 프로그램 양해각서</td>
+                                    <td>2011-01-01</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">2010년 11월 23일 체결</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">무비자 체류기간 연장</td>
+                                    <td>2012-07-01</td>
+                                    <td class="txtL">30일→ 90일</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">성실무역업체 상호인정약정 시행</td>
+                                    <td>2016-10-01</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">2015년 12월 22일 체결</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">상장지수펀드 교차 상장</td>
+                                    <td>2016-10-07</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">2018년 6월 11일에는 IT프리미어 상장지수펀드 교차 상장</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">자동출입국 심사대 상호이용 양해각서 체결 및 개통</td>
+                                    <td>2018-06-27</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">내용 없음</td>
+                                  </tr>
+                                  <tr>
+                                    <td class="txtL">이중과세방지약정 체결</td>
+                                    <td>2023-12-27</td>
+                                    <td class="txtL">내용 없음</td>
+                                    <td class="txtL">2024년 1월 1일 이후 과세분부터 적용</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list_Item">
+                      <div class="country on"><p class="nation"><span class="tit">최근 양국간 현안이슈</span></p><button aria-expanded="true" class="dropIcon" type="button">내용확장됨</button></div>
+                      <div class="info_list" style="display: block;">
+                        <div class="subTab_Cont on">
+                          <div class="txtContArea">
+                            <p class="txtMid">정치</p>
+                            <ul>
+                              <li class="alignPre">대한민국 정부가 수립되기 전부터 한국과 대만은 긴밀한 관계를 맺어왔다. 1948년 8월 13일 한국과 대만은 수교를 체결하고 상호 간 공관을 설치했다. 1949년에는 장제스 대만 전 총통이 한국을 방문했고 1953년, 1966년에는 각각 이승만, 박정희 전 대통령이 대만을 방문해 장제스 전 총통과 정상회담을 하기도 했다. 1953년 11월 이승만 전 대통령이 대만을 방문했을 때는 반공통일전선결성 공동성명을 발표했고 1966년 2월 박정희 전 대통령 방문 때는 동남아자유국가 유대 강화문제를 논의했다. 양자 간 외교 관계는 45년간 지속되다가 1992년 8월 24일 한국과 중국이 수교를 맺으면서 대만과는 단교하게 됐다. 단교 이후, 1993년 3월 오사카회담을 통해 상호 간 비공식 대표기구를 설치했고 2007년 8월 한국-대만 의원친선협회를 결성했다. 이 밖에도 서울-타이베이 포럼, 도시 간 자매결연 등으로 지자체 간 우호 교류가 이뤄지고 있다.</li>
+                            </ul>
+                            <p class="txtMid">경제</p>
+                            <ul>
+                              <li class="alignPre">1992년 8월 단교 당시 대만은 항공협정 폐기, 한국산 자동차 수입할당제 폐지, 한국 과일 수입금지, 한국기업의 토목 프로젝트 참여 금지 등 각종 경제적인 왕래를 중단했다. 1993년 비공식 대표기구 설치 이후 2000년 민간 경협위원회 합동회의 재개에도 합의했고 단교 후 약 12년 만인 2004년 9월에는 민간항공협정을 체결해 한국-대만 간 하늘길이 열렸다.
+
+경제교류는 2010년 이후 더 활발해졌다. 2015년 12월에는 성실무역업체 상호인정약정을 체결해 한국-대만기업의 수출입 통관이 더 편리해졌고, 2016년에는 한국거래소와 대만증권거래소가 상장지수펀드(ETF)를 교차 상장한 데 이어 2018년 6월에 한국-대만 IT 프리미어 ETF도 동시 상장해 상호 투자가 더 쉬워졌다. 2019년 8월에는 한국소비자원과 대만 행정원 소비자보호처가 소비자 보호에 대한 업무체약을 체결해 한-대만 소비자불만 해결에 협력하고 있다. 상호 이중과세방지약정은 2021년 11월 체결했다. 2023년 12월 27일 발효되면서, 2024년 1월 1일 이후 과세분부터 적용을 시작했다.
+
+대만과는&nbsp;특히&nbsp;무역&nbsp;부문에서&nbsp;활발한&nbsp;교류가&nbsp;이뤄지고&nbsp;있다. 2026년 1~4월&nbsp;대만&nbsp;무역통계를&nbsp;기준으로&nbsp;한국은&nbsp;대만의&nbsp;7위&nbsp;수출시장이자, 2위&nbsp;수입대상국이다.&nbsp;대만&nbsp;전체&nbsp;수출의&nbsp;3.9%,&nbsp;수입의&nbsp;14.0%&nbsp;비중을&nbsp;한국이&nbsp;차지했다.&nbsp;같은&nbsp;기간&nbsp;한국&nbsp;무역통계를&nbsp;기준으로&nbsp;대만은&nbsp;한국의&nbsp;5위&nbsp;수출시장이자&nbsp;5위&nbsp;수입파트너다.&nbsp;한국&nbsp;전체&nbsp;수출의&nbsp;6.6%,&nbsp;수입의&nbsp;5.2%&nbsp;비중을&nbsp;대만이&nbsp;차지했다. 2023년에는&nbsp;대만&nbsp;상업총회/공업총회/공상협진회,&nbsp;한국무역협회,&nbsp;한국수입협회&nbsp;등&nbsp;주요&nbsp;경제단체들&nbsp;간에&nbsp;상호&nbsp;협력&nbsp;의향서를&nbsp;속속&nbsp;체결하며&nbsp;교류협력망을&nbsp;확대하는&nbsp;움직임도&nbsp;활발하게&nbsp;전개되기도&nbsp;했다.&nbsp;
+&nbsp;
+투자는&nbsp;교역에&nbsp;비해&nbsp;상대적으로&nbsp;활발한&nbsp;편은&nbsp;아니다.&nbsp;한국&nbsp;산업통상부의 2026년 1분기 외국인투자통계&nbsp;기준,&nbsp;대만의&nbsp;대&nbsp;한국&nbsp;투자는&nbsp;2,005만&nbsp;달러로&nbsp;한국&nbsp;전체&nbsp;외국인투자에서&nbsp;0.3%&nbsp;비중을&nbsp;차지하는데&nbsp;그쳤다.&nbsp;같은&nbsp;기간&nbsp;대만&nbsp;경제부의&nbsp;외국인투자통계&nbsp;기준&nbsp;한국의&nbsp;대&nbsp;대만&nbsp;투자는&nbsp;1억 1,277만&nbsp;달러로&nbsp;대만&nbsp;전체&nbsp;외국인투자에서&nbsp;한국의&nbsp;비중은&nbsp;1.9%&nbsp;수준이었다. 연도별&nbsp;상호&nbsp;투자금액&nbsp;변동폭도&nbsp;심한&nbsp;편이다. 개별기업이&nbsp;자체&nbsp;사업계획에&nbsp;따라&nbsp;대규모&nbsp;투자를&nbsp;추진한&nbsp;해에는&nbsp;연간&nbsp;투자금액이&nbsp;억&nbsp;달러대로&nbsp;급등했다가&nbsp;평소에는&nbsp;천만&nbsp;달러대로&nbsp;줄어드는&nbsp;양상을&nbsp;보이고&nbsp;있다.&nbsp;</li>
+                            </ul>
+                            <p class="txtMid">문화</p>
+                            <ul>
+                              <li class="alignPre">인적교류 확대는 문화 교류에도 영향을 미치고 있다. 한-대만 간 인적 교류는 2004년 민간항공협정으로 민간인 교류가 재개됐고 2011년 워킹홀리데이 프로그램 시행, 2012년 7월 상호 무비자 체류기간 연장(최장 90일)으로 상호 문화를 체험할 기회가 많아졌다. 2018년 6월 말부터는 한국-대만이 서로 자동출입국심사대를 이용할 수 있게 돼 상호 방문 편의성도 제고됐다. 이러한 제도적 조치뿐만 아니라 한류 콘텐츠, 한국 인기 예능 프로그램의 대만 소개는 상호 간 방문객 수 증가를 촉진했다. 팬데믹&nbsp;이전인&nbsp;2019년&nbsp;상호&nbsp;방문객&nbsp;수는&nbsp;각각&nbsp;120만&nbsp;명을&nbsp;상회한&nbsp;바&nbsp;있다.&nbsp;10년&nbsp;전인&nbsp;2009년에&nbsp;비해&nbsp;한국을&nbsp;방문한&nbsp;대만인&nbsp;관광객&nbsp;수는&nbsp;3.3배,&nbsp;대만을&nbsp;방문한&nbsp;한국인&nbsp;관광객&nbsp;수는&nbsp;7.3배가&nbsp;증가한&nbsp;규모이다.&nbsp;팬데믹&nbsp;기간&nbsp;동안&nbsp;급감했던&nbsp;상호&nbsp;관광객&nbsp;수는&nbsp;국경&nbsp;간&nbsp;이동이&nbsp;정상화되면서&nbsp;연간&nbsp;100만&nbsp;명대를&nbsp;회복했다. 2025년&nbsp;한국의&nbsp;대만&nbsp;방문객&nbsp;수는 101만 명을 상회했고, 대만의 한국 방문객 수는 189만 명을 넘었다. 2026년에는&nbsp;1분기&nbsp;기준으로&nbsp;한국에서&nbsp;32만&nbsp;명이&nbsp;대만을&nbsp;방문했고,&nbsp;대만에서는&nbsp;54만&nbsp;명이&nbsp;한국을&nbsp;찾았다.
+
+대만은 과거 한류가 중국, 동남아 등지로 뻗어 나갈 수 있었던 발상지이기도 하다. 상호 교류가 활발해지면서 대만 내 한류는 초기의 콘텐츠, 팬덤 위주에서 한국어, 한국 음식·식품 등 다방면에 대한 관심으로 확대됐고 대중화되는 추세로 발전하고 있다. 반대로 대만 음식·식품이 한국에서 큰 인기를 얻는 사례도 많아지고 있다. 대만 내 한국기관을 통한 문화 전파/교류 활동도 활발하다. 주타이베이 한국대표부는 인문교류대회, 문화교류향연, 한국문화일, 한국어 말하기대회 등을 개최하고 있으며 한국관광공사는 타이베이 중심가에 코리아플라자(한국관광홍보관)를 개설하여 운영하고 있다.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="dateInfo">최종수정 : 2026-05-19 17:15</p>
+                </div>
+              </div>
+            </div>
+
+
+
+          	<div class="board_area">
+
+          	</div>
+
+          	<div class="lineList_tb noCateg">
+          	<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+          	<table>
+          		<caption><p>국가정보 - 관련뉴스</p></caption>
+          		<colgroup>
+          			<col style="width:7%">
+          			<col>
+          			<col style="width:12%">
+          			<col style="width:12%">
+          			<col style="width:12%">
+          		</colgroup>
+          		<thead>
+          			<tr>
+          				<th scope="col">No</th>
+          				<th scope="col">제목</th>
+          					<th scope="col">국가</th>
+          					<th scope="col">무역관</th>
+          				<th scope="col">게시일</th>
+          			</tr>
+          		</thead>
+          		<tbody id="newsBody">
+          		</tbody>
+          	</table>
+          	<div class="board_area"><div class="lineList_v"><dl><dt class="sr-only">저작권 안내</dt><dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[한국과의 관계] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd></dl></div></div></div>
+          </div>
+          </form>
+        </article>
+      </main>
+    </div>
+    <!-- 푸터 -->
+    <div id="footer"></div>
+  </body>
+</html>

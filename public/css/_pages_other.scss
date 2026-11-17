@@ -68,8 +68,21 @@
 .invest_companyInfo .sch-opt__cnts.nation,
 .invest_companyInfo .sch-opt__cnts.agency {padding:30px 20px 20px 30px !important;}
 
-/* 국가정보 관련뉴스 표 — 구 인라인 margin-top/border */
-.lineList_tb.noCateg.nationNews {margin-top:25px;border:0;}
+/* 국가정보 관련뉴스 표 — 구 인라인 margin-top/border/display:none */
+.lineList_tb.noCateg.nationNews,
+.lineList_tb.noCateg {margin-top:25px;border:0;display:none;}
+.lineList_tb.noCateg.isShow {display:block;}
+
+/* 국가정보 본문 표 — 구 인라인 margin-bottom / min-width */
+.nation_areainfo .lineTop_tbArea,
+.view_country_overview .lineTop_tbArea {margin-bottom:30px;}
+.nation_areainfo .lineTop_tb2,
+.view_country_overview .lineTop_tb2 {min-width:640px;}
+.nation_areainfo .lineTop_tb2.min540,
+.view_country_overview .lineTop_tb2.min540 {min-width:540px;}
+
+/* 국가정보 저작권 dd — 구 인라인 padding/margin */
+.board_area .lineList_v > dl > dd {padding:0;margin-top:30px;}
 
 /* datepicker ~ 텍스트: 앞선 부분의 데스크톱 .picker_txt 보다 미디어쿼리가 지도록 엔트리 마지막에 둔다 */
 @media (max-width:1023px) {

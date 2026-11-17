@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>시장특성 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+    <meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 시장특성, 국가지역정보" />
+    <meta name="description" content="시장특성 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:title" content="시장특성 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:description" content="시장특성 - KOTRA 해외시장뉴스|해외경제정보드림" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+    <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+    <link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+    <script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+    <!-- slider / scroll -->
+    <link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+    <script src="../js/lib/slick/slick.min.js"></script>
+    <script src="../js/lib/slick/slick.acc.js"></script>
+    <script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+    <!-- datepicker + UI 위젯 -->
+    <script src="../js/lib/datepicker_master/datepicker.js"></script>
+    <link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+    <script src="../js/lib/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+    <link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+    <!-- board UI / form / ajax / tmpl -->
+    <script src="../js/lib/board.js"></script>
+    <script src="../js/lib/jquery.form.js"></script>
+    <script src="../js/lib/comm_fr.js"></script>
+    <script src="../js/lib/util.js"></script>
+    <script src="../js/lib/jquery.tmpl.js"></script>
+
+    <!-- utility -->
+    <script src="../js/lib/clipboard.min.js"></script>
+    <script src="../js/lib/printThis.js"></script>
+    <script src="../js/lib/bluebird.min.js"></script>
+    <script src="../js/lib/jspdf.min.js"></script>
+    <script src="../js/lib/html2canvas.min.js"></script>
+    <script src="../js/cms_file.js"></script>
+
+    <!-- layout -->
+    <script src="../js/layout_common.js"></script>
+    <script src="../js/header_news.js"></script>
+    <script src="../js/breadcrumb.js"></script>
+
+    <!-- SNS / logger -->
+    <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <script src="../js/logger.js"></script>
+
+    <!-- page board -->
+    <script src="../js/board_list.js"></script>
+    <script src="../js/board_nation_item.js"></script>
+
+  </head>
+
+  <body class="typeSub">
+    <!-- 스킵 메뉴 -->
+    <div id="skip_menu"></div>
+
+    <form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+      <input type="hidden" name="searchTxt" />
+      <input type="hidden" name="tDiv" value="ALL" />
+      <input type="hidden" name="pRetUrl" />
+    </form>
+    <!-- 헤더 -->
+    <div id="dim"></div>
+    <div id="gnb_dim"></div>
+    <div id="masthead_kotra"></div>
+    <div id="header"></div>
+    <!-- 사이트맵 -->
+    <!-- <section class="sitemapBox"></section> -->
+
+    <!-- container -->
+    <div id="container">
+      <div id="snb_board"></div>
+      <main id="contents">
+        <!-- 브레드크럼, 페이지 SNS 공유 -->
+        <div id="pnb"></div>
+        <article>
+          <h3 class="sr-only">시장특성</h3>
+          <form id="listForm" method="post">
+          		<input type="hidden" name="pRegnCd" value="01">
+          		<input type="hidden" name="pNatCd" value="104">
+          	</form>
+          	<form id="sendForm" method="post">
+          		<input type="hidden" name="pageNo" id="pageNo" value="">
+          		<input type="hidden" name="pagePerCnt" value="10">
+          		<input type="hidden" name="SITE_NO" value="3">
+          		<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+          		<input type="hidden" name="CONTENTS_NO" value="1">
+          		<input type="hidden" name="uperCd" value="4">
+          		<input type="hidden" name="ctgySn" value="423">
+          		<input type="hidden" name="lowerCtgySn" value="">
+          		<input type="hidden" name="pRegnCd" value="01">
+          		<input type="hidden" name="pNatCd" value="104">
+          		<div class="sub_util">
+          			<div class="btnGrp">
+          				<!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+          				<select id="upperIem" class="inp_s" title="정보 구분">
+          					<option value="1" data-idno="404">일반</option>
+          					<option value="2" data-idno="408">무역</option>
+          					<option value="3" data-idno="414">투자</option>
+          					<option value="4" data-idno="423" selected="">참고정보</option>
+          				</select>
+          				<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+          				<button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+          			</div>
+          		</div>
+          		<div class="contTit_line nationTit">미얀마</div>
+          		<div id="pageTab">
+
+			<ul class="tabList tab11" role="tablist">
+				
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 423)" id="423" data-idno="004001000000000" data-name="시장특성" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">시장특성
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:11:52.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 424)" id="424" data-idno="004002000000000" data-name="비즈니스 에티켓" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">비즈니스 에티켓
+								<span class="iUpdate" data-updt-dt="2026-11-06 13:52:27.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 490)" id="490" data-idno="004120000000000" data-name="주요 전자 상거래 플랫폼" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">주요 전자 상거래 플랫폼
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:54:24.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 425)" id="425" data-idno="004003000000000" data-name="현지 진출 성공사례" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">현지 진출 성공사례
+								<span class="iUpdate" data-updt-dt="2026-11-06 14:28:36.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 426)" id="426" data-idno="004004000000000" data-name="출입국 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출입국 안내
+								<span class="iUpdate" data-updt-dt="2026-11-06 10:15:50.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 427)" id="427" data-idno="004005000000000" data-name="유관기관" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">유관기관
+								<span class="iUpdate" data-updt-dt="2026-10-29 22:17:13.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 428)" id="428" data-idno="004006000000000" data-name="물가정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">물가정보
+								<span class="iUpdate" data-updt-dt="2026-10-30 11:40:28.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 429)" id="429" data-idno="004007000000000" data-name="출장정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">출장정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:06:10.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 430)" id="430" data-idno="004008000000000" data-name="생활정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">생활정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 15:21:52.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 431)" id="431" data-idno="004009000000000" data-name="KOTRA 무역관 안내" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">KOTRA 무역관 안내
+								<span class="iUpdate" data-updt-dt="2026-10-29 21:54:02.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+				<li>
+			        	<a href="#" onclick="fn_view(4, 488)" id="488" data-idno="004011000000000" data-name="전시회 정보" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">전시회 정보
+								<span class="iUpdate" data-updt-dt="2026-11-06 09:26:56.0" style="display:none;">update</span>
+			        	</a>
+			        </li>
+
+			</ul>
+
+		</div>
+
+<div id="tabpanel-page" role="tabpanel" aria-labelledby="423">
+
+<div id="contTab_line">
+
+			<ul class="tabList tab2" role="tablist">
+				
+
+
+				<li><a href="#" id="573" data-idno="0" class="lowerCtgy lowerCtgy_0 on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-cont">시장 특성</a></li>
+
+
+				<li><a href="#" id="536" data-idno="1" class="lowerCtgy lowerCtgy_1" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">소비자 특성</a></li>
+
+			</ul>
+
+		</div>
+
+<div id="tabpanel-cont" role="tabpanel" aria-labelledby="573">
+<div class="nation_areainfo border_vCustom_contBottom">
+          			<div class="view_country_overview selectOption">
+          				<div class="list_Item" style="display:block">
+          					<div class="country on"><p class="nation"><span class="tit">시장특성</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+          					<div class="info_list" style="display: block;">
+          						<div class="subTab_Cont on">
+          							<div class="txtContArea"><p class="txtMid">시장특성</p>
+          								<ul><li class="alignPre">미얀마는 캄보디아, 라오스와 함께 아세안 지역의 마지막 저개발 국가로 분류되며 현재 경제발전수준은 낮지만 향후 성장 가능성은 높은 시장으로 주목받고 있다. 실제로 경제개방 이후 매년 6~7%의 높은 경제성장률을 기록해 왔으며, 국가 비상사태로 경제가 위축된 현재도 잠재력 자체는 여전히 보유한 것으로 평가된다. 2010년대 중반부터 소득이 증가하고 대규모 유통망 접근이 가능한 도시지역 인구가 늘어나면서 소비시장도 급격히 성장하고 있다. 소비시장 규모는 GDP의 15% 수준이며 향후에도 추가 성장 여력이 충분하다. 특히 전체인구의 66%는 생산직 노동자 임금보다 높은 월평균 150~250달러의 소득을 올리고 있어 다른 신흥국과 비교했을때 중산층 비중이 양호한 편이다. 또한 도시지역의 연평균 인구성장률은 0.89%로 아직까지 도시화가 정체되지 않아 소비층의 확대가 기대된다. 단, 1인당 국내총생산(GDP)은 아직까지 1,500달러 수준에 머물고 있어 구매력이 높지 않은 편이며, 빈부차가 심해 다양한 품목에서 소비시장의 양극화 현상이 일어나고 있다. 또한 제조업 기반이 약해 대부분의 생활소비재를 해외 수입에 의존하는 것이 특징이다.</li>
+          								</ul>
+          							</div>
+          						</div>
+          					</div>
+          				</div>
+          				<div class="list_Item" style="display:block">
+          					<div class="country on"><p class="nation"><span class="tit">시장 및 소비자 특성</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+          					<div class="info_list" style="display: block;">
+          						<div class="subTab_Cont on">
+          							<div class="txtContArea"><p class="txtMid">소비인구</p>
+          								<ul><li class="alignPre">미얀마의 소비인구는 주요 도시인 양곤(Yangon)주와 만달레이(Mandalay) 주에 거주하고 있다. 이주이민부 발표에 따르면  2024년 인구조사를 실시한 결과 전체 인구는  5,131만 명이며,  양곤주(Yangon) 인구는 737만 명, 만달레이주(Mandalay) 인구는 628만 명이다.  &lt;자료원: 미얀마 이민주민부 &gt;</li>
+          								</ul><p class="txtMid">소비성향 </p>
+          								<ul><li class="alignPre">평균적인 가처분 소득이 낮기 때문에 소비자들은 대부분 가격에 높은 민감도를 보이며 제품을 저렴하게 구입할 수 있는 전통시장을 선호한다. 과거에는 미얀마 소비자의 90%가 전통 시장을 즐겨 이용했으나 경제 개방 이후 생활방식이 현대화되면서 슈퍼마켓, 대형마트 및 편의점을 찾는 소비자 수가 점차 늘어나고 있다. 미얀마 대형 유통업체인 City Mart Holding Limited (CMHL)는 식료품, 생활용품 등 현대화된 소매점들이 전체 상점의 45%를 차지하고 있다고 발표하기도 했다.
+
+          공산품 대부분을 해외에서 공급받고 있어 소비자들은 수입품에 익숙한 편이다. 따라서 자국산 선호, 수입품 거부 등 애국소비의 성향을 찾아보기 어려우며 중산층 이상의 소비자들은 수입품을 신뢰할 수 있는 프리미엄 상품으로 인식하고 있다. 
+
+          경제개방 이후에는 대도시 지역 중산층을 중심으로 소비가 고급화되며 계층별 소비가 양극화되는 현상을 보이고 있다. 실제로 양곤시 인구의 약 5%인 30만명 가량의 중산층은 해외에서 수입된 고급 브랜드 소비를 선호하고 있으며 외식 소비에도 외국 식당을 주로 선택하고 있다. 수요가 늘어남에 따라 대도시 지역 중산층 소비자들을 타깃으로 한 대형 쇼핑몰도 증가하고 있으며 다양한 해외 프랜차이즈 브랜드들도 현지 시장에 진출하고 있다. 대표적인 대형 쇼핑몰로는 미얀마 플라자(Myanmar Plaza), 술래스퀘어(Sule Square), 정션 시티(Junction City), 시티몰(City Mall), 타임시티(Times City) 등을 들 수 있으며, 일반 슈퍼마켓이었던 City Mart가 프리미엄 마켓으로 론칭한 Market Place도 소비 욕구를 충족시켜주고 있다. 또한 중산층 소비자들은 저소득층 소비자들과는 달리 구매결정 시 품질, 안전성, 디자인, 제품의 성분 등 다양한 요소를 고려하고 있다. 
+
+          이원화된 미얀마 시장에 성공적인 시장 진출을 위해서는 시장 세분화(Market segmentation) 전략이 필요하므로 고소득 소비층을 대상으로 하는 경우 제품의 품질, 서비스 수준, 디자인, 매장의 내부 장식, 브랜드 이미지 등 가격 이외의 제반 조건에서 확실한 차별화 우위가 있는지 확인해야 하며, 일반 대중을 상대로 할 경우에는 가격 경쟁력 확보에 주력해야 한다. 특히 2021년 국가 비상사태 이후에는 경제 상황이 지속적으로 악화되며 소비자들의 양극화 현상도 더욱 심해지고 있다. 최근에는 유엔개발계획(UNDP, United Nations Development Programme)이 2024년 4월 발표한 보고서를 통해 경제위기의 장기화와 이에 따른 중산층 붕괴 현상을 조명한 바 있다.
+
+          그리고 미얀마 소비자들은 가격 비교와 접근성이 용이한 온라인 쇼핑을 적극적으로 활용하는 경향이 있다. 특히 Facebook은 단순한 SNS 플랫폼을 넘어 대표적인 온라인 판매 채널로 활용되고 있으며, 많은 소상공인과 유통업체들이 Facebook Page 및 Facebook Live 방송을 통해 제품을 판매하고 있다. 소비자들은 메신저(Messenger) 기능을 통해 판매자와 직접 연락하여 가격 문의, 주문 및 배송 협의를 진행하는 경우가 많다. 또한 TikTok과 Telegram 등을 활용한 온라인 판매도 점차 증가하고 있으나, 여전히 Facebook 기반 거래 비중이 가장 높은 편이다. 미얀마에서는 전자상거래 플랫폼이 성장하고 있으나, 한국이나 다른 ASEAN 국가와 비교할 때 온라인 쇼핑은 SNS 중심의 비공식 거래 구조가 강한 특징을 보인다.
+
+          한편, 현대식 대형 쇼핑몰과 브랜드 매장은 주로 양곤, 만달레이, 네피도 등 대도시에 집중되어 있다. 이에 따라 지방 소비자들은 원하는 제품을 현지에서 직접 구매하기 어려운 경우가 많아 온라인 주문을 통해 상품을 구매하는 사례가 증가하고 있다. 특히 화장품, 패션잡화, 전자제품, 건강기능식품 등은 온라인을 통한 구매 비중이 높은 품목으로 꼽힌다. 최근에는 모바일 결제 서비스와 택배 서비스가 확대되면서 온라인 소비 환경도 점진적으로 개선되고 있다. 다만 일부 지역은 물류 인프라와 전력·통신 환경이 충분하지 않아 배송 기간이 길어지거나 현금결제(Cash on Delivery)를 선호하는 소비 성향도 여전히 나타나고 있다.</li>
+          								</ul><p class="txtMid">한국상품 이미지 </p>
+          								<ul><li class="alignPre">한국제품은 서구 선진국 상품과 동등한 고품질 프리미엄 재화로 인식되고 있다. 특히 TV, 에어컨, 휴대폰 등의 전자기기는 최고수준의 기술을 갖춘 제품으로 평가받고 있다. 자동차, 생활소비재 역시 품질의 우수성을 인정받고 있기 때문에 중국이나 태국에서 수입된 다른 상품보다 높은 가격이 책정되더라도 소비자들의 선택을 받는 경우가 많다. 
+
+          화장품, 미용제품 등의 패션재화도 한류의 영향으로 높은 브랜드 인지도를 획득했다. 현지 소비자들은 제품 홍보 모델로 등장한 유명인을 통해 브랜드를 접하는 경우가 많기 때문에 인기 연예인을 활용한 한류 마케팅이 브랜드 이미지 향상에 많은 도움이 되고 있다.
+
+          현지 젊은 층은 드라마와 예능을 통해 접한 한국 문화를 체험 소비하려는 욕구도 갖고 있다. 이에 김치, 떡볶이, 김밥 등 한국 음식과 과자, 식료품 등 'K-Food' 상품들이 인기를 얻으며 인지도를 높여 가고 있다. 현지 소비자들은 양곤시에서 운영 중인 약 20개소의 한국 음식점도 자주 방문하고 있으며, 대형마트에서 이벤트 형식으로 진행하는 한국 음식 시식회에도 많은 인파가 몰리고 있다.</li>
+          								</ul>
+          							</div>
+          						</div>
+          					</div>
+          				</div>
+          			</div><p class="dateInfo">최종수정 : 2026-11-06 15:11</p>
+          		</div>
+</div>
+
+          		<div class="board_area">
+
+          		</div>
+
+          		<div class="lineList_tb noCateg" style="margin-top: 25px; border: 0px; display: none;">
+          			<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+          			<table>
+          				<caption><p>국가정보 - 관련뉴스</p>
+          				</caption>
+          				<colgroup>
+          					<col style="width:7%">
+          					<col>
+          					<col style="width:12%">
+          					<col style="width:12%">
+          					<col style="width:12%">
+          				</colgroup>
+          				<thead>
+          					<tr>
+          						<th scope="col">No</th>
+          						<th scope="col">제목</th>
+          						<th scope="col">국가</th>
+          						<th scope="col">무역관</th>
+          						<th scope="col">게시일</th>
+          					</tr>
+          				</thead>
+          				<tbody id="newsBody">
+          				</tbody>
+          			</table>
+          			<div class="board_area" style="display:block">
+          				<div class="lineList_v">
+          					<dl><dt class="sr-only">저작권 안내</dt><dd style="padding:0px; margin-top:30px;"><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[시장특성] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+          					</dl>
+          				</div>
+          			</div>
+          		</div>
+          	</div>
+          </form>
+        </article>
+      </main>
+    </div>
+    <!-- 푸터 -->
+    <div id="footer"></div>
+  </body>
+</html>

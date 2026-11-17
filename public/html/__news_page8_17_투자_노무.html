@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>노무 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+	<meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 글로벌윈도우, globalwindow, 노무, 국가지역정보" />
+	<meta name="description" content="노무 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:title" content="노무 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:description" content="노무 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+	<link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+	<link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+	<script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+	<!-- slider / scroll -->
+	<link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+	<script src="../js/lib/slick/slick.min.js"></script>
+	<script src="../js/lib/slick/slick.acc.js"></script>
+	<script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+	<!-- datepicker + UI 위젯 -->
+	<script src="../js/lib/datepicker_master/datepicker.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+	<script src="../js/lib/jquery-ui.min.js"></script>
+	<link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+	<link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+	<!-- board UI / form / ajax / tmpl -->
+	<script src="../js/lib/board.js"></script>
+	<script src="../js/lib/jquery.form.js"></script>
+	<script src="../js/lib/comm_fr.js"></script>
+	<script src="../js/lib/util.js"></script>
+	<script src="../js/lib/jquery.tmpl.js"></script>
+
+	<!-- utility -->
+	<script src="../js/lib/clipboard.min.js"></script>
+	<script src="../js/lib/printThis.js"></script>
+	<script src="../js/lib/bluebird.min.js"></script>
+	<script src="../js/lib/jspdf.min.js"></script>
+	<script src="../js/lib/html2canvas.min.js"></script>
+	<script src="../js/cms_file.js"></script>
+
+	<!-- layout -->
+	<script src="../js/layout_common.js"></script>
+	<script src="../js/header_news.js"></script>
+	<script src="../js/breadcrumb.js"></script>
+
+	<!-- SNS / logger -->
+	<script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+	<script src="../js/logger.js"></script>
+
+	<!-- page board -->
+	<script src="../js/board_list.js"></script>
+	<script src="../js/board_nation.js"></script>
+
+</head>
+
+<body class="typeSub">
+	<!-- 스킵 메뉴 -->
+	<div id="skip_menu"></div>
+
+	<form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+		<input type="hidden" name="searchTxt" />
+		<input type="hidden" name="tDiv" value="ALL" />
+		<input type="hidden" name="pRetUrl" />
+	</form>
+	<!-- 헤더 -->
+	<div id="dim"></div>
+	<div id="gnb_dim"></div>
+	<div id="masthead_kotra"></div>
+	<div id="header"></div>
+	<!-- 사이트맵 -->
+	<!-- <section class="sitemapBox"></section> -->
+
+	<!-- container -->
+	<div id="container">
+		<div id="snb_board"></div>
+		<main id="contents">
+			<!-- 브레드크럼, 페이지 SNS 공유 -->
+			<div id="pnb"></div>
+			<article>
+				<h3 class="sr-only">노무</h3>
+				<form id="listForm" method="post">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="458">
+				</form>
+				<form id="sendForm" method="post">
+					<input type="hidden" name="pageNo" id="pageNo" value="">
+					<input type="hidden" name="pagePerCnt" value="10">
+					<input type="hidden" name="SITE_NO" value="3">
+					<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+					<input type="hidden" name="CONTENTS_NO" value="1">
+					<input type="hidden" name="uperCd" value="3">
+					<input type="hidden" name="ctgySn" value="419">
+					<input type="hidden" name="lowerCtgySn" value="">
+					<input type="hidden" name="pRegnCd" value="01">
+					<input type="hidden" name="pNatCd" value="458">
+					<div class="sub_util">
+						<div class="btnGrp">
+							<!-- 	    	<a href="#none" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>PDF</span></a> -->
+							<select id="upperIem" class="inp_s" title="정보 구분">
+								<option value="1" data-idno="404">일반</option>
+								<option value="2" data-idno="408">무역</option>
+								<option value="3" data-idno="414" selected="">투자</option>
+								<option value="4" data-idno="423">참고정보</option>
+							</select>
+							<a href="#" class="btnC_s Navy nationList" onclick="fn_actionNatIemList()"><span>항목리스트 바로가기</span></a>
+							<button type="button" class="compare_Btn Green" onclick="fn_compareView()"><span>국별비교하기</span></button>
+						</div>
+					</div>
+					<div class="contTit_line nationTit">말레이시아</div>
+					<div id="pageTab">
+
+						<ul class="tabList tab9" role="tablist">
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 414)" id="414" data-idno="003001000000000" data-name="투자환경" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">투자환경
+								<span class="iUpdate" data-updt-dt="2026-08-31 10:17:25.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 415)" id="415" data-idno="003002000000000" data-name="외국인직접투자" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">외국인직접투자
+								<span class="iUpdate" data-updt-dt="2026-09-15 12:55:54.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 416)" id="416" data-idno="003003000000000" data-name="한국기업 투자" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">한국기업 투자
+								<span class="iUpdate" data-updt-dt="2026-09-15 14:40:36.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 417)" id="417" data-idno="003004000000000" data-name="투자진출방식" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">투자진출방식
+								<span class="iUpdate" data-updt-dt="2026-09-09 11:16:11.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 421)" id="421" data-idno="003008000000000" data-name="외환" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">외환
+								<span class="iUpdate" data-updt-dt="2026-06-05 09:52:44.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 419)" id="419" data-idno="003006000000000" data-name="노무" class="on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-page">노무
+								<span class="iUpdate" data-updt-dt="2026-09-09 11:17:49.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 420)" id="420" data-idno="003007000000000" data-name="세무" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">세무
+								<span class="iUpdate" data-updt-dt="2026-09-09 11:19:31.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 483)" id="483" data-idno="003009000000000" data-name="지식재산권" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">지식재산권
+								<span class="iUpdate" data-updt-dt="2026-06-04 12:12:11.0">update</span>
+			        	</a>
+			        </li>
+
+							<li>
+			        	<a href="#" onclick="fn_view(3, 418)" id="418" data-idno="003005000000000" data-name="청산 및 철수" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-page">청산 및 철수
+								<span class="iUpdate" data-updt-dt="2026-06-04 12:12:31.0">update</span>
+			        	</a>
+			        </li>
+
+						</ul>
+
+					</div>
+
+					<div id="tabpanel-page" role="tabpanel" aria-labelledby="419">
+
+						<div id="contTab_line">
+
+							<ul class="tabList tab3" role="tablist">
+
+								<li><a href="#" id="531" data-idno="0" class="lowerCtgy lowerCtgy_0 on" role="tab" aria-selected="true" tabindex="0" title="선택됨" aria-controls="tabpanel-cont">임금 수준</a></li>
+
+								<li><a href="#" id="532" data-idno="1" class="lowerCtgy lowerCtgy_1" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">노무관리</a></li>
+
+								<li><a href="#" id="533" data-idno="2" class="lowerCtgy lowerCtgy_2" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabpanel-cont">사회보장세</a></li>
+
+							</ul>
+
+						</div>
+
+						<div id="tabpanel-cont" role="tabpanel" aria-labelledby="531">
+							<div class="nation_areainfo border_vCustom_contBottom">
+								<div class="view_country_overview selectOption">
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">임금 수준</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on"><p class="txtUnit">1 USD :1달러=3.9링깃 (2026년 5월 기준)</p>
+												<div class="lineTop_tbArea">
+													<table class="lineTop_tb2">
+														<caption><p>대졸-사무직 초임, 고졸-생산직 초임, 최저임금, 비고에 대한 정보를 알 수 있는 표</p>
+														</caption>
+														<colgroup>
+															<col>
+															<col>
+															<col>
+															<col>
+															<col>
+															<col>
+														</colgroup>
+														<tbody>
+															<tr>
+																<th scope="col">대졸-사무직 초임<br>(평균임금, 달러)</th>
+																<td>769</td>
+																<th scope="col">고졸-생산직 초임<br>(평균임금, 달러)</th>
+																<td>512</td>
+																<th scope="col">최저임금<br>(시간당, 달러)</th>
+																<td>2</td>
+															</tr>
+															<tr>
+																<th scope="col">비고</th>
+																<td colspan="5" class="txtL alignPre">ㅇ 최저임금: 말레이시아 내 5명 이상 고용한 회사의 최저임금 기준 : MYR 1,700 (2025년 시행)
+ㅇ 분야별 초임
+- 세무/회계 : 3000 - 4000 MYR
+- 건설 : 2300 - 3000 MYR
+- 인사 : 3000 - 3500 MYR
+- 제조 : 2500 - 3500 MYR
+- IT(주니어레벨) : 5000 - 20000 MYR </td>
+															</tr>
+														</tbody>
+													</table><p class="exclamS">자료출처 : MIDA, Randstad Malaysia Salary Guide 2025</p>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">노무관리</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">고용계약	</p>
+													<ul><li class="alignPre">고용계약서 작성 등 고용계약 전반에 대한 사항은 고용법(Employment Act 1955)에서 다루고 있다. 고용법 제7조는 고용계약서에 명시된 피고용인의 권리 수준이 고용법 또는 기타 법률에서 정한 최소 기준을 충족하지 못하는 경우 해당 계약은 효력이 없다고 명시한다. 또한 제7A조는 피고용인에게 고용법에서 규정한 조건보다 더 유리한 조건을 계약에 명시할 경우, 해당 계약은 유효하며 집행 가능하다고 명시한다. 제8조는 어떠한 고용계약서도 피고용자의 다음의 권리를 제한할 수 없다고 규정한다.
+
+  ㅇ 등록된 노동조합에 가입할 권리
+  ㅇ 노동조합의 간부 여부에 관계없이 등록된 노동조합의 활동에 참석할 권리
+  ㅇ 노동조합법(Trade Unions Act 1959)에 따라 노동조합을 조직하기 위해 다른 사람들과 협력할 권리
+
+1개월을 초과하거나 초과할 가능성이 있는 업무를 위한 고용계약은 반드시 서면으로 작성되어야 하며, 계약서에는 고용인과 고용주 양측이 계약을 종료(Terminate)할 수 있는 방법이 명시되어야 한다. 만약 특정 기간이나 특정 업무 완료를 조건으로 한 계약이라면, 계약서에 계약 해지에 대한 규정이 따로 없더라도 그 기간이 끝나거나 업무가 완료되면 해당 계약은 자동으로 종료된 것으로 간주된다. 반면, 계약 기간이 따로 정해져 있지 않은 경우에는 어느 한쪽이 계약 종료를 통보하기 전까지 계속 유효하다. 월 급여 MYR 3,000을 초과하는 고용 계약서는 계약 체결 후 30일 이내 국세청(LHDN)을 통해 인지세(Stamp Duty) 날인을 마쳐야 법적 효력을 보장받을 수 있다.</li>
+													</ul><p class="txtMid">근로시간	</p>
+													<ul><li class="alignPre">말레이시아 고용법은 근로자가 1일 8시간 이하 또는 1주당 45시간 이하 근무하도록 규정하고 있다. 연장 근무는 정상 근무일의 근무시간을 초과해서 근무하는 시간을 말한다. 매달 근로자가 근무할 수 있는 최대 연장근무시간은 104시간이다.</li>
+													</ul><p class="txtMid">휴가</p>
+													<ul><li class="alignPre">  ㅇ 유급 출산 휴가: 98일
+
+  ㅇ 유급 휴일: 1년당 최소 11일의 정부 지정 공휴일과 휴일법(Holidays Act 1951) 제8절에 의해 공휴일로 선포된 날은 모두 유급 휴일로 인정하고 있다.
+
+  ㅇ 근로자 연차 유급 휴가: 법에 의해 최소한으로 규정된 연차 일수이며 일반적으로 각 회사에서 자체적으로 연차 규정을 정하고 있다.
+- 근속 기간 2년 미만: 8일
+- 근속 기간 2년 이상 5년 미만: 12일
+- 근속 기간 5년 이상: 16일
+
+  ㅇ 1년당 유급 병가
+- 근속 기간 2년 미만: 14일
+- 근속 기간 2년 이상 5년 미만: 18일
+- 근속 기간 5년 이상: 22일
+- 입원 치료를 요할 경우: 60일까지 인정
+
+  ㅇ 시간 외 근무 수당(※ 월 급여 4,000 MYR 이하 근로자에게 법적 의무 적용)
+- 평일: 통상 임금 시간급의 1.5배
+- 휴일: 통상 임금 시간급의 2배
+- 공휴일: 통상 임금 시간급의 3배</li>
+													</ul><p class="txtMid">해고</p>
+													<ul><li class="alignPre">고용주나 피고용인은 언제든 상대방에게 계약 해지 의사를 통보할 수 있으며, 그러한 고용계약을 해지하려는 의도를 알려야 한다. 통보 기한은 피고용인의 근로일수에 따라 4주 전부터 8주 전까지 나눠지며, 고용계약에서 서면으로 명시된 대로 고용주와 피고용인에게 동일하게 적용되어야 한다.
+
+  ㅇ 사전 통보 없는 계약 해지: 고용법은 합의된 사전 통보 규정이 없는 경우, 통보 기한이나 통보 유효 기간에 발생한 손해에 대해 보상을 함으로써 계약해지에 관해 규정하고 있다.
+
+  ㅇ 특정 사유로 인한 계약 해지: 고용주는 계약서에 명기되어 있거나 암시된 규정을 고용인이 위반(이유 없는 지각, 근무 시간 중 취침 등)할 경우, 적절한 조사 후에 아래와 같은 조치를 취할 수 있다.
+- 사전 통보 없는 해고
+- 직위 강등
+- 기간이 2주를 초과하지 않으며 임금과 관련이 없는 기타 수단을 통한 징계
+
+  ㅇ 만약 고용주가 고용 기준에 의거한 임금을 지급 기준일로부터 7일 이내에 지급하지 못할 경우, 고용주가 계약을 파기한 것으로 간주하여 고용주와 피고용인의 계약 관계는 종료된 것으로 간주한다. 만약 피고용인이 고용주에게 아무런 통보 없이 연속으로 이틀을 결근하는 경우에도 고용주와의 계약 관계는 파기되는 것으로 간주되지만, 합리적인 결근 사유가 존재하거나, 고용주에게 미리 알렸거나, 고용주에게 미리 알리려고 시도했거나, 또는 결근에 대해 사전에 알려줄 기회가 있었으나 고용주의 사정으로 알리지 못한 경우는 예외로 본다.</li>
+													</ul><p class="txtMid">퇴직금	</p>
+													<ul><li class="alignPre">  ㅇ 일반적 계약 종료 경우: 계약이 해지되기 전에 지불되어야 한다. 일반적 계약 종료란 계약기간의 종료 및 지정된 업무의 종료 그리고 자진 퇴사를 말한다. 
+
+  ㅇ 특별한 상황에 따른 계약 종료 혹은 계약위반에 대한 임금지급: 고용주가 근로자에게 사전 통보 없이 계약을 해지하고 대신 통보 기간에 해당하는 임금을 지급하거나, 근로자의 중대한 규칙 위반(절도, 기밀 유출 등)으로 인한 계약 종료 시, 고용주는 해당 계약 종료일을 넘겨서 임금을 지급해서는 안 된다.
+
+  ㅇ 해고임금 및 강제휴업에 따른 수당 지급: 고용 관련 법규에 따라 연속으로 12개월 이상의 기간 동안 고용되었거나 연속 4주의 기간 내에 12일 이상 근무기회를 얻지 못하고 강제 휴업을 당한 고용인은 아래와 같은 수당을 받을 수 있다.(※ 월 급여 4,000 MYR 이하 근로자에게 법적 의무 적용)
+- 1년 이상 2년 미만의 고용 기간의 경우: 매년 근속에 대해 10일분 임금 지급
+- 2년 이상 5년 미만의 고용 기간의 경우: 매년 근속에 대해 15일분 임금 지급
+- 5년 이상의 고용 기간의 경우: 매년 근속에 대해 20일분 임금 지급  
+
+  ㅇ 고용계약 종료와 함께 종료 당일 내에 미지급된 급여 및 수당을 지급해야 한다. 상세한 내용은 말레이시아 관계 법령(하기 링크)의 29페이지 "Payment on normal termination of contract" 부분을 참조하기 바란다.
+- http://www.agc.gov.my/agcportal/uploads/files/Publications/LOM/EN/Act%20265%20-%20Employment%20Act%201955.pdf</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="list_Item">
+										<div class="country on"><p class="nation"><span class="tit">사회보장세</span></p><button type="button" class="dropIcon" aria-expanded="true">내용확장됨</button></div>
+										<div class="info_list" style="display: block;">
+											<div class="subTab_Cont on">
+												<div class="txtContArea"><p class="txtMid">건강보험	</p>
+													<ul><li class="alignPre">건강보험 제공 여부는 고용계약서상에 명시되며, 고용주가 건강보험을 제공할 경우, 대부분 민간 보험사를 통해 개별 근로자를 단체 보험에 가입시키는 방식으로 운영된다.</li>
+													</ul><p class="txtMid">고용보험	</p>
+													<ul><li class="alignPre">사회보장기구(SOCSO, Social Security Organization): 사회보장기구는 근로자사회보장법(Employee's Social Security Act 1969)에 따라 근로자 본인과 그 부양가족의 복지보호를 위해 고용상해보험제도와 취업불능연금 등 2가지 사회보장제도를 운영하고 있다.
+
+  ㅇ 고용상해보험제도(Employment Injury Insurance Scheme): 고용상해보험제도는 업무와 관련하여 직업병 또는 사고를 당한 근로자에게 보호를 제공한다. 고용상해보험제도에 따라 지급되는 급여는 요양급여, 단기장해급여, 영구장애급여, 상시간병수당, 부양가족급여, 장례급여, 재활급여 및 교육급여가 있다.
+
+  ㅇ 취업불능연금(Invalidity Pension Scheme): 취업불능연금은 근로자에 대해 고용인에 기인하지 않은 장애 또는 사망 시 보장을 제공한다. 단 이때 근로자는 수급자격요건을 충족하여야 한다. 취업불능연금제도에 따라 지급되는 급여는 상병연금, 상병 보조금, 상시간병수당, 유족연금, 장례급여, 재활급여 및 교육급여 등이 있다. 
+
+이 법의 규정에 따라 근로자를 1인 이상 고용하고 있는 고용주는 누구나 사회보장기구에 등록하고 납입금을 납부해야 한다. 또한 이 법에 명시된 자격을 갖춘 피고용인 역시 SOCSO 납입이 강제된다. 현재 고용주가 부담하는 납입 요율은 근로자 급여의 1.75%이고 근로자가 부담하는 납입 요율은 0.5%이다. 
+
+2019년 1월 1일부터는 말레이시아 내에서 적법하게 근무 중인 모든 외국인 인력들에 적용되기 시작했다. 외국인 근로자에 대해 고용주가 부담하는 납입 요율은 근로자 급여의 1.25%이며, 외국인 근로자 자신은 납입 의무가 없다.</li>
+													</ul><p class="txtMid">산재보험	</p>
+													<ul><li class="alignPre">말레이시아의 산업재해 보상 제도는 근로자 재해보상법(Workmen's Compensation Act 1952)에 근거한다. 이 법은 근로자가 고용 기간에 재해로 입은 부상에 대한 보상 지급 및 고용주의 근로자 산재보험 가입의무를 정하고 있다. 이 법의 하위 법률인 외국인 노동자 보상제도령(Foreign Workers Compensation Scheme 2005)은 외국인 노동자를 고용하고 있는 모든 고용주가 이 보상제도에 의거하여 선임된 보험회사들로 구성된 협의체에 보험에 가입하고 근무시간 중이나 재해로 인한 부상에 대해 보상을 지급할 것을 정하고 있다.</li>
+													</ul><p class="txtMid">국민연금	</p>
+													<ul><li class="alignPre">근로자 공제기금법(Employees Provident Fund Act 1991)에 따라 설립된 말레이시아의 의무 저축 연금 저축 제도이다. 우리나라의 국민연금 제도와 유사하며, 근로자가 만 60세가 되면 기금의 수급 자격을 갖게 된다. 모든 고용주는 근로자를 채용하는 즉시 EPF에 등록해야 하며, 고용주와 근로자 모두 소득에 따라 기여금을 납부해야 한다. 납입률은 근로자의 연령, 국적, 등록 시점 등에 따라 구분되며, 정확한 납입률은 다음과 같다.
+
+1) 구분 1: Malaysian, Permanent Residents (PR), Non-Malaysians (registered as member before 1 August 1998)
+  ㅇ 60세 미만
+- 월 급여 RM5,000 이하 시 Employees share: 11%, Employer's share: 13%
+- 월 급여 RM5,000 초과 시 Employees share: 11%, Employer's share: 12%
+
+2) 구분 2: Permanent Residents (PR), Non-Malaysians (registered as member before 1 August 1998)
+  ㅇ 60세 이상
+- 월 급여 RM5,000 이하 시 Employees share: 5.5%, Employer's share: 6.5%
+- 월 급여 RM5,000 초과 시 Employees share: 5.5%, Employer's share: 6%
+
+3) 구분 3: Malaysian
+  ㅇ 60세 이상
+- 급여 수준과 관계없이 Employees share: 0%, Employer's share: 4%
+
+4) 구분 4: Non-Malaysians (registered as member from 1 August 1998)
+  ㅇ 2025년 9월 급여분까지
+- 60세 미만: Employees share: 11%, Employer's share: RM5.00
+- 60세 이상 : Employees share: 5.5%, Employer's share: RM5.0
+
+  ㅇ 2025년 10월 급여분부터
+- 60세 미만: Employees share 2%, Employer's share 2%
+- 60세 이상: Employees share 2%, Employer's share 2%
+
+※ 단, 근로자가 기존 11% 근로자 부담률을 유지하고자 하는 경우, EPF가 정한 별도 신청 절차에 따라 법정 기여율을 초과하여 납부할 수 있음.</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div><p class="dateInfo">최종수정 : 2026-09-09 11:17</p>
+							</div>
+						</div>
+
+						<div class="board_area">
+
+						</div>
+
+						<div class="lineList_tb noCateg">
+							<strong class="contTit_line">국가정보 - 관련뉴스</strong>
+							<table>
+								<caption><p>국가정보 - 관련뉴스</p>
+								</caption>
+								<colgroup>
+									<col style="width:7%">
+									<col>
+									<col style="width:12%">
+									<col style="width:12%">
+									<col style="width:12%">
+								</colgroup>
+								<thead>
+									<tr>
+										<th scope="col">No</th>
+										<th scope="col">제목</th>
+										<th scope="col">국가</th>
+										<th scope="col">무역관</th>
+										<th scope="col">게시일</th>
+									</tr>
+								</thead>
+								<tbody id="newsBody">
+								</tbody>
+							</table>
+							<div class="board_area">
+								<div class="lineList_v">
+									<dl><dt class="sr-only">저작권 안내</dt>
+										<dd><div class="add_openNoti"><img src="https://dream.kotra.or.kr/type/common/img/board/img_opentype01.png" alt="공공누리 제 1유형(출처표시) - 공공저작물 자유이용허락" class="copyrightImg"><p>국가정보[노무] 항목은 <em class="point_black">"공공누리 1유형 출처표시"</em> 조건에 따라 이용 할 수 있습니다.</p></div></dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</article>
+		</main>
+	</div>
+	<!-- 푸터 -->
+	<div id="footer"></div>
+</body>
+
+</html>

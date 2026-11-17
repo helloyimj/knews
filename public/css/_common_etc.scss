@@ -3,7 +3,10 @@
 /* TAB */
 /*pageTab과 contTab_fix는 동일, 소스 위치가 article 밖이냐 안이냐에 따른 여백의 차이*/
 #pageTab { box-sizing:border-box;width:100%;max-width:1440px;margin:20px auto 40px;padding:0;/*overflow:hidden;*/}
-#pageTab .tabList { box-sizing:border-box;width:calc(100% - 1px);padding-bottom:1px;border-left:1px solid #d7d7d7;font-size:0;/*overflow:hidden;*/}
+#pageTab .tabList { box-sizing:border-box;
+    // width:calc(100% - 1px);
+    padding-bottom:1px;
+    border-left:1px solid #d7d7d7;font-size:0;/*overflow:hidden;*/}
 #pageTab .tabList li { display:inline-table;box-sizing:border-box;margin:0 0 -1px 0;border-left:none;table-layout:fixed;border-collapse:collapse;vertical-align:top;}
 #pageTab .tabList li a { display:table-cell;box-sizing:border-box;height:49px;padding:0 10px;border:1px solid #d7d7d7;border-left:none !important;background:#fff;color:#0f0f0f;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:16px;line-height:20px;font-weight:400;text-align:center;letter-spacing:-0.5px;transition:0.2s;vertical-align:middle;}
 #pageTab .tabList li a.on,
@@ -5483,7 +5486,7 @@ td .needs { color:#272727;font-weight:bold;}
 #stamp_target_check .stamp_target_check{ display: grid;padding:20px; background-color: #4286ea21;grid-template-columns: repeat(auto-fill, minmax(300px, auto));grid-gap: 20px;}
 #stamp_target_check .stamp_target_check>li{}
 #stamp_target_check .stamp_target_check>li>span{display: flex;justify-content: space-between;align-items: center;}
-#stamp_target_check ul.stamp_target_check>li>span>p{margin-left: 30px;}
+#stamp_target_check ul.stamp_target_check>li>span>p{margin-left: 30px;font-size:16px;line-height:1.6;}
 #stamp_target_check .stamp_target_check>li>.inp_c>input[type=checkbox]{top: 7px;}
 #stamp_target_check .stamp_target_check>li>.inp_c>label{line-height: 30px !important;}
 #stamp_target_check .stamp_target_check>li>.inp_c>label:before{top: 7px;}
@@ -5542,6 +5545,7 @@ td .needs { color:#272727;font-weight:bold;}
     .container.pop .item-box.s4 {        width: 223px;    }
     .container.pop .item-box.s6 {        width: 288px;    }}
 @media (max-width:1023px) {    
+    #stamp_target_check ul.stamp_target_check>li>span>p{font-size:14px;line-height:1.4;}
     #stamp_target_check .stamp_target_check>li>.inp_c>label:before { top: 7px;}    
     #stamp_target_check .stamp_target_check>li>.inp_c>input[type=checkbox] { top: 8px;}
     .stamp_title{height: 30px;font-size: 25px;}
