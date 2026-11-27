@@ -2136,7 +2136,7 @@ dd .add_openNoti {width:100%;margin-left:0;}
 .shareArea .btn_share {border:1px solid #dbdfe2;background:#fff !important;}
 .shareArea .btn_share>span {min-width:auto !important;padding-left:27px!important;background:url(../img/board/ico_share_black.png) no-repeat 0 50% !important;color:#666 !important;}
 .shareArea .btn_share:hover,
-.shareArea .btn_share.on {background:#364f60 !important;}
+.shareArea .btn_share.on {background:#212e4e !important;}
 .shareArea .btn_share:hover>span,
 .shareArea .btn_share.on>span {background:url(../img/board/ico_share_white.png) no-repeat 0 50% !important;color:#fff !important;}
 .shareArea .shareBox {display:none;position:absolute;left:50%;top:80px;overflow:hidden;width:295px;margin-left:-11px;box-sizing:border-box;padding:20px 20px 5px 0;border:1px solid #7d919d;background:#fff;z-index:5001;}

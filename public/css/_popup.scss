@@ -65,7 +65,7 @@
 #pop_applyNewsLetter  { width:90%;max-width:1100px;max-height:90%;background:#fff;-webkit-font-smoothing:subpixel-antialiased;}
 #pop_applyNewsLetter .topTxt { margin-bottom:15px;color:#666;font-size:15px;}
 #pop_applyNewsLetter .lineList_tbW colgroup>col:nth-child(1) { width:120px;}
-#pop_applyNewsLetter .sel_addTxt { display:inline-block;margin-left:10px;color:#888;font-size:14px;font-style:normal;vertical-align:bottom;}
+#pop_applyNewsLetter .sel_addTxt { display:inline-block;margin-left:10px;color:#666666;font-size:14px;font-style:normal;vertical-align:bottom;}
 #pop_applyNewsLetter .selIndustry { padding:15px 0;font-size:0;}
 #pop_applyNewsLetter .selIndustry>.inp_c { box-sizing:border-box;width:calc(25% - 10px);}
 #pop_applyNewsLetter .selIndustry>.inp_c:nth-child(n+5) { margin-top:15px;}
@@ -705,7 +705,6 @@
     padding: 20px 0;
 }
 #pop_oda .popInner .chart_wrap>.right .h3 { 
-    color: #1a1a1a;
     font-size: 16px;
 }
 #pop_oda .popInner .chart_wrap>.right .tb_wrap { 
@@ -818,9 +817,9 @@
 #crtfc .popupWindow.banner { width: 100%; max-width: 1610px;}
 #crtfc .popupWindow.banner .btn-pop-close { position: absolute; top: 10px; right: 0; width: 23px; height: 23px; background-image: url(../img/main/icon_close.png); background-repeat: no-repeat; background-size: 23px;}
 #crtfc .popupWindow.banner .head { display: flex; align-items: center;height: 50px; border-bottom: 1px solid #666;}
-#crtfc .popupWindow.banner .head .h2 { color: #00264F;font-size: 2.125rem; font-weight: 500;}
+#crtfc .popupWindow.banner .head .h2 { color: #212e4e;font-size: 2.125rem; font-weight: 500;}
 #crtfc .popupWindow.banner .head .h2 .highlight { font-size: 2.125rem;font-weight: 700;}
-#crtfc .popupWindow.banner .head .info-txt { margin-left: 20px; color: #444;font-size: 0.938rem; font-weight: 500;}
+#crtfc .popupWindow.banner .head .info-txt { margin-left: 20px; color: #666666;font-size: 0.938rem; font-weight: 500;}
 #crtfc .popupWindow.banner .head .info-txt .highlight { color: #4286ea;}
 #crtfc .popupWindow.banner .banner-list { display: grid; box-sizing: border-box; max-height: 680px; padding: 30px;gap: 32px; overflow-y: auto; grid-template-columns: repeat(4, 1fr); }
 #crtfc .popupWindow.banner .banner-list li { width : 100%;font-size: 0;}
@@ -837,7 +836,7 @@
 #pop_crtfc .tabnav li a:before { position: absolute; top: 52%; left: 0; width: 2px; height: 15px; background-color: #ccc; transform: rotate(25deg) translateY(-50%); content: '';}
 #pop_crtfc .tabnav li:first-child a:before { background:none;}
 #pop_crtfc .tabnav li a:hover,
-#pop_crtfc .tabnav li a.active{background:#fff; color:#5a66d2; }
+#pop_crtfc .tabnav li a.active{background:#fff; color:#8366d0; }
 #pop_crtfc .tabcontent{position:relative; min-height:260px; padding: 20px 0; border-top:none;}
 #pop_crtfc .tabcontent .tabmore{position: absolute; top: -52px; right: 20px;}
 }

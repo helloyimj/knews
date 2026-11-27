@@ -1,0 +1,28 @@
+[11/19–11/27] 
+시장뉴스 수정내역
+신규, 요청 페이지추가, 메인페이지, 통합검색 화면 추가, 이미지 경로/미사용 자산 정리, 접근성·색상 표준화
+
+[신규]
+- html/__news_page8_33_국가지역정보_항목리스트.html 
+- html/__search_total.html 
+- html/__news_page_main.html
+- js/board_nation_list.js : news_page8_33_국가지역정보_항목리스트.html 관련 스크립트
+
+[폰트 파일 추가 ]
+- css/font_noto/Roboto-Medium.woff2, Roboto-Medium.ttf, Roboto-Bold.woff2, Roboto-Bold.ttf, Roboto-Regular.woff2 
+
+[삭제]
+- img/crtfc/, img/images/, img/logistics/ (미사용, 총 20개 파일)
+- img/ico/, img/fav/ (미사용, 빈 폴더)
+- img/layout/logo_t_03~13 (미사용 _news_page15 로고 12개)
+
+[수정 - JS]
+- js/layout_common.js : 메인 스킵메뉴 주입, 카카오 공유 이미지 경로 /img/layout/logo_navi.png
+- js/search_result.js : 강제 포커스 이동 제거, 개발용 주석 정리
+
+[기타 수정]
+모든 페이지 <head> og:image 상대경로로 수정 (../img/layout/logo_navi.png)
+감리조치 수정 - 전체페이지 폰트 사이즈 12px 이상 으로 수정
+헤더, 푸터 로고 사이즈 조정
+font-weight: 500; 등으로 설정 시 Roboto 폰트 medium, bold 체 누락으로 얇아보이는 현상 수정
+근사치 색상 전체 수정 스타일가이드 기준 6색상으로 통일

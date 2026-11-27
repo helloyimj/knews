@@ -14,6 +14,7 @@
     color:#0f0f0f;font-family:'Roboto',sans-serif;font-size:16px;font-weight:700;}
 .boardOptBox .func {overflow:hidden;float:right;font-size:0;}
 .boardOptBox .func .listViewType {display:inline-block;overflow:hidden;height:40px;margin-left:4px;box-sizing:border-box;border:1px solid #e6e6e6;border-radius:2px;font-size:0;vertical-align:top;}
+.boardOptBox .func .listViewType.isHide {display:none;}
 .boardOptBox .func .listViewType li {float:left;}
 .boardOptBox .func .listViewType li>button {display:block;float:left;overflow:hidden;width:40px;height:38px;background-repeat:no-repeat;background-position:center;text-indent:-999px;transition:0s;}
 .boardOptBox .func .listViewType li>button.on {background-color:#4286ea !important;}
@@ -28,6 +29,7 @@
 .boardOptBox .func .sub_util {display:inline-block;margin-bottom:0;}
 .boardOptBox .func .sub_util+.perPage {margin-left:5px;}
 .boardOptBox .func .perPage {display:inline-block;min-width:90px;margin-bottom:0;margin-right:5px;vertical-align:top;}
+.boardOptBox .perPage select[name="viewCnt"] {width:80px;}
 .boardOptBox .func_list {position:absolute;left:0;top:0;display:inline-block;}
 .boardOptBox .func_list .perPage {display:inline-block;width:90px;vertical-align:middle;}
 .boardOptBox .func_list .listNum {position:relative;display:inline-block;margin-right:20px;vertical-align:middle;}

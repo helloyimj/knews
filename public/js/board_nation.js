@@ -1,16 +1,17 @@
 /*
  * 국가지역정보 목록(__news_page8_00) + 항목 상세(__news_page8_01~31, __news_page14).
  * 국별비교(__news_page8_32)는 board_nation_compare.js.
+ * 항목리스트(__news_page8_33)는 board_nation_list.js.
  * board_list.js 보다 뒤에 로드. print/kakao/bookmark 는 layout_common 에 있음.
  */
 $().ready(function() {
-
+	
 	$(document).on('change', '.check_all', function() {
-		$('.'+$(this).data('check')).not(":disabled").prop('checked', $(this).prop('checked'));
-	});
+        $('.'+$(this).data('check')).not(":disabled").prop('checked', $(this).prop('checked'));
+    });
 	if ($(".flagList").length) {
 		if ($(".flagList").children().length === 0) {
-			fn_flagList();
+ 	fn_flagList();
 		}
 		return;
 	}

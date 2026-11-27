@@ -9,7 +9,7 @@ $c-primary: #0091ff; // header 하단 라인
 $c-top-bg: #004a98; // .masthead_wrapper / footer 배경
 $c-top-text: #fff;
 $c-global: #497391;
-$c-login-bg: #003369;
+$c-login-bg: #132f75;
 $c-green: #6dd400;
 
 // 상태 아이콘 (이름, 그라데이션 시작, 끝)
@@ -55,8 +55,8 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
 
   &_logo {
     float: left;
-    width: 185px;
-    height: 61px;
+    width: 184px;
+    height: 48px;
 
     img {
       width: 100%;
@@ -115,6 +115,10 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
     color: #aaa;
     li {
       position: relative;
+            span {
+        color: #aaa;
+
+      }
 
       a {
         display: inline-block;
@@ -145,7 +149,7 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
 }
 
 /* tablet */
-@media screen and (max-width: 1400px) {
+@media (max-width: 1399px) {
   .footer_kotra {
     .footer_kotra_wrapper {
       max-width: unset;
@@ -159,10 +163,6 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
 @media screen and (max-width: 1023px) {
   .footer_kotra {
     height: auto;
-
-    &_logo {
-      width: 150px;
-    }
 
     .footer_list_menu {
       padding-right: 0;
@@ -204,7 +204,7 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
   
   .footer_kotra {
     .footer_kotra_wrapper {
-      padding: 40px 20px;
+      padding: 20px 15px 70px;
       display: flex;
       flex-direction: column;
       gap: 50px;
@@ -219,17 +219,18 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
       float: none;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      // gap: 16px;
     }
 
     &_logo {
       float: none;
-      width: 150px;
-      height: 40px;
+      max-width: 30%;
+      height: auto;
     }
 
     .footer_list_menu {
       padding-right: 0;
+      margin-bottom: 20px;
 
       li {
         justify-content: right;
@@ -253,24 +254,17 @@ $status-colors: ((green, #6dd400, #60c400), (yellow, #ffb900, #ff9600), (red, #d
 
 }
 
-// @media screen and (max-width: 767px) {
-//   // .footer_kotra_logo {display:none}
-
-// }
 
 @media screen and (max-width: 480px) {
   .footer_kotra {
     
-    .footer_kotra_wrapper {
-      padding: 40px 16px;
-    }
+    // .footer_kotra_wrapper {
+    //   padding: 40px 16px;
+    // }
 
     &_info {
       float: none;
       gap: 14px;
-    }
-    &_logo {
-      max-width: 30%;
     }
 
     .footer_list_menu {

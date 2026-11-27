@@ -8,6 +8,14 @@
 .searchOptBox .searchOpt>form>ul>li { padding:20px 0 10px;font-size:0;text-align:center;}
 .searchOptBox .searchOpt>ul>li { padding:20px 0 10px;font-size:0;text-align:center;}
 .searchOptBox .searchOpt>ul>li+li { border-top:1px solid #e0e1e3;}
+/* 검색 안내·셀렉트 폭 — 구 인라인 */
+.searchOpt p.exclam.Orange {float:right;}
+.searchOpt select[name="pKbcCd"] {width:250px;}
+.searchOpt select[name="pIndustCd"],
+.searchOpt select[name="pIdstrCate"],
+.searchOpt select[name="pNttCtgrySn"],
+.searchOpt select[name="LCLSF_CD"],
+.searchOpt select[name="CLSF_CD"] {width:200px;}
 .searchOptBox .searchOpt .optGrp { display:inline-block;position:relative;box-sizing:border-box;width:100%;padding:0 10px;vertical-align:top; font-size: 16px;}
 .searchOptBox .searchOpt .optGrp>.sort { display:block;position:absolute;top:10px;left:0;width:30px;
     // color: #000;
@@ -271,7 +279,7 @@
 .status-tit__sub{ position: relative; margin-bottom: 40px; padding-bottom: 20px; 
     // color: #000;
     color: #0f0f0f; font-size: 26px; line-height: normal; font-weight: 700; font-style: normal; } 
-.status-tit__sub::after{ position: absolute; bottom: 0; left: 0; width: 41px; height: 3px; background: linear-gradient(90deg, #8267D1 0%, #4486EA 100%); content: ''; } 
+.status-tit__sub::after{ position: absolute; bottom: 0; left: 0; width: 41px; height: 3px; background: linear-gradient(90deg, #8366d0 0%, #4286ea 100%); content: ''; } 
 .status-tbl{ width: 100%; margin-bottom: 130px; overflow-x: auto; } 
 .status-tbl table{ width: 100%; table-layout:auto; } 
 .status-tbl thead th{ padding: 16px 10px; border-right: 1px solid #DEDEDE; background-color: #F4F5F7; 
@@ -279,7 +287,7 @@
     color: #0f0f0f; font-size: inherit; line-height: normal; font-weight: 500; font-style: normal; text-align: center; white-space: nowrap; } 
 .status-tbl thead th:last-of-type{ border: 0; } 
 .status-tbl tbody th{ padding: 16px 10px; border: 1px solid #D9D9D9; border-left:0; font-size: inherit; font-weight: normal; } 
-.status-tbl tbody td{ padding: 16px 10px; border: 1px solid #D9D9D9; border-right: 0; color: #0F0F23; font-size: inherit; line-height: normal; font-weight: 400; font-style: normal; text-align: right; white-space: nowrap; } 
+.status-tbl tbody td{ padding: 16px 10px; border: 1px solid #D9D9D9; border-right: 0; font-size: inherit; line-height: normal; font-weight: 400; font-style: normal; text-align: right; white-space: nowrap; } 
 .status-tbl tbody .up{ color: #F3222F; } 
 .status-tbl tbody .down{ color: #2C2CF9; } 
 .status-analytics{ display: flex; justify-content: space-between; margin-bottom: 130px; } 
@@ -336,6 +344,7 @@
     
     .searchOptBox .searchOpt>ul>li.typeHalf3 .optGrp+.optGrp { margin-left:0;}
     .searchOptBox .searchOpt>ul>li.typeHalf3 .optSetDate .inp_t { width:135px;}
+    .searchOptBox .optSetDate .picker_txt,
     .searchOptBox .searchOpt>ul>li.typeHalf3 .optSetDate .picker_txt { width:20px;padding-left:8px;line-height:30px;font-size:14px;text-align:center;}
     
     .searchOptBox .searchOpt>ul>li.typeHalf4 .optGrp+.optGrp { margin-left:0;}

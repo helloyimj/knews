@@ -4,7 +4,7 @@
  * - 기존 기능/이벤트 삭제 없이 전부 유지
  * - 오타 수정 완료
  * - 역할별 init 함수로 구조화 (React 마이그레이션 시 useEffect 단위 대응 목적)
- * - 공통 영역에서 사용되는 레이아웃 DOM
+ * - 공통 영역에서 사용되는 레이아웃 DOM 
  * - 공통 영역에서만 사용되는 init 함수는 layout_common.js에 정의
  * ============================================================ */
 
@@ -17,37 +17,37 @@
  * - 기존 `layout.js`와 HTML 내부 인라인 스크립트를 하나로 통합한 파일입니다.
  * - 기존 기능 및 이벤트 핸들러의 누락 없이 100% 온전하게 보존하였습니다.
  * - 발견된 오타 및 잠재적 오류를 수정하여 안정성을 확보했습니다.
- *
+ * 
  * [아키텍처 및 구조 특징]
  * - 역할별 `init` 함수 패턴으로 구조화하여 코드의 응집도와 가독성을 높였습니다.
- * - 추후 React 등 모던 프론트엔드로 마이그레이션할 때, 컴포넌트별
+ * - 추후 React 등 모던 프론트엔드로 마이그레이션할 때, 컴포넌트별 
  *   `useEffect` 단위로 쉽게 쪼개어 대응할 수 있도록 모듈식으로 설계되었습니다.
- *
+ * 
  * [사용 범위]
  * - 전역 공통 영역(Header, Footer, GNB 등)에서 공통으로 사용되는 레이아웃 DOM 제어
  * - 공통 영역 전용 초기화 함수들을 본 파일 내에서 정의 및 관리
- *
+ * 
  * [기타]
  * - 기존 `layout.js`와 HTML 내부 인라인 스크립트의 기능을 모두 포함하고 있으므로,
  *  중복 로딩을 방지하기 위해 기존 파일들은 제거하고 본 파일만 로드하도록 권장합니다.
- *
+ *    
  * - 경로오류를 방지하기 위해, 임시로 루트 설정을 URL 상에서 `https://dream.kotra.or.kr`로 고정하였습니다.
  * ============================================================================
  */
 
 /* ============================================================
- * 추가
+ * 추가 
  * layout.js + inline Script 통합본
  * - snb_board(SNS 보드) 하단 snb 는 시장뉴스에서 pnb 로 바뀐 것으로 보이며, snb 관련 마크업이 없을 수 있음
- * -
- * -
- * -
- * -
- * -
- * -
- * -
+ * - 
+ * - 
+ * - 
+ * - 
+ * - 
+ * - 
+ * - 
  * ============================================================ */
-//
+// 
 
 $(document).ready(function () {
   // 1. DOM 삽입 (헤더 / 사이트맵 / pnb / 푸터 / top버튼)
@@ -64,7 +64,7 @@ $(document).ready(function () {
 
   // 2-1. MENU_ID / gnb on 기준으로 현재 메뉴 표시 (breadcrumb.js)
   if (typeof window.applyGnbCurrentByMenuId === "function") {
-    applyGnbCurrentByMenuId();
+  applyGnbCurrentByMenuId();
   }
 
   // 3. 상단 공지 슬라이더 (inline Script)
@@ -140,23 +140,34 @@ $(document).ready(function () {
  * 1. DOM 주입 (inline Script)
  * ============================================================ */
 function initCommonLayout() {
-  // 스킵 메뉴 (통합검색 결과 페이지는 제외)
-  var skipMenuHtml = $("body").hasClass("search_result")
-    ? ""
-    : `<div id="skip_menu">
+  // 스킵 메뉴 (통합검색 결과 페이지는 제외, typeSub/typeMain 공통)
+  if (!$("body").hasClass("search_result")) {
+    var skipLinksHtml = `
       <a href="#contents">본문 바로가기</a>
       <a href="#header">주메뉴 바로가기</a>
       <a href="#footer">푸터 바로가기</a>
-    </div>`;
+    `;
+    var $skipMenu = $("#skip_menu");
+    if ($skipMenu.length) {
+      if (!$skipMenu.find("a").length) {
+        $skipMenu.html(skipLinksHtml);
+      }
+    } else {
+      $("body").prepend(`<div id="skip_menu">${skipLinksHtml}</div>`);
+    }
+  }
 
-  $("body.typeSub").prepend(`
-    ${skipMenuHtml}
-    <div id="dim"></div>
-    <div id="gnb_dim"></div>
-
-        `);
-
-  // 최상단 masthead
+  var $bodyTarget = $("body.typeSub, body.typeMain");
+  if ($bodyTarget.length) {
+    if (!$("#gnb_dim").length) {
+      $bodyTarget.prepend(`<div id="gnb_dim"></div>`);
+    }
+    if (!$("#dim").length) {
+      $bodyTarget.prepend(`<div id="dim"></div>`);
+    }
+  }
+        
+    // 최상단 masthead
   $("#masthead_kotra").html(`
           <!-- masthead -->
           <div class="masthead_kotra">
@@ -442,11 +453,11 @@ function initCommonLayout() {
                     <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=1340" data-sub="Y" target="_self">고객문의</a>
 
-                    <ul class="menuS">
+              <ul class="menuS">
                       <li style="display: none">
                         <a href="/kotranews/cms/com/index.do?MENU_ID=640" data-sub="Y" target="_self">고객문의</a>
                       </li>
-                    </ul>
+              </ul>
             </li>
             <li class="child">
                       <a href="/kotranews/cms/com/index.do?MENU_ID=680" data-sub="Y" target="_self">사이트이용</a>
@@ -470,6 +481,7 @@ function initCommonLayout() {
                         </li>
                 <li>
                           <a href="/kotranews/cms/com/index.do?MENU_ID=1400" data-sub="Y" target="_self">개인정보처리방침</a>
+                          <!--
                           <ul class="menuSS">
                             <li>
                               <a href="/kotranews/cms/com/index.do?MENU_ID=1430" target="_self">개인정보처리방침</a>
@@ -480,7 +492,8 @@ function initCommonLayout() {
                             <li style="display: none">
                               <a href="/kotranews/cms/com/index.do?MENU_ID=1410" target="_self">개인정보처리방침(2021.07.07)</a>
                             </li>
-                  </ul>
+                          </ul>
+                          -->
                 </li>
                         <li style="display: none">
                           <a href="/kotranews/cms/com/index.do?MENU_ID=1030" data-sub="Y" target="_self">공공데이터개방</a>
@@ -1247,8 +1260,8 @@ function initCommonLayout() {
                     <li>
                       <a href="#mGnb_anchor6" class="gnb_main_trigger" data-sub="Y" target="_self">해외투자</a>
                     </li>
-                </ul>
-              </div>
+          </ul>
+        </div>
                 <div class="submenu_wrap">
                   <div class="gnb_sub_list" id="mGnb_anchor1">
                     <a class="sub_title" href="/kotranews/cms/com/index.do?MENU_ID=70" data-sub="N" target="_self">전체</a>
@@ -1335,7 +1348,7 @@ function initCommonLayout() {
           </div>
         </div>
         <!-- //메인메뉴 : mobile -->
-      </header>
+  </header>
       <!-- //header -->
   `);
   }
@@ -1363,7 +1376,7 @@ function initCommonLayout() {
         </ul>
         <div class="map_nav">
           <ul id="sitemap">
-            <li class="child">7
+            <li class="child">
               <h3 class="txtHidden">뉴스</h3>
               <ul class="menuM menuStep">
                 <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=70" data-sub="N" target="_self">전체</a></li>
@@ -1496,11 +1509,13 @@ function initCommonLayout() {
                     <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1010" data-sub="Y" target="_self">저작권정책</a></li>
                     <li>
                       <a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1400" data-sub="Y" target="_self">개인정보처리방침</a>
+                      <!--
                       <ul class="menuSS">
                         <li><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1430" target="_self">개인정보처리방침</a></li>
                         <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1020" target="_self">개인정보처리방침(2022.05.16)</a></li>
                         <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1410" target="_self">개인정보처리방침(2021.07.07)</a></li>
                       </ul>
+                      -->
                     </li>
                     <li style="display: none"><a href="https://dream.kotra.or.kr/kotranews/cms/com/index.do?MENU_ID=1030" data-sub="Y" target="_self">공공데이터개방</a></li>
                   </ul>
@@ -1739,17 +1754,17 @@ function closeLogoutPop() {
 }
 
 /************************************************************************
- * 함수명 : fn_logout
- * 설 명 :  로그아웃
- ************************************************************************/
+* 함수명 : fn_logout
+* 설 명 :  로그아웃
+************************************************************************/
 function fn_logout() {
   location.href = "https://dream.kotra.or.kr/kotranews/action/actionLogout.do";
 }
 
 /************************************************************************
- * 함수명 : fn_enterkey
- * 설 명 :  엔터키 클릭 이벤트 호출
- ************************************************************************/
+* 함수명 : fn_enterkey
+* 설 명 :  엔터키 클릭 이벤트 호출
+************************************************************************/
 function fn_enterkey() {
   if (window.event.keyCode == 13) {
     $(".btn_search").trigger("click");
@@ -1948,7 +1963,7 @@ function initSnsShare() {
   } catch (e) {}
 
   var title2 = $(document).attr("title");
-  var newsImageUrl = "http://dream.kotra.or.kr/type/news/img/layout/logo_navi.png";
+  var newsImageUrl = "http://dream.kotra.or.kr/img/layout/logo_navi.png";
 
   try {
     Kakao.Link.createDefaultButton({
@@ -2402,7 +2417,7 @@ function initMastheadFamilyPopup() {
       e.preventDefault();
       if (isOpen()) {
         closeFamilyPopup();
-      } else {
+    } else {
         openFamilyPopup();
       }
     });
@@ -2445,7 +2460,7 @@ function initMastheadFamilyPopup() {
         e.preventDefault();
         if (e.shiftKey) {
           $last.focus();
-        } else {
+    } else {
           $first.focus(); /* DOM 상 첫 포커스 = .btn_close */
         }
         return;
@@ -2524,7 +2539,7 @@ function initMastheadSitemapBox() {
       if (on) {
         this.setAttribute("inert", "");
         this.setAttribute("aria-hidden", "true");
-      } else {
+    } else {
         this.removeAttribute("inert");
         this.removeAttribute("aria-hidden");
       }
@@ -2574,7 +2589,7 @@ function initMastheadSitemapBox() {
       e.preventDefault();
       if (isOpen()) {
         closeSitemapBox();
-      } else {
+    } else {
         openSitemapBox();
       }
     });
@@ -2688,7 +2703,7 @@ function initMastheadSitemapBox() {
         e.preventDefault();
         $first.focus();
       }
-    });
+  });
 
   window.sitemapClose = function sitemapClose() {
     if (isOpen()) {
@@ -2946,8 +2961,8 @@ function initAccessibility() {
   });
 
   /*
-   *GBN 하위 메뉴중 display:none 을 제외한 마지막 객체 제어
-   */
+  *GBN 하위 메뉴중 display:none 을 제외한 마지막 객체 제어
+  */
   //Show, hide 상태 검증 변수 브라우저별 display:none 띄워쓰기 달라서 경우의 수에 따라 검증 범위 확장
   var TargetState = "[style*='display:none'], [style*='display: none'], [style*='display :none'], [style*='display : none']";
 
@@ -2971,7 +2986,7 @@ function initAccessibility() {
     .not(TargetState)
     .last()
     .on("focusout", function (e) {
-      if (!$(this).hasClass("child")) {
+    if (!$(this).hasClass("child")) {
         $(this).trigger("mouseleave");
       }
     });
@@ -3075,10 +3090,10 @@ function initMobileAccessibility() {
             $("header .gnb_util .btn_mypage").trigger("focus");
           } else if ($("header .gnb_util .btn_search").length) {
             $("header .gnb_util .btn_search").trigger("focus");
-          } else {
+            } else {
             $logo.trigger("focus");
-          }
-        } else {
+            }
+          } else {
           var $next = $("#container").find("a:visible, button:visible").first();
           if ($next.length) $next.trigger("focus");
         }
@@ -3104,7 +3119,7 @@ function initMobileAccessibility() {
         $("#pageTab .slick-slide a").attr("tabindex", "0");
         $("#contTab_line .slick-slide").attr("aria-hidden", "false");
         $("#contTab_line .slick-slide a").attr("tabindex", "0");
-      } else {
+    } else {
         unbindHeaderTab();
         // 뉴스 GNB는 MQ에 맡기고 인라인 display만 제거 / 구헤더만 show
         $("#header nav.news_main_menu, .header_news nav.news_main_menu").css("display", "");
@@ -3112,8 +3127,8 @@ function initMobileAccessibility() {
       }
       if (typeof window.syncHeaderFocusScope === "function") {
         window.syncHeaderFocusScope();
-      }
-    });
+    }
+  });
 }
 /* ============================================================
  * 22. As-is 탑배너 팝업 (layout.js)

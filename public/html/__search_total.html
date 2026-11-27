@@ -11,7 +11,7 @@
   <meta property="og:title" content="페이지 제목 - KOTRA 해외시장뉴스|해외경제정보드림" />
   <meta property="og:description" content="페이지 제목  정보제공합니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+  <meta property="og:image" content="../img/layout/logo_navi.png" />
     <link rel="shortcut icon" href="../img/common/favicon_news.ico" />
 
     <link rel="stylesheet" type="text/css" href="../css/total.css" />
@@ -77,7 +77,9 @@
     <div class="header_container">
       <div class="inner">
         <h1 class="logo">
-          <a href="javascript:void(0);" target="_self" aria-label="해외시장뉴스 메인(페이지 이동)"></a>
+          <a href="/kotranews/index.do" target="_self" aria-label="해외시장뉴스 메인">
+            <span class="sr_only">해외시장뉴스 메인</span>
+          </a>
         </h1>
         <button type="button" class="btn_close" aria-label="통합검색 닫기"></button>
       </div>
@@ -127,7 +129,7 @@
                 <li><a href="javascript:void(0);" target="_self"><span>4</span>코로나19</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>5</span>원자재</a></li>
               </ul>
-              <ul class="extra_keyword">
+              <ul class="extra_keyword" id="extraRelatedKeyword">
                 <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
@@ -147,7 +149,7 @@
                 <li><a href="javascript:void(0);" target="_self"><span>4</span>베트남</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>5</span>2026 일본</a></li>
               </ul>
-              <ul class="extra_keyword">
+              <ul class="extra_keyword" id="extraPopularKeyword">
                 <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
@@ -167,7 +169,7 @@
                 <li><a href="javascript:void(0);" target="_self"><span>4</span>미얀마</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>5</span>미국</a></li>
               </ul>
-              <ul class="extra_keyword">
+              <ul class="extra_keyword" id="extraWeekKeyword">
                 <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
@@ -187,7 +189,7 @@
                 <li><a href="javascript:void(0);" target="_self"><span>4</span>미국 라면</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>5</span>멕시코</a></li>
               </ul>
-              <ul class="extra_keyword">
+              <ul class="extra_keyword" id="extraMonthKeyword">
                 <li><a href="javascript:void(0);" target="_self"><span>6</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>7</span>원자재</a></li>
                 <li><a href="javascript:void(0);" target="_self"><span>8</span>원자재</a></li>
@@ -199,7 +201,7 @@
         </div>
         <div class="btn_wrap wrap02">
           <button type="button" class="btnC btn_gray" onclick="" data-pop-open="pop_kockDream">인기검색어 통계</button>
-          <button type="button" class="btnC btn_gray grade_more" aria-expanded="false">순위 더보기</button>
+          <button type="button" class="btnC btn_gray grade_more" aria-expanded="false" aria-controls="extraRelatedKeyword extraPopularKeyword extraWeekKeyword extraMonthKeyword">순위 더보기</button>
         </div>
         <!-- 국가정보 -->
         <div class="nation">
@@ -561,6 +563,7 @@
 
               </ul>
 
+              <p class="filter_status sr-only" role="status"></p>
               <div class="btn_wrap">
                 <button type="reset" class="btn_reset">초기화</button>
                 <button type="submit" class="btn_apply">적용하기</button>
@@ -1411,7 +1414,7 @@
 									<div class="favorite_slide_wrap" id="favoriteKeywordsArea">
                     <div class="favoriteSliderTabD">
                       <button type="button" class="swiper-button-prev favorite-slider-arrow" aria-label="이전 슬라이드">이전 슬라이드</button>
-                      <div id="favoriteSliderTabD" class="swiper favoriteSlider" aria-roledescription="carousel" aria-label="일간 인기검색어 통계">
+                      <div id="favoriteSliderTabD" class="swiper favoriteSlider" role="region" aria-roledescription="carousel" aria-label="일간 인기검색어 통계">
                         <div class="swiper-wrapper favorite_list_slider">
                           <div class="favorite_list_box swiper-slide">
                             <div class="top_date_line">
@@ -1986,7 +1989,7 @@
                     </div>
                     <div class="favoriteSliderTabW">
                       <button type="button" class="swiper-button-prev favorite-slider-arrow" aria-label="이전 슬라이드">이전 슬라이드</button>
-                      <div id="favoriteSliderTabW" class="swiper favoriteSlider" aria-roledescription="carousel" aria-label="주간 인기검색어 통계">
+                      <div id="favoriteSliderTabW" class="swiper favoriteSlider" role="region" aria-roledescription="carousel" aria-label="주간 인기검색어 통계">
                         <div class="swiper-wrapper favorite_list_slider mySwiper">
                           <div class="favorite_list_box swiper-slide">
                             <div class="top_date_line">
@@ -2573,7 +2576,7 @@
                     </div>
                     <div class="favoriteSliderTabM">
                       <button type="button" class="swiper-button-prev favorite-slider-arrow" aria-label="이전 슬라이드">이전 슬라이드</button>
-                      <div id="favoriteSliderTabM" class="swiper favoriteSlider" aria-roledescription="carousel" aria-label="월간 인기검색어 통계">
+                      <div id="favoriteSliderTabM" class="swiper favoriteSlider" role="region" aria-roledescription="carousel" aria-label="월간 인기검색어 통계">
                         <div class="swiper-wrapper favorite_list_slider">
                           <div class="favorite_list_box swiper-slide">
                             <div class="top_date_line">
@@ -3278,6 +3281,7 @@
 
           </ul>
         </div>
+        <p class="filter_status sr-only" role="status"></p>
         <div class="btn_wrap">
           <button type="reset" class="btn_reset">초기화</button>
           <button type="submit" class="btn_apply">적용하기</button>

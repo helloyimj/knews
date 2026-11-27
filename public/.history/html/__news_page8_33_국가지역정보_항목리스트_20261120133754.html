@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>국가지역정보 - KOTRA 해외시장뉴스|해외경제정보드림</title>
+	<meta property="keywords" content="코트라 해외시장뉴스, KOTRA 해외시장뉴스, 코트라, KOTRA, 국가지역정보" />
+	<meta name="description" content="국가지역정보 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:title" content="국가지역정보 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:description" content="국가지역정보 - KOTRA 해외시장뉴스|해외경제정보드림" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://dream.kotra.or.kr/type/news/img/layout/logo_navi.png" />
+	<link rel="shortcut icon" href="../img/common/favicon_news.ico" />
+
+	<link rel="stylesheet" type="text/css" href="../css/total.css" />
+
+	<script src="../js/lib/jquery-3.5.1.min.js"></script>
+
+	<!-- slider / scroll -->
+	<link rel="stylesheet" type="text/css" href="../js/lib/slick/slick.css" />
+	<script src="../js/lib/slick/slick.min.js"></script>
+	<script src="../js/lib/slick/slick.acc.js"></script>
+	<script src="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/mCustomScrollbar/jquery.mCustomScrollbar.css" />
+
+	<!-- datepicker + UI 위젯 -->
+	<script src="../js/lib/datepicker_master/datepicker.js"></script>
+	<link rel="stylesheet" type="text/css" href="../js/lib/datepicker_master/datepicker.css" />
+	<script src="../js/lib/jquery-ui.min.js"></script>
+	<link rel="stylesheet" href="../js/lib/jquery-ui.css" />
+	<link rel="stylesheet" href="../js/lib/jquery-ui.theme.css" />
+
+	<!-- board UI / form / ajax / tmpl -->
+	<script src="../js/lib/board.js"></script>
+	<script src="../js/lib/jquery.form.js"></script>
+	<script src="../js/lib/comm_fr.js"></script>
+	<script src="../js/lib/util.js"></script>
+	<script src="../js/lib/jquery.tmpl.js"></script>
+
+	<!-- utility -->
+	<script src="../js/lib/clipboard.min.js"></script>
+	<script src="../js/lib/printThis.js"></script>
+	<script src="../js/lib/bluebird.min.js"></script>
+	<script src="../js/lib/jspdf.min.js"></script>
+	<script src="../js/lib/html2canvas.min.js"></script>
+	<script src="../js/cms_file.js"></script>
+
+	<!-- layout -->
+	<script src="../js/layout_common.js"></script>
+	<script src="../js/header_news.js"></script>
+	<script src="../js/breadcrumb.js"></script>
+
+	<!-- SNS / logger -->
+	<script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+	<script src="../js/logger.js"></script>
+	<!-- page board -->
+	<script src="../js/board_list.js"></script>
+	<script src="../js/board_nation_list.js"></script>
+</head>
+
+<body class="typeSub">
+	<!-- 스킵 메뉴 -->
+	<div id="skip_menu"></div>
+
+	<form id="searchForm" action="https://dream.kotra.or.kr/kotranews/search.do" method="post">
+		<input type="hidden" name="searchTxt" />
+		<input type="hidden" name="tDiv" value="ALL" />
+		<input type="hidden" name="pRetUrl" />
+	</form>
+	<!-- 헤더 -->
+	<div id="dim"></div>
+	<div id="gnb_dim"></div>
+	<div id="masthead_kotra"></div>
+	<div id="header"></div>
+	<!-- 사이트맵 -->
+	<!-- <section class="sitemapBox"></section> -->
+
+	<!-- container -->
+	<div id="container">
+		<div id="snb_board"></div>
+		<main id="contents">
+			<!-- 브레드크럼, 페이지 SNS 공유 -->
+			<div id="pnb"></div>
+			<article>
+				<h3 class="sr-only">국가개황</h3>
+				<form id="sendForm" method="post">
+					<div class="searchOptBox on">
+						<input type="hidden" name="pageNo" id="pageNo" value="">
+						<input type="hidden" name="pagePerCnt" value="10">
+						<input type="hidden" name="SITE_NO" value="3">
+						<input type="hidden" name="MENU_ID" id="MENU_ID" value="220">
+						<input type="hidden" name="CONTENTS_NO" value="1">
+						<input type="hidden" name="pUntyCnttCd">
+						<input type="hidden" name="pUnNatCd">
+						<input type="hidden" name="uperCd">
+						<input type="hidden" name="ctgySn">
+						<input type="hidden" name="lowerCtgySn">
+						<input type="hidden" name="chkNatSn" value="300">
+						<div class="searchOpt_wrap">
+							<div class="boxBtn">
+								<button type="button" class="btn_optBoxOpen"><span>검색조건 열기</span></button>
+							</div>
+							<div class="searchOpt">
+								<ul>
+									<li>
+										<div class="optGrp T2">
+											<strong class="sort">대륙</strong>
+											<div class="opt">
+												<ul class="radioNcheck" id="regnArea">
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn01" value="01" />
+															<label for="regn01">아시아</label>
+														</span>
+													</li>
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn02" value="02" />
+															<label for="regn02">중동</label>
+														</span>
+													</li>
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn03" value="03" checked="checked" />
+															<label for="regn03">유럽</label>
+														</span>
+													</li>
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn04" value="04" />
+															<label for="regn04">북미</label>
+														</span>
+													</li>
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn05" value="05" />
+															<label for="regn05">중남미</label>
+														</span>
+													</li>
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn06" value="06" />
+															<label for="regn06">아프리카</label>
+														</span>
+													</li>
+													<li>
+														<span class="inp_r">
+															<input type="radio" name="pRegnCd" id="regn07" value="07" />
+															<label for="regn07">대양주</label>
+														</span>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</li>
+								<li class="L20 natArea" style="display: block;">
+									<div class="optGrp T4">
+										<strong class="sort">국가/지역</strong>
+										<div class="opt">
+											<ul class="radioNcheck" id="natArea">
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat300" value="300" checked="checked"><label for="nat300">그리스</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat528" value="528"><label for="nat528">네덜란드</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat208" value="208"><label for="nat208">덴마크</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat276" value="276"><label for="nat276">독일</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat643" value="643"><label for="nat643">러시아연방</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat642" value="642"><label for="nat642">루마니아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat499" value="499"><label for="nat499">몬테네그로</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat56" value="56"><label for="nat56">벨기에</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat112" value="112"><label for="nat112">벨라루스</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat100" value="100"><label for="nat100">불가리아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat688" value="688"><label for="nat688">세르비아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat752" value="752"><label for="nat752">스웨덴</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat757" value="757"><label for="nat757">스위스</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat724" value="724"><label for="nat724">스페인</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat703" value="703"><label for="nat703">슬로바키아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat826" value="826"><label for="nat826">영국</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat40" value="40"><label for="nat40">오스트리아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat804" value="804"><label for="nat804">우크라이나</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat381" value="381"><label for="nat381">이탈리아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat268" value="268"><label for="nat268">조지아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat203" value="203"><label for="nat203">체코</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat191" value="191"><label for="nat191">크로아티아</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat792" value="792"><label for="nat792">튀르키예</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat620" value="620"><label for="nat620">포르투갈</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat616" value="616"><label for="nat616">폴란드</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat251" value="251"><label for="nat251">프랑스</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat246" value="246"><label for="nat246">핀란드</label></span></li>
+												<li><span class="inp_r"><input type="radio" name="pNatCd" id="nat348" value="348"><label for="nat348">헝가리</label></span></li>
+											</ul>
+										</div>
+									</div>
+								</li>
+							</ul>
+	<div class="btn">
+		<a href="javascript:void(0)" target="_self" class="btnC" onclick="fn_searchReset();"><span>조건 초기화</span></a>
+		<a href="javascript:void(0)" target="_self" class="btnC Navy btn_search" onclick="fn_iemList();"><span>검색</span></a>
+	</div>
+	</div>
+	<div class="boxBtn">
+		<button type="button" class="btn_optBoxClose"><span>검색조건 닫기</span></button>
+	</div>
+	</div>
+	</div>
+	<div class="nation_areainfo border_vCustom_contBottom">
+		<div class="view_country_overview">
+			<div class="list_Item">
+				<div class="country on"><p class="nation"><b>그리스(Hellenic Republic)</b></p>
+				</div>
+				<div class="info_list" style="display:block">
+					<div class="flag"><img src="/ajaxa/fileCpnt/fileView.do?gbn=c01&amp;natSn=144" alt="그리스(Hellenic Republic) 국기"></div>
+					<dl><dt>인구</dt>
+						<dd>10,366,586 명 [자료원 : Eurostat, 2026년 기준]</dd>
+						<dt>면적</dt>
+						<dd>131,694㎢  [자료원 : Eurostat, 2026년 기준]</dd>
+						<dt>수도</dt>
+						<dd>아테네(Athens)</dd>
+						<dt>언어</dt>
+						<dd>그리스어</dd>
+						<dt>화폐</dt>
+						<dd>유로(EUR) </dd>
+					</dl>
+				</div>
+			</div>
+		</div>
+		<div class="lineTop_tbArea typeAreaInfoList">
+			<table class="lineTop_tbL2">
+				<caption><p>국가정보 항목 표</p>
+				</caption>
+				<colgroup>
+					<col style="width:18%">
+					<col style="width:22%">
+					<col>
+				</colgroup>
+				<tbody id="tbody">
+					<tr data-idno="404">
+						<th scope="row" class="subLv1" data-idno="1_404" rowspan="5">
+							<span class="inp_c"><input type="checkbox" name="iemChk" id="subject_1" value="403"><label for="subject_1">일반</label></span>
+						</th>
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_404" value="404"><label for="subject2_404"><span class="txtHidden">개요</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(1, 404)">개요</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,404,501)">개황</a>
+						</td>
+					</tr>
+					<tr data-idno="405">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_405" value="405"><label for="subject2_405"><span class="txtHidden">한국과의 관계</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(1, 405)">한국과의 관계</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,405,503)">한국과의 국교 수립 및 교민수</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,405,504)">최근 양국간 현안이슈</a>
+						</td>
+					</tr>
+					<tr data-idno="406">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_406" value="406"><label for="subject2_406"><span class="txtHidden">경제현황</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(1, 406)">경제현황</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,406,505)">주요 경제지표</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,406,506)">경제동향</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,406,507)">경제전망</a>
+						</td>
+					</tr>
+					<tr data-idno="486">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_486" value="486"><label for="subject2_486"><span class="txtHidden">정치</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(1, 486)">정치</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,486,565)">정치체계</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,486,566)">최신동향</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,486,567)">대외관계 및 사회적 특징</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,486,568)">정책ㆍ법령</a>
+						</td>
+					</tr>
+					<tr data-idno="487">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_487" value="487"><label for="subject2_487"><span class="txtHidden">주요산업</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(1, 487)">주요산업</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,487,569)">개요</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(1,487,570)">주요 산업별 현황</a>
+						</td>
+					</tr>
+					<tr data-idno="408">
+						<th scope="row" class="subLv1" data-idno="2_408" rowspan="6">
+							<span class="inp_c"><input type="checkbox" name="iemChk" id="subject_2" value="407"><label for="subject_2">무역</label></span>
+						</th>
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_408" value="408"><label for="subject2_408"><span class="txtHidden">수출입</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(2, 408)">수출입</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,408,508)">국가별수출입</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,408,509)">품목별수출입</a>
+						</td>
+					</tr>
+					<tr data-idno="409">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_409" value="409"><label for="subject2_409"><span class="txtHidden">한국과의 수출입</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(2, 409)">한국과의 수출입</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,409,571)">개요 및 동향</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,409,510)">한국의 對주재국 교역 현황</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,409,511)">한국의 주요 수출입 품목</a>
+						</td>
+					</tr>
+					<tr data-idno="489">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_489" value="489"><label for="subject2_489"><span class="txtHidden">수출 유망항목</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(2, 489)">수출 유망항목</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,489,577)">수출 유망품목(상품)</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,489,578)">수출 유망품목(서비스)</a>
+						</td>
+					</tr>
+					<tr data-idno="410">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_410" value="410"><label for="subject2_410"><span class="txtHidden">무역협정</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(2, 410)">무역협정</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,410,512)">무역협정 체결현황</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,410,513)">논의 중 협정</a>
+						</td>
+					</tr>
+					<tr data-idno="411">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_411" value="411"><label for="subject2_411"><span class="txtHidden">수입규제 및 관세</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(2, 411)">수입규제 및 관세</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,411,514)">대한 수입 규제 현황</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,411,515)">비관세장벽</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,411,516)">관세제도</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="window.open('/dream/cms/com/index.do?MENU_ID=4030&amp;pRegnCd=03&amp;pNatCd=300')">품목별 인증정보</a>
+						</td>
+					</tr>
+					<tr data-idno="412">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_412" value="412"><label for="subject2_412"><span class="txtHidden">통관ㆍ물류</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(2, 412)">통관ㆍ물류</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,412,517)">물류정보</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,412,518)">통관제도</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(2,412,519)">주요 포워딩업체 및 통관업체</a>
+						</td>
+					</tr>
+					<tr data-idno="414">
+						<th scope="row" class="subLv1" data-idno="3_414" rowspan="9">
+							<span class="inp_c"><input type="checkbox" name="iemChk" id="subject_3" value="413"><label for="subject_3">투자</label></span>
+						</th>
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_414" value="414"><label for="subject2_414"><span class="txtHidden">투자환경</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 414)">투자환경</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,414,520)">투자유치제도</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,414,521)">투자입지여건</a>
+						</td>
+					</tr>
+					<tr data-idno="415">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_415" value="415"><label for="subject2_415"><span class="txtHidden">외국인직접투자</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 415)">외국인직접투자</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,415,522)">대내 외국인직접투자 현황</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,415,523)">대외 직접투자 현황</a>
+						</td>
+					</tr>
+					<tr data-idno="416">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_416" value="416"><label for="subject2_416"><span class="txtHidden">한국기업 투자</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 416)">한국기업 투자</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,416,524)">한국기업 투자 통계</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,416,525)">업종별 투자 동향</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,416,526)">한국기업 진출현황</a>
+						</td>
+					</tr>
+					<tr data-idno="417">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_417" value="417"><label for="subject2_417"><span class="txtHidden">투자진출방식</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 417)">투자진출방식</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,417,527)">투자진출형태</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,417,528)">투자진출시 유의사항</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,417,529)">회사유형</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,417,530)"> 회계/법무법인 안내</a>
+						</td>
+					</tr>
+					<tr data-idno="421">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_421" value="421"><label for="subject2_421"><span class="txtHidden">외환</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 421)">외환</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,421,535)">금융ㆍ외환ㆍ자금조달</a>
+						</td>
+					</tr>
+					<tr data-idno="419">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_419" value="419"><label for="subject2_419"><span class="txtHidden">노무</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 419)">노무</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,419,531)">임금 수준</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,419,532)">노무관리</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,419,533)">사회보장세</a>
+						</td>
+					</tr>
+					<tr data-idno="420">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_420" value="420"><label for="subject2_420"><span class="txtHidden">세무</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 420)">세무</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,420,534)">조세제도</a>
+						</td>
+					</tr>
+					<tr data-idno="483">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_483" value="483"><label for="subject2_483"><span class="txtHidden">지식재산권</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 483)">지식재산권</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,483,562)">지식재산권</a>
+						</td>
+					</tr>
+					<tr data-idno="418">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_418" value="418"><label for="subject2_418"><span class="txtHidden">청산 및 철수</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(3, 418)">청산 및 철수</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(3,418,563)">청산 및 철수</a>
+						</td>
+					</tr>
+					<tr data-idno="423">
+						<th scope="row" class="subLv1" data-idno="4_423" rowspan="11">
+							<span class="inp_c"><input type="checkbox" name="iemChk" id="subject_4" value="422"><label for="subject_4">참고정보</label></span>
+						</th>
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_423" value="423"><label for="subject2_423"><span class="txtHidden">시장특성</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 423)">시장특성</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,423,573)">시장 특성</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,423,536)">소비자 특성</a>
+						</td>
+					</tr>
+					<tr data-idno="424">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_424" value="424"><label for="subject2_424"><span class="txtHidden">비즈니스 에티켓</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 424)">비즈니스 에티켓</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,424,537)">상거래 유의사항</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,424,538)">상담 유의사항</a>
+						</td>
+					</tr>
+					<tr data-idno="490">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_490" value="490"><label for="subject2_490"><span class="txtHidden">주요 전자 상거래 플랫폼</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 490)">주요 전자 상거래 플랫폼</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,490,579)">주요 전자 상거래 플랫폼</a>
+						</td>
+					</tr>
+					<tr data-idno="425">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_425" value="425"><label for="subject2_425"><span class="txtHidden">현지 진출 성공사례</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 425)">현지 진출 성공사례</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,425,539)">성공사례</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,425,574)">실패사례</a>
+						</td>
+					</tr>
+					<tr data-idno="426">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_426" value="426"><label for="subject2_426"><span class="txtHidden">출입국 안내</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 426)">출입국 안내</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,426,540)">비자</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,426,541)">휴대품 통관</a>
+						</td>
+					</tr>
+					<tr data-idno="427">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_427" value="427"><label for="subject2_427"><span class="txtHidden">유관기관</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 427)">유관기관</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,427,542)">대사관 및 한국기관</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,427,543)">현지정부 및 언론기관</a>
+						</td>
+					</tr>
+					<tr data-idno="428">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_428" value="428"><label for="subject2_428"><span class="txtHidden">물가정보</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 428)">물가정보</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,428,544)">물가정보표</a>
+						</td>
+					</tr>
+					<tr data-idno="429">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_429" value="429"><label for="subject2_429"><span class="txtHidden">출장정보</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 429)">출장정보</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,545)">환전</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,546)">교통</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,547)">통신</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,548)">주요명소</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,549)">식당</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,550)">호텔</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,429,551)">치안</a>
+						</td>
+					</tr>
+					<tr data-idno="430">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_430" value="430"><label for="subject2_430"><span class="txtHidden">생활정보</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 430)">생활정보</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,552)">주택</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,553)">차량 구입 및 운전면허</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,554)">은행 계좌 개설</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,555)">교육</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,556)">병원</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,557)">쇼핑 및 여가생활</a>&nbsp;<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,430,558)">현지공휴일</a>
+						</td>
+					</tr>
+					<tr data-idno="431">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_431" value="431"><label for="subject2_431"><span class="txtHidden">KOTRA 무역관 안내</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 431)">KOTRA 무역관 안내</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,431,560)">무역관 위치</a>
+						</td>
+					</tr>
+					<tr data-idno="488">
+						<td class="txtL subLv2">
+							<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_488" value="488"><label for="subject2_488"><span class="txtHidden">전시회 정보</span></label></span>
+							<a href="javascript:void(0)" target="_self" onclick="fn_view(4, 488)">전시회 정보</a>
+						</td>
+						<td class="txtL subLv3">
+							<a href="javascript:void(0)" target="_self" onclick="fn_viewCtgy(4,488,575)">전시회 정보</a>
+						</td>
+					</tr>
+				</tbody>
+				<script id="noListTemplate" type="text/x-jquery-tmpl">
+					<tr class="typeNoArticle">
+            			<td colspan="3">
+							<p class="no_article">등록된 항목이 없습니다.</p>
+						</td>
+               		</tr>
+           		</script>
+				<script id="listTemplate" type="text/x-jquery-tmpl">
+					<tr data-idno="{%= CMMN_CTGRY_SN %}">
+						<th scope="row" class="subLv1" data-idno="{%= SORT_SN %}_{%= CMMN_CTGRY_SN %}">
+                       		<span class="inp_c"><input type="checkbox" name="iemChk" id="subject_{%= SORT_SN %}" value="{%= CMMN_UPPER_SN %}"><label for="subject_{%= SORT_SN %}">{%= CMMN_UPPER_NAME %}</label></span>
+						</th>
+						<td class="txtL subLv2">
+                       		<span class="inp_c only"><input type="checkbox" name="iemChk" id="subject2_{%= CMMN_CTGRY_SN %}" value="{%= CMMN_CTGRY_SN %}"><label for="subject2_{%= CMMN_CTGRY_SN %}"><span class="txtHidden">{%= CMMN_CTGRY_NAME %}</span></label></span>
+                           	<a href="javascript:void(0)" target="_self" onclick="fn_view({%= SORT_SN %}, {%= CMMN_CTGRY_SN %})">{%= CMMN_CTGRY_NAME %}</a>
+							{{if isWithin5Days(IEM_OPN_UPDT_DT)}}
+								<span class="iUpdate">update</span>
+							{{/if}}
+                       	</td>
+						<td class="txtL subLv3">
+                    	</td>
+					</tr>
+				</script>
+			</table>
+		</div>
+	</div>
+	<div class="sub_util">
+		<p>※ KOTRA 해외무역관 미소재 국가의 경우 제한적 정보가 제공될 수 있습니다.</p>
+		<div class="btnGrp">
+			<!-- 	    	<div style="display:none"> -->
+			<a href="javascript:void(0)" target="_self" class="btnI fileDown" onclick="fn_nationPdfDown()"><span>전문 PDF</span><span class="sr-only">파일 다운로드</span></a>
+			<a href="javascript:void(0)" target="_self" class="btnI fileDown" onclick="fn_nationIemPdfDown()"><span>선택 PDF</span><span class="sr-only">파일 다운로드</span></a>
+			<!-- 	    	</div> -->
+			<!-- 			<p style="    font-size: 12px;">서비스 부하로 인해 PDF출력 서비스를 잠시 중단합니다.</p> -->
+		</div>
+	</div>
+	</form>
+
+	</article>
+	</main>
+	</div>
+	<!-- 푸터 -->
+	<div id="footer"></div>
+</body>
+
+</html>

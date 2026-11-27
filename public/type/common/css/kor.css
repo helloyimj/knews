@@ -387,7 +387,7 @@
 /* 국가개황 보드 */
 .areaInfoList {margin-top:30px;border-top:1px solid #000;font-size:0;}
 .lineTop_tbArea.typeAreaInfoList {margin-top:30px;}
-.lineTop_tbArea.typeAreaInfoList tbody .subLv1 {background:#2d4054;color:#fff;}
+.lineTop_tbArea.typeAreaInfoList tbody .subLv1 {background:#212e4e;color:#fff;}
 .lineTop_tbArea.typeAreaInfoList tbody .subLv1 .inp_c>label {color:#fff;font-weight:400;line-height:16px;}
 .lineTop_tbArea.typeAreaInfoList tbody .subLv2 {background:#f4f5f7;}
 .lineTop_tbArea.typeAreaInfoList tbody .subLv2>a {display:inline-block;padding-left:4px;padding-top:5px;vertical-align:top;}

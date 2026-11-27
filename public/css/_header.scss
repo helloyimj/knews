@@ -226,7 +226,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 
 					&.active {
 						font-weight: 700;
-						color: #052b57;
+						color: #212e4e;
 						background-color: #ecf2f6;
 					}
 				}
@@ -254,7 +254,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 		
 		// background-color: #256ef4;
 		background-color: transparent;
-		border-color: #256ef4;
+		border-color: #4286ea;
 		color: #ffffff;
 		display: inline-flex;
 		align-items: center;
@@ -325,7 +325,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 		&.link {
 			background-color: rgba(255, 255, 255, 0);
 			border-color: rgba(0, 0, 0, 0);
-			color: #256ef4;
+			color: #4286ea;
 			display: inline-block;
 			height: auto !important;
 			padding: 0 2px;
@@ -335,7 +335,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 
 			&:not(.icon) {
 				.svg_icon {
-					background-color: #256ef4;
+					background-color: #4286ea;
 				}
 			}
 
@@ -372,11 +372,11 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 
 			&:active, &:focus {
 				background-color: rgba(255, 255, 255, 0);
-				color: #083891;
+				color: #132f75;
 			}
 
 			&:active .svg_icon, &:focus .svg_icon {
-				background-color: #083891;
+				background-color: #132f75;
 			}
 
 			&:visited {
@@ -390,11 +390,11 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 
 			&.pure {
 				&:hover, &:active, &:focus, &:visited {
-					color: #256ef4;
+					color: #4286ea;
 				}
 
 				&:hover .svg_icon, &:active .svg_icon, &:focus .svg_icon, &:visited .svg_icon {
-					background-color: #256ef4;
+					background-color: #4286ea;
 				}
 			}
 
@@ -416,20 +416,20 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 		}
 
 		&:active, &:focus {
-			background-color: #083891;
+			background-color: #132f75;
 		}
 
 		&[disabled], &.disabled {
 			background-color: #cdd1d5;
 			border-color: #b1b8be;
-			color: #6d7882;
+			color: #666666;
 			cursor: default;
 		}
 
 		&[disabled]:hover, &.disabled:hover {
 			background-color: #cdd1d5;
 			border-color: #b1b8be;
-			color: #6d7882;
+			color: #666666;
 		}
 
 		&.icon {
@@ -704,7 +704,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 					left: 50%;
 					width: 0;
 					height: 4px;
-					background-color: #063a74;
+					background-color: #132f75;
 					transition: 0.4s ease-in-out;
 				}
 
@@ -1217,7 +1217,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 								}
 
 								&.selected {
-									color: #052b57;
+									color: #212e4e;
 									font-size: 16px;
 									font-weight: 700;
 									background-color: #ecf2f6;
@@ -1247,7 +1247,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 
 									&.active {
 										background-color: #ecf2f6;
-										color: #052b57;
+										color: #212e4e;
 										font-weight: 700;
 
 										&::after {
@@ -1314,7 +1314,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 									}
 
 									&.selected {
-										color: #052b57;
+										color: #212e4e;
 										font-weight: 700;
 										background-color: #ecf2f6;
 									}
@@ -1396,7 +1396,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 
 										&:hover {
 											font-weight: 700;
-											color: #052b57;
+											color: #212e4e;
 											background-color: #ecf2f6;
 										}
 
@@ -1669,7 +1669,7 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 		&.xlarge { height: 80px; border-radius: 10px; font-size: 24px; font-weight: 700; }
 
 		&:focus {
-			border-color: #256ef4;
+			border-color: #4286ea;
 			border-width: 2px;
 			outline: none;
 			box-shadow: none;
@@ -1681,14 +1681,14 @@ $ico-popup-close-svg: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height
 			color: #666;
 
 			&:focus {
-				border-color: #256ef4;
+				border-color: #4286ea;
 			}
 		}
 
 		&[disabled] {
 			background-color: #cdd1d5;
 			border-color: #b1b8be;
-			color: #6d7882;
+			color: #666666;
 		}
 
 		&::-webkit-input-placeholder {
@@ -2006,10 +2006,10 @@ body.is-gnb-web {
 					margin-left: auto;
 					}
 
-			.logo {
-				width: 184px;
-				height: 48px;
-			}
+			// .logo {
+			// 	width: 184px;
+			// 	height: 48px;
+			// }
 
 			.btn_navi {
 				&.all {

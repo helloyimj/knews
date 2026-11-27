@@ -435,47 +435,34 @@
       window.addEventListener('resize', positionCalendar);
     })();
 
-/* ------------------------------------------------
- * 게시일 '해제' 버튼 (data-source="N")
- *  - 시작일/종료일 값을 모두 지우고, 시작일 입력란으로 포커스를 옮깁니다.
- *  - 이벤트 위임: 버튼이 나중에 다시 그려져도 동작합니다.
- * ------------------------------------------------ */
-$(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
-  e.preventDefault();
+    /* ------------------------------------------------
+     * 게시일 '해제' 버튼 (data-source="N")
+     *  - 시작일/종료일 값을 모두 지웁니다. (포커스는 옮기지 않고 버튼에 유지)
+     *  - 이벤트 위임: 버튼이 나중에 다시 그려져도 동작합니다.
+     * ------------------------------------------------ */
+    $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
+      e.preventDefault();
 
-  const $start = $('#pStartDt');
-  const $end = $('#pEndDt');
-  const $both = $start.add($end);
-  if (!$start.length) return;
+      const $start = $('#pStartDt');
+      const $end = $('#pEndDt');
+      const $both = $start.add($end);
+      if (!$start.length) return;
 
-  // 1) 값 비우기
-  $both.val('');
+      // 1) 값 비우기
+      $both.val('');
 
-  // 2) 달력 내부 상태 초기화 (선택일, 서로 제한해 둔 선택 가능 범위)
-  if (typeof $.fn.datepicker === 'function') {
-    $both.datepicker('setDate', null);
-    $start.datepicker('option', 'maxDate', null);  // 시작일의 "종료일 이전만" 제한 해제
-    $end.datepicker('option', 'minDate', null);    // 종료일의 "시작일 이후만" 제한 해제
-  }
+      // 2) 달력 내부 상태 초기화 (선택일, 서로 제한해 둔 선택 가능 범위)
+      if (typeof $.fn.datepicker === 'function') {
+        $both.datepicker('setDate', null);
+        $start.datepicker('option', 'maxDate', null);  // 시작일의 "종료일 이전만" 제한 해제
+        $end.datepicker('option', 'minDate', null);    // 종료일의 "시작일 이후만" 제한 해제
+      }
 
-  // 값이 바뀐 것을 감지하는 다른 스크립트가 있을 수 있어 change 이벤트 발생
-  $both.trigger('change');
+      // 값이 바뀐 것을 감지하는 다른 스크립트가 있을 수 있어 change 이벤트 발생
+      $both.trigger('change');
 
-  // 3) 시작일 입력란으로 포커스 이동
-  //  - setTimeout: 같은 버튼에 걸린 다른 스크립트가 포커스를 옮겨도 마지막에 덮어쓰기 위함
-  //  - calendarFocusReturn: 입력란에 포커스가 가면 달력이 자동으로 열리므로, 열리지 않게 막는 표시
-  setTimeout(function () {
-    if (!$start.is(':visible') || $start[0].disabled) return;
-
-    $start.data('calendarFocusReturn', true);
-    try {
-      focusVisibly($start[0]);   // 포커스 링 표시 보조 + 테두리 클래스 부여
-    } finally {
-      $start.removeData('calendarFocusReturn');
-    }
-  }, 0);
-});
-
+      // 포커스는 옮기지 않고 눌렀던 '해제' 버튼에 그대로 둡니다.
+    });
 
 
     /* ------------------------------------------------
@@ -553,19 +540,14 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
         });
 
         // 지역, 국가 등 서로 연동된 목록이 다시 계산되도록 change 이벤트를 발생시킴
-        // 연동 스크립트에서 에러가 나도 아래 포커스 이동은 실행되도록 try/catch 로 감쌉니다.
+        // 연동 스크립트에서 에러가 나도 뒤의 처리가 끊기지 않도록 try/catch 로 감쌉니다.
         try {
           $(detail).find('select').trigger('change');
         } catch (err) {
           // 연동 스크립트 오류는 무시하고 계속 진행
         }
 
-        // 초기화 후 검색범위 첫 번째 체크박스('전체')로 포커스 이동
-        // setTimeout: 연동 스크립트가 포커스를 옮겨도 마지막에 덮어쓰기 위함
-        setTimeout(function () {
-          const first = document.getElementById('searchOpt1');
-          if (first) first.focus({ focusVisible: true });
-        }, 0);
+        // 포커스는 옮기지 않고 눌렀던 '조건 초기화' 버튼에 그대로 둡니다.
       }
     });
 
@@ -726,31 +708,14 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
         .attr('aria-expanded', String(expand))                // 스크린리더에 펼침 상태 전달
         .text(expand ? '순위 접기' : '순위 더보기');            // 버튼 글자 변경
 
-      // 펼쳤을 때는 새로 나타난 첫 번째 링크로 포커스를 옮겨 이어서 탐색하기 쉽게 함
-      if (expand) {
-        const firstLink = $extra.first().find('a').get(0);
-        if (firstLink) firstLink.focus({ preventScroll: true });
-      }
+      // 포커스는 버튼에 그대로 둡니다 (펼침/접힘 버튼 패턴).
+      //  - 펼친 항목은 버튼 위쪽에 보이므로 Shift+Tab 으로, 버튼 다음 항목은 Tab 으로 이동합니다.
     });
   });
 
 })();
 
 
-/**
- * country_news 탭 + 반응형 Swiper
- * - PC(768px 이상): Swiper 해제, 일반 탭 UI
- * - 모바일(767px 이하): Swiper 생성, 탭이 가로 스와이프
- *
- * 키보드 이동 순서 (Tab) — 전 탭 순회 + 패널별 더보기
- *   탭1 → 탭1 내용 → 탭1 더보기 → 탭2 → 탭2 내용 → 탭2 더보기 → … → 마지막 더보기
- *     → (모바일) 이전/다음 화살표 → 컴포넌트 밖
- *   - 더보기(바로가기)는 각 tabpanel 안에 둠
- *   - 탭에 키보드 포커스가 오면 해당 탭 내용이 자동 노출
- *   - Shift+Tab 은 반대 방향 / ←→ Home End 로도 탭 이동 / ↓ 내용으로 이동
- *
- * 필요 조건: Swiper(전역 `Swiper`)가 이 스크립트보다 먼저 로드되어 있어야 합니다.
- */
 /**
  * country_news 탭 + 반응형 Swiper
  * - PC(768px 이상): Swiper 해제, 일반 탭 UI
@@ -772,54 +737,10 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
   'use strict';
 
   const MOBILE_QUERY = '(max-width: 767px)';
-  const NAV_GAP = 8; // [추가] 이전/다음 화살표와 탭 사이 간격(px)
-  const NAV_FALLBACK = 40; // [추가] 화살표 폭을 측정하지 못할 때 쓰는 기본 폭(px)
+  const NAV_GAP = 8; // 이전/다음 화살표와 탭 사이 간격(px)
+  const NAV_FALLBACK = 40; // 화살표 폭을 측정하지 못할 때 쓰는 기본 폭(px)
   const FOCUSABLE =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]';
-
-  // 디버그: 주소 끝에 ?tabsDebug=1 을 붙이면 화면 아래 검은 패널에 Swiper 상태/터치 이벤트가 출력됨
-  // (콘솔을 쓸 수 없는 환경용. 패널은 터치를 가로채지 않음)
-  const DEBUG = /[?&]tabsDebug=1/.test(window.location.search);
-  let debugBox = null;
-  const debug = (...args) => {
-    if (!DEBUG) return;
-    console.log('[country_news]', ...args);
-
-    if (!debugBox) {
-      debugBox = document.createElement('pre');
-      debugBox.style.cssText =
-        'position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;margin:0;padding:8px;' +
-        'background:rgba(0,0,0,.88);color:#7CFC00;font:11px/1.4 monospace;white-space:pre-wrap;' +
-        'word-break:break-all;z-index:2147483647;pointer-events:none;';
-      document.body.appendChild(debugBox);
-    }
-    const text = args
-      .map((a) => {
-        if (a instanceof Element) return `<${a.tagName.toLowerCase()} class="${a.className}">`;
-        if (a && typeof a === 'object') {
-          try {
-            return JSON.stringify(a);
-          } catch (err) {
-            return String(a);
-          }
-        }
-        return String(a);
-      })
-      .join(' ');
-    debugBox.textContent = `${debugBox.textContent}${text}\n`.split('\n').slice(-60).join('\n');
-    debugBox.scrollTop = debugBox.scrollHeight;
-  };
-  const swiperState = (s) => ({
-    locked: s.isLocked,
-    allowTouchMove: s.allowTouchMove,
-    size: s.size,
-    virtualSize: s.virtualSize,
-    translate: s.translate,
-    min: s.minTranslate(),
-    max: s.maxTranslate(),
-    isBeginning: s.isBeginning,
-    isEnd: s.isEnd,
-  });
 
   /** 키보드로 온 포커스인지 판별 (:focus-visible 미지원 브라우저는 true) */
   const isKeyboardFocus = (el) => {
@@ -851,22 +772,6 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
     }
 
     init() {
-      if (DEBUG) {
-        // 스크립트가 실행됐는지, 어떤 상태인지 (이 줄이 화면에 안 보이면 스크립트 자체가 실행되지 않은 것)
-        debug('init', {
-          build: 'reveal-v3', // [추가] 이 값이 패널에 안 보이면 예전 파일이 로드되고 있는 것(캐시/배포 경로 확인)
-          width: window.innerWidth,
-          mobileMode: this.mq.matches,
-          swiperType: typeof Swiper,
-          swiperVersion: typeof Swiper !== 'undefined' ? Swiper.version : null,
-          tabs: this.tabs.length,
-          hasNext: !!this.btnNext,
-          hasPrev: !!this.btnPrev,
-        });
-        // 다른 스크립트(swiper.js 포함)에서 난 오류도 패널에 표시
-        window.addEventListener('error', (e) => debug('JS 오류:', e.message, e.filename, `line ${e.lineno}`));
-      }
-
       // 탭 이벤트
       this.tabs.forEach((tab) => {
         tab.addEventListener('click', () => this.activate(tab, false));
@@ -938,7 +843,7 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
 
       if (moveFocus) target.focus({ preventScroll: true });
       this.revealTab(target);
-      this.placeMore(); // [추가] 선택 탭이 바뀌면 해당 탭의 더보기 버튼을 탭 리스트 끝 슬라이드로 교체
+      this.placeMore(); // 선택 탭이 바뀌면 해당 탭의 더보기 버튼을 탭 리스트 끝 슬라이드로 교체
     }
 
     /** 모바일에서 선택/포커스된 탭이 화면 안에 보이도록 이동 */
@@ -948,14 +853,13 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       const slide = tab.closest('.swiper-slide');
       const index = s.slides.indexOf(slide);
       if (index > -1) {
-        // [변경] slideTo(index) 는 슬라이드를 컨테이너 맨 왼쪽에 붙여서, 겹쳐 있는 이전 화살표 아래로 탭이 들어가 잘려 보임.
-        //        첫 탭은 맨 앞(왼쪽 여백 없음), 그 외 탭은 이전 화살표 바로 옆에 오도록 이동 위치를 직접 계산
+        // slideTo(index) 는 슬라이드를 컨테이너 맨 왼쪽에 붙여서, 겹쳐 있는 이전 화살표 아래로 탭이 들어가 잘려 보임.
+        // 첫 탭은 맨 앞(왼쪽 여백 없음), 그 외 탭은 이전 화살표 바로 옆에 오도록 이동 위치를 직접 계산
         const edge = index === 0 ? 0 : this.navEdge || 0;
         const left = slide.getBoundingClientRect().left - s.wrapperEl.getBoundingClientRect().left; // 래퍼 안에서의 왼쪽 위치
         const t = Math.min(0, Math.max(s.maxTranslate(), -(left - edge))); // 처음/끝 범위를 벗어나지 않게
         s.setTransition(animate ? 300 : 0);
         s.setTranslate(t);
-        debug('reveal', { tab: tab.id, index, edge, left: Math.round(left), t: Math.round(t), min: s.minTranslate(), max: s.maxTranslate() }); // [추가]
       }
       // 포커스로 인한 브라우저 기본 스크롤이 Swiper 위치를 깨뜨리지 않도록 보정
       s.el.scrollLeft = 0;
@@ -975,8 +879,8 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
     lastOfPanel(tab) {
       const panel = this.getPanel(tab);
       if (!panel || panel.hidden) return null;
-      const moved = this.getMoreBtn(tab); // [추가] 더보기가 슬라이드로 옮겨진 상태면 그것이 마지막 요소
-      if (this.isMoreInSlide(moved)) return moved; // [추가]
+      const moved = this.getMoreBtn(tab); // 더보기가 슬라이드로 옮겨진 상태면 그것이 마지막 요소
+      if (this.isMoreInSlide(moved)) return moved;
       const items = getFocusables(panel);
       return items[items.length - 1] || null;
     }
@@ -1035,55 +939,55 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       return this.lastOfPanel(this.getActiveTab()) || this.getActiveTab();
     }
 
-    /** [추가] 탭에 대응하는 더보기 버튼 (모바일에서는 .more_slide 안에 있음) */
-    getMoreBtn(tab) { // [추가]
-      const panel = this.getPanel(tab); // [추가]
-      return (this.moreBtns && this.moreBtns.get(panel)) || (panel && panel.querySelector('.btn_more')) || null; // [추가]
-    } // [추가]
+    /** 탭에 대응하는 더보기 버튼 (모바일에서는 .more_slide 안에 있음) */
+    getMoreBtn(tab) {
+      const panel = this.getPanel(tab);
+      return (this.moreBtns && this.moreBtns.get(panel)) || (panel && panel.querySelector('.btn_more')) || null;
+    }
 
-    /** [추가] 더보기 버튼이 지금 탭 리스트 끝 슬라이드에 들어가 있는지 */
-    isMoreInSlide(btn) { // [추가]
-      return Boolean(btn && this.moreSlide && btn.parentNode === this.moreSlide); // [추가]
-    } // [추가]
+    /** 더보기 버튼이 지금 탭 리스트 끝 슬라이드에 들어가 있는지 */
+    isMoreInSlide(btn) {
+      return Boolean(btn && this.moreSlide && btn.parentNode === this.moreSlide);
+    }
 
-    /** [추가] 모바일: 활성 탭의 더보기 버튼을 swiper 마지막 슬라이드(탭 리스트 맨 끝)로 이동 */
-    placeMore() { // [추가]
-      if (!this.moreSlide || !this.moreBtns) return; // [추가]
-      const activePanel = this.getPanel(this.getActiveTab()); // [추가]
-      const activeBtn = this.moreBtns.get(activePanel); // [추가]
-      // 비활성 탭의 더보기 버튼은 원래 패널로 돌려놓음 // [추가]
-      this.moreBtns.forEach((btn, panel) => { // [추가]
-        if (btn !== activeBtn && btn.parentNode !== panel) panel.appendChild(btn); // [추가]
-      }); // [추가]
-      if (activeBtn && activeBtn.parentNode !== this.moreSlide) this.moreSlide.appendChild(activeBtn); // [추가]
-      if (this.swiper) this.swiper.update(); // [추가] 슬라이드 폭이 바뀌었으니 스와이프 범위 재계산
-    } // [추가]
+    /** 모바일: 활성 탭의 더보기 버튼을 swiper 마지막 슬라이드(탭 리스트 맨 끝)로 이동 */
+    placeMore() {
+      if (!this.moreSlide || !this.moreBtns) return;
+      const activePanel = this.getPanel(this.getActiveTab());
+      const activeBtn = this.moreBtns.get(activePanel);
+      // 비활성 탭의 더보기 버튼은 원래 패널로 돌려놓음
+      this.moreBtns.forEach((btn, panel) => {
+        if (btn !== activeBtn && btn.parentNode !== panel) panel.appendChild(btn);
+      });
+      if (activeBtn && activeBtn.parentNode !== this.moreSlide) this.moreSlide.appendChild(activeBtn);
+      if (this.swiper) this.swiper.update(); // 슬라이드 폭이 바뀌었으니 스와이프 범위 재계산
+    }
 
-    /** [추가] PC 복귀: 더보기 버튼을 원래 패널로 되돌리고 임시 슬라이드 제거 */
-    restoreMore() { // [추가]
-      if (this.moreBtns) this.moreBtns.forEach((btn, panel) => panel.appendChild(btn)); // [추가]
-      if (this.moreSlide && this.moreSlide.parentNode) this.moreSlide.parentNode.removeChild(this.moreSlide); // [추가]
-      this.moreSlide = null; // [추가]
-    } // [추가]
+    /** PC 복귀: 더보기 버튼을 원래 패널로 되돌리고 임시 슬라이드 제거 */
+    restoreMore() {
+      if (this.moreBtns) this.moreBtns.forEach((btn, panel) => panel.appendChild(btn));
+      if (this.moreSlide && this.moreSlide.parentNode) this.moreSlide.parentNode.removeChild(this.moreSlide);
+      this.moreSlide = null;
+    }
 
     /**
-     * [추가] 이전/다음 화살표가 탭 위에 겹치는 폭(px). 측정할 수 없으면 null
+     * 이전/다음 화살표가 탭 위에 겹치는 폭(px). 측정할 수 없으면 null
      * 화살표는 Swiper 컨테이너 위에 겹쳐 있어서, 슬라이드가 컨테이너 가장자리에 맞춰지면
      * (revealTab 의 slideTo 등) 탭 앞부분이 화살표 아래로 들어가 잘려 보임 → 그 폭만큼 앞/뒤 여백을 줌
      */
-    measureNavEdge() { // [추가]
-      const box = this.swiperEl.getBoundingClientRect(); // [추가]
-      let edge = 0; // [추가]
-      if (this.btnPrev) { // [추가]
-        const r = this.btnPrev.getBoundingClientRect(); // [추가]
-        if (r.width) edge = Math.max(edge, r.right - box.left); // [추가] 왼쪽 화살표가 덮는 폭
-      } // [추가]
-      if (this.btnNext) { // [추가]
-        const r = this.btnNext.getBoundingClientRect(); // [추가]
-        if (r.width) edge = Math.max(edge, box.right - r.left); // [추가] 오른쪽 화살표가 덮는 폭
-      } // [추가]
-      return edge > 0 ? Math.ceil(edge) + NAV_GAP : null; // [추가]
-    } // [추가]
+    measureNavEdge() {
+      const box = this.swiperEl.getBoundingClientRect();
+      let edge = 0;
+      if (this.btnPrev) {
+        const r = this.btnPrev.getBoundingClientRect();
+        if (r.width) edge = Math.max(edge, r.right - box.left); // 왼쪽 화살표가 덮는 폭
+      }
+      if (this.btnNext) {
+        const r = this.btnNext.getBoundingClientRect();
+        if (r.width) edge = Math.max(edge, box.right - r.left); // 오른쪽 화살표가 덮는 폭
+      }
+      return edge > 0 ? Math.ceil(edge) + NAV_GAP : null;
+    }
 
     /** 화살표로 처음/끝에 도달하면 그 화살표가 숨겨지므로, 포커스가 사라지지 않게 다른 곳으로 옮김 */
     rescueArrowFocus() {
@@ -1119,30 +1023,30 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
         return;
       }
 
-      // [추가] 모바일: 더보기가 슬라이드로 옮겨졌으므로 "목록 마지막 → 더보기 → 다음 탭" 순서를 직접 이어줌
-      const activeTab = this.getActiveTab(); // [추가]
-      const moreBtn = this.getMoreBtn(activeTab); // [추가]
-      if (this.isMoreInSlide(moreBtn)) { // [추가]
-        const activeIdx = this.tabs.indexOf(activeTab); // [추가]
-        const activePanel = this.getPanel(activeTab); // [추가]
-        const items = getFocusables(activePanel); // [추가]
-        if (el === moreBtn) { // [추가]
-          if (shift) { // [추가] Shift+Tab: 목록 마지막 항목(없으면 활성 탭)
-            e.preventDefault(); // [추가]
-            (items[items.length - 1] || activeTab).focus({ preventScroll: true }); // [추가]
-          } else if (this.goToNextTab(activeIdx)) { // [추가] Tab: 다음 탭
-            e.preventDefault(); // [추가]
-          } // [추가]
-          return; // [추가]
-        } // [추가]
-        if (!shift && items.length && el === items[items.length - 1]) { // [추가]
+      // 모바일: 더보기가 슬라이드로 옮겨졌으므로 "목록 마지막 → 더보기 → 다음 탭" 순서를 직접 이어줌
+      const activeTab = this.getActiveTab();
+      const moreBtn = this.getMoreBtn(activeTab);
+      if (this.isMoreInSlide(moreBtn)) {
+        const activeIdx = this.tabs.indexOf(activeTab);
+        const activePanel = this.getPanel(activeTab);
+        const items = getFocusables(activePanel);
+        if (el === moreBtn) {
+          if (shift) { // Shift+Tab: 목록 마지막 항목(없으면 활성 탭)
+            e.preventDefault();
+            (items[items.length - 1] || activeTab).focus({ preventScroll: true });
+          } else if (this.goToNextTab(activeIdx)) { // Tab: 다음 탭
+            e.preventDefault();
+          }
+          return;
+        }
+        if (!shift && items.length && el === items[items.length - 1]) {
           // 목록 마지막 항목에서 Tab: 슬라이드 끝의 더보기로 이동 (화면 밖이면 swiper도 끝까지 이동)
-          e.preventDefault(); // [추가]
-          if (this.swiper) this.swiper.slideTo(this.swiper.slides.length - 1); // [추가]
-          moreBtn.focus({ preventScroll: true }); // [추가]
-          return; // [추가]
-        } // [추가]
-      } // [추가]
+          e.preventDefault();
+          if (this.swiper) this.swiper.slideTo(this.swiper.slides.length - 1);
+          moreBtn.focus({ preventScroll: true });
+          return;
+        }
+      }
 
       // 2) 패널 내용: 마지막(더보기) Tab → 다음 탭 / 첫 요소 Shift+Tab → 해당 탭
       const panel = el.closest('[role="tabpanel"]');
@@ -1238,7 +1142,6 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       if (typeof Swiper === 'undefined') {
         // Swiper 파일이 이 스크립트보다 늦게 로드되는 경우를 대비해, 페이지 로드 완료 후 한 번 더 시도
         console.warn('[country_news] Swiper가 로드되지 않았습니다.');
-        debug('Swiper 전역 객체 없음 → 페이지 로드 완료 후 재시도 (swiper.js 로드 경로/순서 확인 필요)');
         if (!this.waitingSwiper) {
           this.waitingSwiper = true;
           window.addEventListener(
@@ -1256,7 +1159,6 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       // 다른 스크립트가 같은 요소에 이미 Swiper 를 만들어 두었다면, new Swiper 는 그 인스턴스를
       // 그대로 돌려주어 아래 옵션이 전부 무시됨 → 먼저 해제 (인라인 style 도 함께 정리됨)
       if (this.swiperEl.swiper) {
-        debug('이미 초기화된 Swiper 발견 → 해제 후 다시 생성');
         this.swiperEl.swiper.destroy(true, true);
       }
 
@@ -1282,25 +1184,24 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
         wrapperEl.style.flexWrap = 'nowrap';
       }
 
-      // [추가] 더보기 버튼을 담을 마지막 슬라이드 (Swiper 생성 전에 넣어야 슬라이드로 인식됨)
-      this.moreBtns = new Map(); // [추가]
-      this.root.querySelectorAll('.panel > .btn_more').forEach((btn) => this.moreBtns.set(btn.parentNode, btn)); // [추가]
-      this.moreSlide = document.createElement('div'); // [추가]
-      this.moreSlide.className = 'swiper-slide more_slide'; // [추가]
-      this.moreSlide.setAttribute('role', 'presentation'); // [추가]
-      this.moreSlide.style.width = 'auto'; // [추가]
-      this.moreSlide.style.flexShrink = '0'; // [추가]
-      if (wrapperEl) wrapperEl.appendChild(this.moreSlide); // [추가]
+      // 더보기 버튼을 담을 마지막 슬라이드 (Swiper 생성 전에 넣어야 슬라이드로 인식됨)
+      this.moreBtns = new Map();
+      this.root.querySelectorAll('.panel > .btn_more').forEach((btn) => this.moreBtns.set(btn.parentNode, btn));
+      this.moreSlide = document.createElement('div');
+      this.moreSlide.className = 'swiper-slide more_slide';
+      this.moreSlide.setAttribute('role', 'presentation');
+      this.moreSlide.style.width = 'auto';
+      this.moreSlide.style.flexShrink = '0';
+      if (wrapperEl) wrapperEl.appendChild(this.moreSlide);
 
-      // [추가] 화살표가 display:none 인 상태에서는 폭을 잴 수 없으므로 먼저 보이게 한 뒤 측정
-      this.setNavVisible(true); // [추가]
-      const hasNav = Boolean(this.btnPrev || this.btnNext); // [추가]
-      const navEdge = hasNav ? this.measureNavEdge() || NAV_FALLBACK + NAV_GAP : 0; // [추가]
-      // [추가] 여백(slidesOffset)으로 주면 시작 위치에도 왼쪽 빈 공간이 생기므로 쓰지 않고,
-      //        revealTab() 에서 "첫 탭은 맨 앞, 그 외 탭은 이전 화살표 바로 옆"으로 위치를 직접 계산함
-      this.navEdge = navEdge; // [추가]
-      this.autoReveal = true; // [추가] 사용자가 직접 스와이프하기 전까지는 선택 탭 위치를 계속 맞춤
-      debug('navEdge', navEdge); // [추가]
+      // 화살표가 display:none 인 상태에서는 폭을 잴 수 없으므로 먼저 보이게 한 뒤 측정
+      this.setNavVisible(true);
+      const hasNav = Boolean(this.btnPrev || this.btnNext);
+      const navEdge = hasNav ? this.measureNavEdge() || NAV_FALLBACK + NAV_GAP : 0;
+      // 여백(slidesOffset)으로 주면 시작 위치에도 왼쪽 빈 공간이 생기므로 쓰지 않고,
+      // revealTab() 에서 "첫 탭은 맨 앞, 그 외 탭은 이전 화살표 바로 옆"으로 위치를 직접 계산함
+      this.navEdge = navEdge;
+      this.autoReveal = true; // 사용자가 직접 스와이프하기 전까지는 선택 탭 위치를 계속 맞춤
 
       this.swiper = new Swiper(this.swiperEl, {
         slidesPerView: 'auto',
@@ -1333,54 +1234,18 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
           // 처음/끝에 도달하면 해당 화살표가 비활성(숨김)되므로, 키보드 포커스가 사라지지 않게 처리
           toEdge: () => this.rescueArrowFocus(),
           fromEdge: () => this.rescueArrowFocus(),
-          ...(DEBUG && {
-            touchStart: (s, e) => debug('touchStart', e.target),
-            sliderFirstMove: () => debug('sliderFirstMove (스와이프 시작)'),
-            touchEnd: (s) => {
-              debug('touchEnd', swiperState(s));
-              // Swiper 가 준 값(inline) 과 실제 적용된 값(computed) 이 다르면 CSS 가 transform 을 막고 있는 것
-              setTimeout(() => {
-                debug('transform 비교', {
-                  inline: s.wrapperEl.style.transform,
-                  computed: getComputedStyle(s.wrapperEl).transform,
-                });
-              }, 450);
-            },
-            lock: () => debug('lock (스와이프 잠김)'),
-            unlock: () => debug('unlock'),
-          }),
         },
       });
 
-      if (DEBUG) {
-        const report = (label) => {
-          const btn = this.swiperEl.querySelector('.tab');
-          const wrap = this.swiperEl.querySelector('.swiper-wrapper');
-          debug(label, {
-            swiperVersion: typeof Swiper !== 'undefined' ? Swiper.version : '?',
-            ...swiperState(this.swiper),
-            containerTouchAction: getComputedStyle(this.swiperEl).touchAction,
-            buttonTouchAction: getComputedStyle(btn).touchAction,
-            buttonPointerEvents: getComputedStyle(btn).pointerEvents,
-            wrapperScrollW: wrap.scrollWidth,
-            wrapperClientW: wrap.clientWidth,
-          });
-        };
-        report('생성 직후');
-        setTimeout(() => this.swiper && report('1초 후'), 1000);
-        // 손가락/마우스가 실제로 어떤 요소에 닿는지 (다른 요소가 덮고 있는지 확인용)
-        document.addEventListener('pointerdown', (e) => debug('pointerdown 대상:', e.target), { capture: true });
-      }
-
       this.setNavVisible(true);
 
-      // [추가] 활성 탭의 더보기 버튼을 탭 리스트 맨 끝으로 이동 (탭 변경 시에는 activate() 에서 교체)
-      this.placeMore(); // [추가]
+      // 활성 탭의 더보기 버튼을 탭 리스트 맨 끝으로 이동 (탭 변경 시에는 activate() 에서 교체)
+      this.placeMore();
 
-      // [추가] 처음부터 선택된 탭이 이전 화살표에 가려지지 않게 위치 맞춤 (애니메이션 없이)
-      this.revealTab(this.getActiveTab(), false); // [추가]
-      // [추가] 사용자가 직접 스와이프/터치하면 이후에는 자동 위치 보정을 멈춤
-      this.swiperEl.addEventListener('pointerdown', () => { this.autoReveal = false; }, { once: true }); // [추가]
+      // 처음부터 선택된 탭이 이전 화살표에 가려지지 않게 위치 맞춤 (애니메이션 없이)
+      this.revealTab(this.getActiveTab(), false);
+      // 사용자가 직접 스와이프/터치하면 이후에는 자동 위치 보정을 멈춤
+      this.swiperEl.addEventListener('pointerdown', () => { this.autoReveal = false; }, { once: true });
 
       // Swiper 는 생성 시점의 슬라이드 폭으로 스와이프 가능 범위를 계산함.
       // 웹폰트/CSS/이미지 로딩으로 탭 너비가 나중에 바뀌면 범위가 실제보다 작게 남아
@@ -1389,13 +1254,12 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
         cancelAnimationFrame(this.refreshRaf);
         this.refreshRaf = requestAnimationFrame(() => {
           if (!this.swiper) return;
-          // [추가] CSS/폰트 로딩으로 화살표 폭이 바뀌었으면 다시 측정 (화살표가 숨겨져 측정 불가일 때는 기존 값 유지)
-          const edge = this.measureNavEdge(); // [추가]
-          if (edge !== null) this.navEdge = edge; // [추가]
+          // CSS/폰트 로딩으로 화살표 폭이 바뀌었으면 다시 측정 (화살표가 숨겨져 측정 불가일 때는 기존 값 유지)
+          const edge = this.measureNavEdge();
+          if (edge !== null) this.navEdge = edge;
           this.swiper.update();
-          // [추가] 폰트/CSS 로딩으로 탭 너비가 바뀌어도 사용자가 스와이프하기 전까지는 선택 탭 위치를 다시 맞춤
-          if (this.autoReveal) this.revealTab(this.getActiveTab(), false); // [추가]
-          debug('update 후', swiperState(this.swiper));
+          // 폰트/CSS 로딩으로 탭 너비가 바뀌어도 사용자가 스와이프하기 전까지는 선택 탭 위치를 다시 맞춤
+          if (this.autoReveal) this.revealTab(this.getActiveTab(), false);
         });
       };
       this.refresh();
@@ -1407,7 +1271,7 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       if (window.ResizeObserver) {
         this.slideObserver = new ResizeObserver(this.refresh);
         slides.forEach((slide) => this.slideObserver.observe(slide));
-        if (this.moreSlide) this.slideObserver.observe(this.moreSlide); // [추가] 더보기 슬라이드 크기 변화도 감지
+        if (this.moreSlide) this.slideObserver.observe(this.moreSlide); // 더보기 슬라이드 크기 변화도 감지
       }
     }
 
@@ -1427,7 +1291,7 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
     disableSwiper() {
       this.setNavVisible(false);
       this.stopRefresh();
-      this.restoreMore(); // [추가] PC로 전환되면 더보기 버튼을 원래 패널로 복구
+      this.restoreMore(); // PC로 전환되면 더보기 버튼을 원래 패널로 복구
       if (!this.swiper) return;
 
       // (deleteInstance, cleanStyles) → 인라인 style/클래스 제거하여 원상복구
@@ -1473,7 +1337,7 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
  *
  *  초기화 버튼(type="reset")
  *   - 폼 안의 체크박스를 모두 해제 (아코디언 열림 상태는 유지)
- *   - 해제 후 포커스를 첫 번째 아코디언 버튼으로 이동
+ *   - 포커스는 초기화 버튼에 그대로 두고, 폼 안의 .filter_status(role="status")로 해제 완료를 안내
  * ================================================================
  */
 (function () {
@@ -1589,7 +1453,7 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       chk.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
-    // 스크린리더 안내 (선택 사항): 폼 안에 <p class="filter_status sr_only" role="status"></p> 가 있을 때만 동작
+    // 스크린리더 안내: 폼 안에 <p class="filter_status sr-only" role="status"></p> 가 있을 때 동작
     //  - role="status" 영역의 글자가 바뀌면 스크린리더가 자동으로 읽어 줍니다.
     //  - 비웠다가 잠시 뒤에 채우는 이유: 같은 문구가 반복될 때도 다시 읽히게 하려는 것입니다.
     const status = form.querySelector('.filter_status');
@@ -1600,19 +1464,10 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
       }, 50);
     }
 
-    // 초기화 후 첫 번째 아코디언 버튼(해외경제정보)으로 포커스 이동
-    //  - 이유: 초기화 버튼에 포커스가 남아 있으면 키보드, 스크린리더 사용자가
-    //    다시 필터를 고르려 할 때 목록의 처음으로 돌아가기 번거로움
-    //  - 어떤 형태의 폼이든 동작하도록 폼 안의 첫 .acc_btn 을 대상으로 함
-    //  - setTimeout: 다른 스크립트가 같은 시점에 포커스를 옮겨도 마지막에 덮어쓰기 위함
-    //  - focusVisible 옵션: 지원하는 브라우저에서는 포커스 링 표시를 직접 요청
-    //    (미지원 브라우저는 옵션을 무시하고 일반 focus 로 동작)
-    const firstBtn = form.querySelector('.acc_btn');
-    if (firstBtn) {
-      setTimeout(function () {
-        firstBtn.focus({ focusVisible: true });
-      }, 0);
-    }
+    // 포커스는 옮기지 않고 초기화 버튼에 그대로 둡니다.
+    //  - 초기화 버튼은 사라지지 않으므로 포커스 유실이 없고,
+    //    사용자가 누른 위치에서 계속 조작할 수 있어 예측 가능합니다.
+    //  - 결과 안내는 위의 role="status" 영역(스크린리더 음성)으로 대신합니다.
   }
 
   // 아코디언 초기화
@@ -1877,7 +1732,6 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
 
   let resizeObserver;
   let frameId = null;
-  let libraryErrorShown = false;
 
   // 여러 번 요청되어도 한 프레임에 한 번만 실행
   function scheduleUpdate() {
@@ -2427,7 +2281,7 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
 /**
  * 필터 바텀시트 (#filterSheet) 열기/닫기
  * - 열기: [aria-controls="filterSheet"] (li.ico_filter > button)
- * - 닫기: .btn_close(X), dim(시트 바깥), ESC, 적용하기 버튼
+ * - 닫기: .btn_close(X), dim(시트 바깥), ESC  (적용하기는 submit 에 맡김)
  * - 열림 시 Tab 최초 포커스: .btn_close (X)
  *
  */
@@ -2597,13 +2451,10 @@ $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
     // dim(시트 바깥) 클릭: 클릭 대상이 .pop_filter 자체일 때만
     if (target === sheet) {
       closeSheet();
-      return;
     }
 
-    // 적용하기: 시트 닫기 (실제 검색 처리는 submit 핸들러/서버에서)
-    if (target.closest('#' + SHEET_ID + ' .btn_apply')) {
-      closeSheet();
-    }
+    // 적용하기(.btn_apply)는 JS 로 시트를 닫거나 포커스를 옮기지 않습니다.
+    //  - 폼 submit 동작(서버 처리/페이지 갱신)에 맡깁니다.
   });
 
   // 트리거 초기 aria 상태

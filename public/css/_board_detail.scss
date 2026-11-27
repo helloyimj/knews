@@ -15,7 +15,7 @@
     color:#0f0f0f; text-align: center; white-space: nowrap; } 
 .addFile dd{ position: relative; padding: 12px 20px 0 20px; } 
 .addFile dd::before{ content: ''; position: absolute; left:0; top:10%; border-left:1px solid #e0e1e3; height: 80%; } 
-.added_file{ position: relative; display: inline-block; margin: 0 10px 12px 0; padding: 12px 30px; border: 1px solid #d9d9d9; border-radius: 20px; font-size:15px; letter-spacing: -1px; line-height: 1; color:#5a66d2; } /*// 첨부파일 */ /* 게시물 답글 */ .board_reply{ margin-top:20px; border:1px solid #e0e1e3; border-top:2px solid #0c3a8b; } 
+.added_file{ position: relative; display: inline-block; margin: 0 10px 12px 0; padding: 12px 30px; border: 1px solid #d9d9d9; border-radius: 20px; font-size:15px; letter-spacing: -1px; line-height: 1; color:#8366d0; } /*// 첨부파일 */ /* 게시물 답글 */ .board_reply{ margin-top:20px; border:1px solid #e0e1e3; border-top:2px solid #132f75; } 
 .board_reply dt{ padding: 20px 35px; } 
 .board_reply dt img{ height: 20px; margin-right: 24px; } 
 .board_reply__name{ margin-right: 24px; font-size: 16px; color: #0f0f0f; letter-spacing: -.3125px; white-space: nowrap; } 
@@ -139,6 +139,12 @@
 .lineList_v .view_txt .viewDataWrap b,
 .lineList_v .view_txt .viewDataWrap strong {font-weight:500 !important;}
 .lineList_v .view_txt .viewDataWrap table {margin:10px auto !important}
+.viewDataWrap > p.viewAuthor {text-align:right;}
+/* 보고서 상단 첨부 — 구 인라인 display:flex / margin / padding */
+.fileDownRow {display:flex;}
+.fileDownRow>.btn_fileDown.btnPdf {margin-bottom:5px;}
+.fileDownRow .btnGrp .btnC_s.btnPdf {margin-bottom:5px;padding:3px;margin-left:5px;}
+.fileDownRow .btnGrp .btnC_s.btnPdf>span {height:auto;line-height:normal;}
 .lineList_v .view_txt .contentsSp {display:block !important;font-family:'Roboto','Noto Sans KR',sans-serif !important;
     // line-height:1.9em !important;
     // font-size:18px !important;
@@ -428,18 +434,18 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
     color:#666666;vertical-align:top;}
 .replyArea fieldset .calByte>span b {display:inline-block;color:#0f0f0f;font-weight:400;vertical-align:top;;}
 .replyArea .write .txtInfo {position:relative;overflow:hidden;margin-bottom:4px;font-size:0;}
-.replyArea .write .txtInfo>span {position:relative;display:inline-block;margin-right:10px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#888}
+.replyArea .write .txtInfo>span {position:relative;display:inline-block;margin-right:10px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#666666}
 .replyArea .write .txtInfo .inp_t {width:100px;height:30px;line-height:28px;}
 .replyArea .write .txtInfo em {color:#666;font-style:normal;font-size:12px;line-height:30px;}
 .replyArea .write .txtInfo .writer {
     // color: #222;
     color:#0f0f0f;font-weight:500;font-size:16px;letter-spacing:-0.5px;}
-.replyArea .write .txtInfo .writer_id {color:#888;font-size:14px;}
+.replyArea .write .txtInfo .writer_id {color:#666666;font-size:14px;}
 .replyArea .write .txtInfo .ip {padding-left:10px;}
 .replyArea .write .txtInfo .ip:before {content:'';display:block;position:absolute;left:0;top:7px;width:1px;height:11px;background:#d9d9d9;}
 .replyArea .write .txtInfo .date {padding-left:10px;}
 .replyArea .write .txtInfo .date:before {content:'';display:block;position:absolute;left:0;top:7px;width:1px;height:11px;background:#d9d9d9;}
-.replyArea .write .addInfo>span {position:relative;display:inline-block;margin-right:5px;padding-left:9px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#888}
+.replyArea .write .addInfo>span {position:relative;display:inline-block;margin-right:5px;padding-left:9px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#666666}
 .replyArea .write .addInfo .writer {margin-right:10px;
     // color: #222;
     color:#0f0f0f;font-weight:500;font-size:16px;letter-spacing:-0.5px;}
@@ -447,16 +453,18 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
 .replyArea .write .addInfo>span:nth-child(n+2):before {content:'';display:block;position:absolute;left:0;top:7px;width:1px;height:11px;background:#d9d9d9;}
 .replyArea .write .addInfo .part  {color:#4286ea;}
 .replyArea .list {margin-top:-10px;border-bottom:1px solid #e6e6e6;}
+/* 댓글 목록 기본 숨김 — JS .show/.hide 와 쌍 */
+.replyArea #commentList {display:none;}
 .replyArea .list li {position:relative;padding:25px 0}
 .replyArea .list li+li {border-top:1px solid #e6e6e6;}
 .replyArea .list>li .txtInfo {position:relative;overflow:hidden;margin-bottom:10px;font-size:0;}
-.replyArea .list>li .txtInfo>span {position:relative;display:inline-block;margin-right:10px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#888}
+.replyArea .list>li .txtInfo>span {position:relative;display:inline-block;margin-right:10px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#666666}
 .replyArea .list>li .txtInfo .inp_t {width:100px;height:30px;line-height:28px;}
 .replyArea .list>li .txtInfo em {color:#666;font-style:normal;font-size:12px;line-height:30px;}
 .replyArea .list>li .txtInfo .writer {
     // color: #222;
     color:#0f0f0f;font-weight:500;font-size:16px;letter-spacing:-0.5px;}
-.replyArea .list>li .txtInfo .writer_id {color:#888;font-size:14px;}
+.replyArea .list>li .txtInfo .writer_id {color:#666666;font-size:14px;}
 .replyArea .list>li .txtInfo .ip {padding-left:10px;}
 .replyArea .list>li .txtInfo .ip:before {content:'';display:block;position:absolute;left:0;top:7px;width:1px;height:11px;background:#d9d9d9;}
 .replyArea .list>li .txtInfo .date {padding-left:10px;}
@@ -470,7 +478,7 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
 .replyArea .list li>p {padding-right:200px;font-size:15px;
     // color: #222;
     color:#0f0f0f;line-height:23px;white-space:pre-wrap;word-break:break-all;}
-.replyArea .list>li .addInfo>span {position:relative;display:inline-block;margin-right:5px;padding-left:9px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#888}
+.replyArea .list>li .addInfo>span {position:relative;display:inline-block;margin-right:5px;padding-left:9px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#666666}
 .replyArea .list>li .addInfo .writer {margin-right:10px;
     // color: #222;
     color:#0f0f0f;font-weight:500;font-size:16px;letter-spacing:-0.5px;}
@@ -519,9 +527,9 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
 .commentArea .list>li .txtInfo {position:relative;overflow:hidden;margin-bottom:10px;font-size:0;}
 .commentArea .list>li .txtInfo>span {position:relative;display:inline-block;margin-right:10px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;
     // color: #222;
-    color:#888}
+    color:#666666}
 .commentArea .list>li .txtInfo .writer {color:#0f0f0f;font-weight:500;font-size:16px;letter-spacing:-0.5px;}
-.commentArea .list>li .txtInfo .writer_id {color:#888;font-size:14px;}
+.commentArea .list>li .txtInfo .writer_id {color:#666666;font-size:14px;}
 .commentArea .list>li .ip {padding-left:10px;}
 .commentArea .list>li .ip:before {content:'';display:block;position:absolute;left:0;top:7px;width:1px;height:11px;background:#d9d9d9;}
 .commentArea .list>li .date {padding-left:10px;}
@@ -530,7 +538,7 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
 .commentArea .list>li .txtInfo .btn_recommend {position:absolute;right:0;top:6px;display:block;height:15px;padding-left:15px;background:url(../img/board/btn_recommend.png) no-repeat top 0 left 0;overflow:hidden;}
 .commentArea .list>li .txtInfo .btn_recommend span {display:inline-block;font-size:1px;text-indent:-9999px;vertical-align:top;}
 .commentArea .list>li .txtInfo .btn_recommend em {display:inline-block;font-size:15px;color:#4286ea;vertical-align:top;line-height:15px;font-weight:500;font-style:normal;}
-.commentArea .list>li .addInfo>span {position:relative;display:inline-block;margin-right:5px;padding-left:9px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#888}
+.commentArea .list>li .addInfo>span {position:relative;display:inline-block;margin-right:5px;padding-left:9px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:14px;line-height:26px;vertical-align:top;color:#666666}
 .commentArea .list>li .addInfo>span:first-child {padding-left:0;}
 .commentArea .list>li .addInfo>span:nth-child(n+2):before {content:'';display:block;position:absolute;left:0;top:7px;width:1px;height:11px;background:#d9d9d9;}
 .commentArea .list>li .addInfo .part  {color:#4286ea;}
@@ -664,7 +672,7 @@ dd .add_openNoti {width:100%;margin-left:0px; margin-top: 30px}
 .prevNnext {clear:both;}
 .prevNnext ul {border-top:1px solid #e2e2e2;}
 .prevNnext li {overflow:visible;position:relative;height:59px;box-sizing:border-box;padding:0 20px 0 30px;border-bottom:1px solid #e2e2e2;white-space:nowrap;}
-.prevNnext li>strong {position:relative;display:block;float:left;overflow:hidden;width:114px;height:59px;box-sizing:border-box;padding-left:23px;color:#888;font-size:15px;font-weight:400;line-height:60px;text-align:left;}
+.prevNnext li>strong {position:relative;display:block;float:left;overflow:hidden;width:114px;height:59px;box-sizing:border-box;padding-left:23px;color:#666666;font-size:15px;font-weight:400;line-height:60px;text-align:left;}
 .prevNnext li.prev>strong:before {content:'';position:absolute;left:0;top:50%;display:block;width:13px;height:7px;margin-top:-3.5px;background: url(../img/common/sprite_component.png) no-repeat  -230px -344px;}
 .prevNnext li.next>strong:before {content:'';position:absolute;left:0;top:50%;display:block;width:13px;height:7px;margin-top:-3.5px;background: url(../img/common/sprite_component.png) no-repeat  -356px -317px;}
 .prevNnext li>p {display:block;float:left;overflow:visible;width:calc(100% - 114px);height:59px;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:16px;font-weight:400;line-height:60px;text-align:left;white-space:nowrap;}

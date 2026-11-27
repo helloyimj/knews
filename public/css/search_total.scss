@@ -1616,7 +1616,7 @@ input[type=checkbox]:checked::after {
   border-bottom: 1px solid #eee;
 }
 .popInner .pop_favorite_search .favorite_list_slider .favorite_list_box .top_date_line .date_big {
-  color: #00264f;
+  color: #212e4e;
   font-size: 18px;
   font-weight: 700;
 }
@@ -1730,14 +1730,26 @@ input[type=checkbox]:checked::after {
   .nation .right .country_news .tab_list {
     border-left: 1px solid #d7d7d7;
   }
-  .nation .right .country_news .tab_list .tab_swiper .swiper-wrapper {
-    transform: none !important;
+  /* 모바일(≤767) Swiper 슬라이드용 transform 은 유지 — PC~태블릿 구간만 고정 */
+  @media (min-width: 768px) {
+    .nation .right .country_news .tab_list .tab_swiper .swiper-wrapper {
+      transform: none !important;
+    }
   }
   .nation .right .country_news .list_img {
     height: auto;
     gap: 24px;
     padding: 12px;
     justify-content: space-between;
+    border-left: 1px solid #d7d7d7;
+  }
+  /* 진출전략보고서/출장자료 — 기본 규칙의 border-left:0 을 되살려 뉴스 패널(.list_img)과 왼쪽선 통일 */
+  .nation .right .country_news .panel.report .list,
+  .nation .right .country_news .panel.trip .list {
+    border-left: 1px solid #d7d7d7;
+  }
+  /* 해외무역관 — 위와 동일하게 왼쪽선 복원 (≤1023 에서는 아래 .office .list 의 border:0 이 뒤에서 덮어씀) */
+  .nation .right .office .list {
     border-left: 1px solid #d7d7d7;
   }
   .nation .right .country_news .list_img li {
@@ -1763,6 +1775,7 @@ input[type=checkbox]:checked::after {
   }
   .search_result .header_search .inner .logo {
     width: 134px;
+    height: 35px;
   }
   .search_result .search_result_wrap {
     padding-left: 0;
@@ -1906,7 +1919,6 @@ input[type=checkbox]:checked::after {
   }
   .nation .right .country_news .list {
     padding: 15px 0;
-    border: 0;
   }
   .nation .right .country_news .list a {
     padding: 4px 10px;
@@ -1948,7 +1960,6 @@ input[type=checkbox]:checked::after {
     height: auto;
     min-height: auto;
     padding: 12px 2px;
-    border: 0;
   }
   .pop_filter {
     display: block;
@@ -2233,6 +2244,14 @@ input[type=checkbox]:checked::after {
     display: block;
   }
 }
+/* PC~태블릿(≥768): tab_swiper 기본 Swiper 화살표 문자 숨김 — 모바일(≤767) 전 */
+@media (min-width: 768px) {
+  .nation .right .country_news .tab_list .tab_swiper .swiper-button-next:after,
+  .nation .right .country_news .tab_list .tab_swiper .swiper-button-prev:after {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .search_result .input_wrap {
     height: 200px;
@@ -2417,8 +2436,8 @@ input[type=checkbox]:checked::after {
     background: url("../img/search/ico/atomic_swiper_right.svg") no-repeat;
     background-size: cover;
   }
-  .search_result #contents .nation .right .country_news .swiper-button-prev,
-  .search_result #contents .nation .right .country_news .swiper-button-next:focus-visible{
+  .search_result #contents .nation .right .country_news .swiper-button-prev:focus-visible,
+  .search_result #contents .nation .right .country_news .swiper-button-next:focus-visible {
     outline-offset: -3px;
   }
   .search_result .search_wrap .board_area .sort li > a,
