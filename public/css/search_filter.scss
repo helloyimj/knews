@@ -1,0 +1,1872 @@
+@charset "utf-8";
+
+/* ============================================================
+ * search_filter.scss  —  신규 검색필터 템플릿 (sf_ 접두사 · 4단 그리드)
+ *
+ *  - 컴파일:  sass css/search_filter.scss css/search_filter.css
+ *  - total.scss 와 별개의 독립 파일 (신규 검색필터 세트). 기존 searchOptBox / optGrp / T1~T7 과 충돌하지 않음
+ *  - 클래스 규칙: sf_ + 소문자 + 언더바 (예: sf_row, sf_col_2, sf_date_range)
+ *  - 레이아웃: PC 4단(.sf_row) → ≤1023px 2단 → ≤767px 1단  (_media.scss 브레이크포인트 기준)
+ *  - 색상: 표준 6색(#4286ea / #8366d0 / #212e4e / #132f75 / #0f0f0f / #666) + 흰색 + 중립 회색 라인만 사용
+ *  - 포커스 링: 공통 :focus-visible(_util.scss, 안쪽 2중 링) 을 그대로 상속 (여기서 따로 정의하지 않음)
+ *  - 필수 표시: .req_mark  (파일 맨 아래 "공용" 영역 — 프로젝트 어디서든 사용 가능)
+ * ============================================================ */
+
+// ---------- 변수 ----------
+$sf-primary:   #4286ea;   // 주조색  (선택·호버)
+$sf-required:  #ff0000;   // 필수 입력 표시 (기존 .sort.required 의 빨강)
+$sf-secondary: #8366d0;   // 보조색  (탭 활성)
+$sf-navy:      #212e4e;   // 버튼·강조
+$sf-navy-dark: #132f75;   // 버튼 호버·안내문 강조
+$sf-text:      #0f0f0f;   // 기본 글자
+$sf-sub:       #666;      // 보조 글자·아이콘·placeholder
+$sf-line:      #ccc;      // 컨트롤 테두리 (중립)
+$sf-bg-soft:   #f5f5f5;   // 비활성/읽기전용 배경 (중립)
+$sf-disabled-text: #b3b2b2; // 비활성 컨트롤 글자 (기존 .searchOpt_wrap .inp_s:disabled)
+$sf-bg-box:    #f2f3f5;   // 필터 박스 배경 (기존 searchOpt_wrap 연회색 그대로)
+$sf-line-soft: #e0e1e3;   // 행(다단 분류) 구분선 (기존 searchOpt li+li 밑줄 그대로)
+$sf-radius:    2px;       // 각진 모서리
+$sf-h:         40px;      // 컨트롤 높이 (PC)
+$sf-gap:       20px;      // 그리드 간격
+
+// ---------- 아이콘 (SVG data-uri, 색상은 표준색 / 흰색) ----------
+$sf-ico-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.6'/%3E%3C/svg%3E");
+$sf-ico-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none' stroke='%23666' stroke-width='1.4'%3E%3Crect x='2' y='3.5' width='14' height='12' rx='1'/%3E%3Cpath d='M2 7.5h14M6 2v3M12 2v3'/%3E%3C/svg%3E");
+// 달력 아이콘 키보드 포커스 링 (프로젝트 공통 포커스 링과 같은 #212e4e 2px)
+$sf-ico-calendar-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='3' fill='none' stroke='%23212e4e' stroke-width='2'/%3E%3C/svg%3E");
+// 체크박스 체크 표시 24×24 (기존 sprite_component.png 의 체크와 같은 크기·위치). 켜짐=흰색, 비활성 켜짐=연회색
+$sf-ico-checkbox-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 11.5l5 5 8-9.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E");
+$sf-ico-checkbox-dis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 11.5l5 5 8-9.5' fill='none' stroke='%23d0d0d0' stroke-width='2.2'/%3E%3C/svg%3E");
+$sf-ico-check-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+$sf-ico-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1L1 13' fill='none' stroke='%230f0f0f' stroke-width='1.6'/%3E%3C/svg%3E");
+// 출발지/도착지 핀 (기존 sprite_component.png -375px -543px, 15×20 과 같은 위치 표시)
+$sf-ico-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='20' viewBox='0 0 15 20'%3E%3Cpath d='M7.5 1.4a5.2 5.2 0 0 0-5.2 5.2c0 3.9 5.2 11 5.2 11s5.2-7.1 5.2-11A5.2 5.2 0 0 0 7.5 1.4z' fill='none' stroke='%23222' stroke-width='1.4'/%3E%3Ccircle cx='7.5' cy='6.6' r='1.7' fill='none' stroke='%23222' stroke-width='1.4'/%3E%3C/svg%3E");
+
+// ============================================================
+// 1. 컨테이너  sf_box > sf_wrap > (sf_tab_bar) (sf_head) sf_form > sf_body + sf_foot, sf_toggle_bar
+// ============================================================
+.sf_box {
+  position: relative;
+  // 테두리가 없어져도 토글 버튼의 음수 margin-bottom(-23px)이 박스 밖으로 새지 않고 박스 안에서 적용되게 한다 (알약이 아래 경계에 반쯤 걸침)
+  display: flow-root;
+  width: 100%;
+  margin: 0 0 24px;
+  background: $sf-bg-box;
+  // 원본 .searchOptBox.on .searchOpt_wrap 처럼 테두리·둥근 모서리 없음 (바탕색 #f2f3f5만)
+  border: 0;
+  border-radius: 0;
+  color: $sf-text;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+
+  &, & *, & *::before, & *::after { box-sizing: border-box; }
+  button { font-family: inherit; }
+  [hidden] { display: none !important; }
+}
+
+// 안쪽 여백은 원본 .searchOpt_wrap(좌우 40px) · .searchOpt(위 10px) · li(위 20px / 아래 10px) · .optGrp(좌우 10px)와 같다
+.sf_wrap {
+  padding: 0 40px;
+}
+
+.sf_form { margin: 0; padding: 0; }
+.sf_hidden { display: none; }
+.sf_body { display: block; padding-top: 10px; }
+// 행과 행 사이 밑줄 — 기존 검색필터(typeTriple 등)의 다단 분류 구분선을 그대로 유지
+.sf_body > .sf_row + .sf_row {
+  border-top: 1px solid $sf-line-soft;
+}
+
+// 상단 제목줄 (선택)
+.sf_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid $sf-line-soft; // #e0e1e3 — 기존 searchOpt 구분선 회색
+
+  .sf_head_tools { display: flex; align-items: center; gap: 8px; }
+}
+.sf_title {
+  font-size: 18px;
+  font-weight: 700;
+  color: $sf-text;
+}
+
+// 탭 (페이지 탭 겸용 · 보조색 = 탭 활성)
+.sf_tab_bar {
+  margin: 0 -40px 10px;
+  padding: 0;
+  border-bottom: 1px solid $sf-line;
+
+  ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  li { margin: 0 0 -1px; flex: 1 1 0; min-width: 0; }
+  a {
+    display: block;
+    padding: 14px 12px;
+    border-right: 1px solid $sf-line;
+    border-bottom: 1px solid $sf-line;
+    background: #fff;
+    color: $sf-text;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    word-break: keep-all;
+  }
+  li:last-child a { border-right: 0; }
+  a:hover { color: $sf-secondary; }
+  a.sf_is_active {
+    background: $sf-secondary;
+    border-bottom-color: $sf-secondary;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+// ============================================================
+// 2. 4단 그리드  sf_row + sf_col_*
+// ============================================================
+.sf_row {
+  --sf-col-gap: #{$sf-gap}; // 열 사이 간격 (기간 입력을 정확히 1칸 폭으로 맞출 때 사용)
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px $sf-gap;
+  margin: 0;
+  padding: 20px 10px 10px; // 원본 .searchOpt>ul>li { padding:20px 0 10px } + .optGrp { padding:0 10px }
+}
+.sf_col_1 { grid-column: span 1; }
+.sf_col_2 { grid-column: span 2; }
+.sf_col_3 { grid-column: span 3; }
+.sf_col_full { grid-column: 1 / -1; }
+// 단독 검색창을 4칸 중 "가운데 2칸"에 배치 (과거 R500 등 가운데 정렬 막대형 검색창 대응) — 2단 이하에서는 전체 폭
+.sf_field.sf_col_center { grid-column: 2 / span 2; }
+// 행 전체를 가운데 정렬 — 쓰는 칸만큼만 모아서 가운데에 놓음
+// 트랙을 5등분 단위로 잡아 합 4(1+1+2 년도·월·주차)도 좌우 여백이 남음 (4등분이면 합 4는 풀폭)
+// 예: 1+1+1·2+1 ≈ 3/5, 1+1+2 ≈ 4/5 가운데
+// 기본(PC) 값이고, ≤1023px 2단 · ≤767px 1단은 아래 반응형 블록의 .sf_row 규칙이 그대로 덮어쓴다.
+// (:where 로 우선순위를 .sf_row 와 같게 두어 반응형 블록에서 별도 해제 규칙이 필요 없다)
+.sf_row:where(.sf_row_center) {
+  grid-template-columns: repeat(auto-fit, calc((100% - 4 * var(--sf-col-gap)) / 5));
+  justify-content: center;
+}
+
+.sf_field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+// <fieldset class="sf_field"> + <legend class="sf_label"> : 컨트롤이 2개 이상인 필드의 그룹 이름.
+// 브라우저 기본 테두리·여백을 없애고 일반 필드와 똑같이 보이게 한다.
+fieldset.sf_field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+// (_reset.scss 가 legend 를 화면 밖으로 숨기므로, 레이블로 보이게 되돌린다)
+legend.sf_label {
+  position: relative;
+  left: auto;
+  float: none;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+}
+// <label class="sf_field"> : 컨트롤이 1개인 필드는 레이블이 필드 전체를 감싼다 (id / for 불필요)
+label.sf_field { cursor: default; }
+// 같은 줄에서 레이블만 두 줄이 되면, 입력칸을 칸 아래에 붙여 위쪽을 맞춘다. 레이블이 모두 한 줄이면 남는 높이가 없어 위치가 같다.
+.sf_field > .sf_control {
+  margin-top: auto;
+}
+// 같은 줄의 한 칸에 안내 문구(.sf_hint)가 있어 칸 높이가 달라지면, 위 규칙 때문에 안내 없는 칸의 입력이 아래로 밀린다.
+// 안내가 있는 줄은 모든 칸의 입력을 레이블 바로 아래(위쪽)에 맞춘다.
+.sf_row:has(> .sf_field > .sf_hint:not(.sf_hint_label)) > .sf_field > .sf_control {
+  margin-top: 0;
+}
+// 레이블 보조 안내 (.sf_hint_label) — 기존 p.exclam(float:right)을 레이블 바로 뒤에 쓰던 모양
+//   마크업 순서 : 레이블(legend/label) → p.sf_hint.sf_hint_label → .sf_control   (기존 strong.sort → p.exclam → .opt 와 같은 순서)
+//   미디어쿼리 없이 글자 수(칸 폭)만으로 결정 : 레이블은 왼쪽 · 안내는 같은 줄 오른쪽 끝에 놓이다가,
+//   한 줄에 다 못 들어가면 안내가 레이블 아래 줄로 내려간다 (justify-content: space-between 이라 혼자 남은 안내는 왼쪽 정렬).
+//   ≤767px : 항상 레이블 아래 줄에 왼쪽 정렬로 표시 (아래 반응형 블록)
+//   * legend 는 float 을 주면 일반 요소가 되어 같은 줄에 안내를 놓을 수 있다.
+.sf_field:has(> .sf_hint_label) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+
+  > .sf_label { float: left; flex: 0 0 auto; width: auto; max-width: 100%; }
+  > .sf_hint_label { flex: 0 1 auto; margin: 0 0 8px; text-align: left; }
+  > .sf_control { flex: 0 0 100%; min-width: 0; margin-top: 0; }
+}
+// 체크박스 목록(.sf_check)은 칸 높이가 남을 때 위·아래 가운데에 놓는다 (안내 문구가 있는 줄도 동일). 다른 입력은 기존 규칙 그대로.
+.sf_field > .sf_control:has(> .sf_check),
+.sf_row:has(> .sf_field > .sf_hint:not(.sf_hint_label)) > .sf_field > .sf_control:has(> .sf_check) {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+// PC : 레이블 보조 안내 글자 15px (≤1023px 는 반응형 블록에서 13px)
+.sf_hint.sf_hint_label { font-size: 15px; }
+
+// 기본 = 상단 레이블(스택형). 가로 1줄이 꼭 필요할 때만 .sf_field.sf_label_inline
+.sf_label {
+  display: block;
+  position: relative;
+  margin: 0 0 8px;
+  color: $sf-text;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+// 레이블 + 도움말(?) 버튼 한 줄. <label> 안에는 버튼을 넣을 수 없어서 label 옆에 나란히 둔다
+.sf_label_row {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin: 0 0 8px;
+  .sf_label { margin: 0; }
+  .sf_help_btn { flex: 0 0 auto; }
+  .sf_btn_original { margin-left: auto; flex: 0 0 auto; }
+}
+.sf_field.sf_label_inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  .sf_label { flex: 0 0 auto; margin: 0; }
+  .sf_control { flex: 1 1 0; min-width: 0; margin-top: 0; }
+}
+
+.sf_control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+// ============================================================
+// 3. 입력 컨트롤
+// ============================================================
+.sf_input,
+.sf_select {
+  display: block;
+  width: 100%;
+  height: $sf-h;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid $sf-line;
+  border-radius: $sf-radius;
+  background-color: #fff;
+  color: $sf-text;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  vertical-align: middle;
+
+  &:hover { border-color: $sf-sub; }
+  &:focus { border-color: $sf-primary; }
+  // 비활성: 기존 .searchOpt_wrap .inp_s:disabled 와 같게 (흰 배경 · 연한 회색 글자 · 투명도 그대로)
+  &:disabled { background-color: #fff; color: $sf-disabled-text; opacity: 1; cursor: default; }
+  &::placeholder { color: $sf-sub; opacity: 1; }
+}
+
+// 여러 줄을 한 번에 보여주는 목록상자 (select size)
+.sf_select.sf_listbox {
+  height: auto;
+  min-height: 168px;
+  padding: 6px 8px;
+  background-image: none;
+  line-height: 1.45;
+}
+
+.sf_select {
+  padding-right: 36px;
+  background-image: $sf-ico-chevron;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+
+  // 빈 값(<option value="">선택</option> 등)이 선택된 상태는 placeholder 와 같은 색으로 표시
+  // (비활성 상태는 :disabled 색 유지, 드롭다운 안 일반 항목은 기본 글자색 유지)
+  &:not(:disabled):not(.sf_listbox):has(option[value=""]:checked) {
+    color: $sf-sub;
+  }
+  &:not(:disabled) {
+    option { color: $sf-text; }
+    option[value=""] { color: $sf-sub; }
+  }
+}
+
+// 인풋 + 버튼 / 셀렉트 + 인풋
+.sf_input_group {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+
+  > .sf_input,
+  > .sf_select { flex: 1 1 0; min-width: 0; }
+  > .sf_select:first-child:not(:last-child) { flex: 0 0 36%; }
+  > .sf_btn_sm,
+  > .sf_btn_sub,
+  > .sf_picker_btn { flex: 0 0 auto; }
+}
+
+// HS CODE 등 코드(1~2개) + 찾기 버튼
+.sf_code_lookup {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+
+  > .sf_input { flex: 1 1 0; min-width: 0; }
+  > .sf_input:nth-child(2) { flex: 2 1 0; }
+  > .sf_btn_sub { flex: 0 0 auto; }
+}
+
+// 한 레이블 아래 인풋·셀렉트 2~3개 균등 배치
+.sf_multi_group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px var(--sf-col-gap, #{$sf-gap}); // PC : 좌우 간격을 그리드 칸 간격(sf_col_*)과 같게 (1400px 이상 20px, 1399px 이하 16px). ≤1023px 는 12px
+}
+// .sf_multi_center : 인풋·셀렉트를 늘리지 않고 4단 그리드의 "1칸" 폭으로 고정하고, 묶음을 가운데에 놓는다 (개수가 2~3개여도 동일)
+//  - 2단 이하(≤1023px)에서는 칸 기준이 달라지므로 기본 균등 배치로 돌아간다
+.sf_multi_group.sf_multi_center {
+  grid-template-columns: repeat(auto-fit, calc((100% - 3 * var(--sf-col-gap)) / 4));
+  column-gap: var(--sf-col-gap);
+  justify-content: center;
+}
+// 3칸 필드(sf_col_3) 안에서는 바깥 폭이 3칸이므로 한 개를 "1칸" 폭((100% - 칸 사이 간격 2개) / 3)으로 맞춘다 — 예: 업종 대분류·중분류
+.sf_field.sf_col_3 .sf_multi_group.sf_multi_center {
+  grid-template-columns: repeat(auto-fit, calc((100% - 2 * var(--sf-col-gap)) / 3));
+}
+
+// 기간 (달력 2칸 + 물결표) + 프리셋
+.sf_date_range {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  // datepicker(datePickerController)가 입력 옆에 만드는 달력 버튼은 화면에서만 숨긴다.
+  // 입력 오른쪽의 달력 아이콘이 대신 보이고, 입력을 누르면 달력이 열린다. (키보드·스크린리더용 버튼은 그대로 유지)
+  // (datepicker.css 의 .date-picker-control:link 보다 우선하도록 a 선택자를 함께 쓴다)
+  // 달력은 이 버튼의 위치·높이를 기준으로 입력 아래(공간이 부족하면 위)에 열리므로,
+  // 버튼 높이는 입력과 같게 두고(입력을 가리지 않도록), 시작일은 왼쪽, 종료일은 가운데에 둔다.
+  > a.date-picker-control,
+  > button.date-picker-control {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 0;
+    width: 1px;
+    height: $sf-h;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    background: none;
+  }
+  > .sf_date_sep ~ a.date-picker-control,
+  > .sf_date_sep ~ button.date-picker-control { left: 50%; }
+
+  > .sf_input { flex: 1 1 0; min-width: 0; }
+}
+// 달력 아이콘은 입력의 배경 그림이다. 크기(--sf-ico)와 오른쪽 여백(--sf-ico-r)을 변수로 두어,
+// 압축 모양에서 값만 바꿔도 아이콘과 포커스 링이 함께 맞춰진다.
+.sf_date_input {
+  --sf-ico: 18px;
+  --sf-ico-r: 12px;
+  padding-right: 40px;
+  background-image: $sf-ico-calendar;
+  background-repeat: no-repeat;
+  background-size: var(--sf-ico) auto;
+  background-position: right var(--sf-ico-r) center;
+  cursor: pointer;
+}
+// 키보드로 달력 버튼(입력 바로 뒤의 a.date-picker-control, 화면에서는 숨김)에 포커스가 오면 아이콘 둘레에 링을 그린다.
+.sf_date_input:has(+ a.date-picker-control:focus-visible) {
+  background-image: $sf-ico-calendar, $sf-ico-calendar-ring;
+  background-size: var(--sf-ico) auto, calc(var(--sf-ico) + 6px) calc(var(--sf-ico) + 6px);
+  background-position: right var(--sf-ico-r) center, right calc(var(--sf-ico-r) - 3px) center;
+}
+.sf_date_sep {
+  flex: 0 0 auto;
+  color: $sf-sub;
+  font-size: 14px;
+}
+// 기간 입력을 좁은 칸(1칸)에 넣을 때 쓰는 압축 모양 (안쪽 여백·글자·아이콘 축소)
+@mixin sf-date-compact {
+  .sf_date_input {
+    padding: 0 24px 0 8px;
+    --sf-ico: 16px;
+    --sf-ico-r: 6px;
+    font-size: 13px;
+  }
+}
+// 기간 + 프리셋 : 기간 입력은 1칸 폭(최소 250px)이라 PC 전 구간에서 압축 모양 사용
+@media (min-width: 1024px) {
+  .sf_date_with_preset > .sf_date_range { gap: 4px; }
+  .sf_date_with_preset { @include sf-date-compact; }
+}
+// 화면폭 1400 이상 : 게시일(1칸) : 검색어(3칸) 배치 — 기간 입력이 1칸 안에 들어가도록 압축
+@media (min-width: 1400px) {
+  .sf_field.sf_col_1 > .sf_date_range { gap: 4px; }
+  .sf_field.sf_col_1 { @include sf-date-compact; }
+}
+// 화면폭 1024~1399 : 4단을 그대로 유지하고, 화면이 줄어드는 만큼 1칸 안의 기간 입력도 함께 줄인다.
+// 진행도 = (화면폭 - 1024px) / 375px  →  1024px 에서 최소값, 1399px 에서 최대값(1400 이상의 압축 모양과 같음).
+// 1023px 이하는 2단 배치로 바뀐다.
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .sf_field.sf_col_1 > .sf_date_range {
+    gap: clamp(2px, calc(2px + (100vw - 1024px) * 2 / 375), 4px);
+  }
+  .sf_field.sf_col_1 .sf_date_input {
+    padding: 0 clamp(18px, calc(18px + (100vw - 1024px) * 6 / 375), 24px) 0 clamp(4px, calc(4px + (100vw - 1024px) * 4 / 375), 8px);
+    --sf-ico-r: clamp(3px, calc(3px + (100vw - 1024px) * 3 / 375), 6px);
+    --sf-ico: clamp(12px, calc(12px + (100vw - 1024px) * 4 / 375), 16px);
+    font-size: clamp(11px, calc(11px + (100vw - 1024px) * 2 / 375), 13px);
+  }
+  .sf_field.sf_col_1 .sf_date_sep { font-size: 12px; }
+}
+// 검색(3칸) 필드 안의 셀렉트 : PC 4단에서는 정확히 1칸 폭 (칸 3개 + 간격 2개 기준)
+// ≤1023px(2단)는 반응형 블록에서 기존 36% 비율로, ≤479px 는 100% 로 되돌린다. (:where 로 우선순위를 기본 규칙과 같게 둠)
+:where(.sf_field.sf_col_3) > .sf_input_group > .sf_select:first-child:not(:last-child) {
+  flex: 0 0 calc((100% - 2 * var(--sf-col-gap, #{$sf-gap})) / 3);
+}
+.sf_preset_group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+// 기간 + 프리셋(1일·1주…) : 기간 입력은 4단 그리드의 "1칸" 폭, 프리셋 버튼은 그 오른쪽에 한 줄로 이어 붙인다
+.sf_date_with_preset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px var(--sf-col-gap, #{$sf-gap});
+
+  > .sf_date_range { flex: 0 0 calc((100% - 3 * var(--sf-col-gap, #{$sf-gap})) / 4); min-width: 250px; }
+  > .sf_preset_group { margin-top: 0; }
+}
+.sf_preset_btn {
+  display: inline-block;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid $sf-line;
+  border-radius: $sf-radius;
+  background: #fff;
+  color: $sf-text;
+  font-size: 13px;
+  line-height: 1;
+
+  &:hover { border-color: $sf-primary; color: $sf-navy-dark; }
+  &.sf_is_active { border-color: $sf-navy; background: $sf-navy; color: #fff; }
+}
+
+// ============================================================
+// 4. 라디오 · 체크 · 초성 인덱스
+// ============================================================
+.sf_choice_list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  min-height: $sf-h;
+}
+.sf_choice_group {
+  & + & { margin-top: 12px; }
+}
+.sf_choice_title {
+  display: block;
+  margin: 0 0 6px;
+  color: $sf-sub;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sf_radio,
+.sf_check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1px solid $sf-sub;
+    background-color: #fff;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+  // <label><input /> 글자</label> : 레이블이 input 을 감싼다 (id / for 불필요)
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $sf-text;
+    font-size: 14px;
+    line-height: 1.3;
+    cursor: pointer;
+    // 버튼처럼 연속 클릭할 때 글자가 드래그 선택(파란 블록)되는 것을 막는다
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+// 체크 표시: 기존 스프라이트(sprite_component.png)와 같은 모양을 CSS 로 그린다.
+// 파란 원 + 가운데 흰 점. 크기는 기존과 같은 24px (흰 점 지름 10px).
+// 체크박스도 기존과 같은 24px : 켜짐 = 파란 사각 + 흰 체크 (스프라이트 대신 CSS/SVG)
+.sf_radio input {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  // 전역/레거시 ::before·::after 표시 끄기 — sf radial-gradient 점만 사용
+  &::before,
+  &::after,
+  &:checked::before,
+  &:checked::after {
+    content: none;
+    display: none;
+  }
+  &:checked {
+    border-color: $sf-primary;
+    background-image: radial-gradient(circle, #fff 0, #fff 4.5px, $sf-primary 5px);
+  }
+}
+.sf_check input {
+  width: 24px;
+  height: 24px;
+  border-radius: $sf-radius;
+  // 전역 input[type=checkbox]::after(작은 체크) 끄기 — sf SVG 큰 체크만 사용
+  &::after,
+  &:checked::after {
+    content: none;
+    display: none;
+  }
+  &:checked {
+    border-color: $sf-primary;
+    background-color: $sf-primary;
+    background-image: $sf-ico-checkbox-on;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-origin: border-box;
+    background-size: 100% 100%;
+  }
+}
+.sf_radio input:disabled,
+.sf_check input:disabled { background-color: $sf-bg-soft; cursor: default; }
+.sf_radio label:has(> input:disabled),
+.sf_check label:has(> input:disabled),
+.sf_radio input:disabled + label,
+.sf_check input:disabled + label { cursor: default; }
+.sf_box button:disabled { cursor: default; }
+// 비활성 + 체크: 기존 스프라이트처럼 연회색 원 + 가운데 흰 점
+.sf_radio input:disabled:checked {
+  border-color: #f1f1f1;
+  background-image: radial-gradient(circle, #fff 0, #fff 4.5px, #f1f1f1 5px);
+}
+// 비활성 + 체크(체크박스): 연회색 사각 + 연회색 체크
+.sf_check input:disabled:checked {
+  border-color: #e9e9e9;
+  background-color: #f1f1f1;
+  background-image: $sf-ico-checkbox-dis;
+}
+
+// 초성 / 알파벳 인덱스 버튼
+// 국별 비교의 기존 목록 상자 (compare_dream .continent_list / .country_list)
+// 높이와 담기 버튼 크기는 예전 규칙을 그대로 쓰고, 칸 폭만 그리드 2칸으로 둔다.
+.sf_pick_list {
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+  max-height: 300px;
+  overflow: auto;
+  padding: 10px 20px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+}
+.sf_pick_row {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: $sf-text;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  &:hover,
+  &.sf_is_active { background: #ebf0f5; }
+}
+.sf_pick_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  &:hover { background: #ebf0f5; }
+}
+.sf_pick_name { color: $sf-text; font-size: 16px; }
+.sf_btn_keep {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: auto;
+  margin: 2.5px;
+  padding: 2px 20px;
+  border: 1px solid #9a9a9a;
+  border-radius: 2px;
+  background: #fff;
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.sf_pick_chip { margin: 6px 15px; }
+.sf_pick_remove {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $sf-navy;
+  cursor: pointer;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    width: 1px;
+    height: 10px;
+    background: #fff;
+  }
+  &::before { transform: rotate(45deg); }
+  &::after { transform: rotate(135deg); }
+}
+.sf_btn_original {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 25px 0 10px;
+  border: 1px solid #0f0f0f;
+  border-radius: 2px;
+  background: #fff;
+  color: $sf-text;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 28px;
+  white-space: nowrap;
+  cursor: pointer;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 5px;
+    height: 9px;
+    margin-top: -4.5px;
+    background: url(../img/common/sprite_component.png) no-repeat -313px -424px;
+  }
+  &:hover {
+    background: $sf-navy;
+    color: #fff;
+    &::before { background-position: -339px -424px; }
+  }
+}
+.sf_unit {
+  margin-left: auto;
+  color: $sf-sub;
+  font-size: 14px;
+  align-self: center;
+}
+
+.sf_index_bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sf_index_btn {
+  display: inline-block;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid $sf-line;
+  border-radius: $sf-radius;
+  background: #fff;
+  color: $sf-text;
+  font-size: 14px;
+  line-height: 1;
+  text-align: center;
+
+  &:hover { border-color: $sf-primary; color: $sf-navy-dark; }
+  // 원본 스크립트(.cho_search / .alpha_search)가 선택 시 붙이는 on 도 같은 모양
+  &.sf_is_active,
+  &.on { border-color: $sf-primary; background: $sf-primary; color: #fff; font-weight: 700; }
+}
+
+// ============================================================
+// 5. 레이어 선택 (버튼 → 패널)
+// ============================================================
+.sf_layer_picker { position: relative; }
+
+.sf_picker_btn {
+  display: block;
+  height: $sf-h;
+  padding: 0 36px 0 14px;
+  border: 1px solid $sf-line;
+  border-radius: $sf-radius;
+  background: #fff $sf-ico-chevron no-repeat right 14px center;
+  color: $sf-text;
+  font-size: 14px;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+
+  &:hover { border-color: $sf-sub; }
+}
+.sf_layer_picker > .sf_picker_btn { width: 100%; }
+// 출발지/도착지: 글자 버튼 대신 입력칸 안 오른쪽의 핀 아이콘. 버튼 글자는 스크린리더용으로 남긴다.
+.sf_layer_picker .sf_input_group {
+  position: relative;
+  > .sf_input { padding-right: 36px; }
+  > .sf_picker_btn {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    width: 15px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent $sf-ico-pin no-repeat center / 15px 20px;
+    color: transparent;
+    font-size: 0;
+    line-height: 0;
+    transform: translateY(-50%);
+    &:hover { border: 0; }
+  }
+}
+
+.sf_picker_panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  min-width: 100%;
+  max-width: 520px;
+  max-height: 340px;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid $sf-navy;
+  border-radius: $sf-radius;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+}
+.sf_layer_picker.sf_is_open > .sf_picker_panel,
+.sf_layer_picker.sf_is_ports_open > .sf_picker_panel { display: block; }
+// 레이어 안의 체크 목록은 한 줄에 하나씩
+.sf_picker_panel .sf_choice_list { display: block; .sf_check, .sf_radio { display: block; margin: 0 0 6px; } }
+
+// 출발지/도착지 레이어(원본 .sel_port_all / .sel_port 분리 동작)
+.sf_picker_panel:has(> .sf_picker_all) {
+  top: calc(100% - 1px);
+  max-width: none;
+  max-height: none;
+  padding: 10px;
+  overflow: visible;
+  border-color: $sf-line;
+  border-radius: 0;
+  box-shadow: none;
+  > .sf_picker_all,
+  > .sf_picker_ports { display: none; }
+}
+.sf_layer_picker.sf_is_open > .sf_picker_panel:has(> .sf_picker_all) > .sf_picker_all { display: block; }
+.sf_layer_picker.sf_is_ports_open > .sf_picker_panel:has(> .sf_picker_all) {
+  width: 700px;
+  max-width: calc(100vw - 40px);
+  padding: 24px 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+  > .sf_picker_ports { display: block; }
+}
+
+// 국가 / 항구 선택 레이어 내부 (원본 .dropDownBox)
+.sf_picker_drop {
+  position: relative;
+  & + .sf_picker_drop { margin-top: 10px; }
+  &:first-child > .sf_picker_list { z-index: 4; }
+  &.sf_is_open > .sf_picker_list { display: block; }
+}
+.sf_picker_drop_btn {
+  display: block;
+  width: 100%;
+  height: $sf-h;
+  padding: 0 36px 0 12px;
+  border: 1px solid $sf-line;
+  border-radius: 0;
+  background: #fff $sf-ico-chevron no-repeat right 13px center;
+  color: $sf-sub;
+  font-size: 15px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { border-color: $sf-sub; }
+}
+.sf_picker_list {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% - 1px);
+  z-index: 3;
+  width: 100%;
+  max-height: 200px;
+  margin: 0;
+  padding: 10px 0;
+  overflow-y: auto;
+  border: 1px solid $sf-line;
+  background: #fff;
+  list-style: none;
+
+  a {
+    display: block;
+    padding: 3px 12px;
+    color: $sf-text;
+    font-size: 15px;
+    line-height: 1.5;
+    text-decoration: none;
+    &:hover { background: $sf-bg-soft; color: $sf-primary; }
+  }
+}
+.sf_picker_port_list {
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sf_picker_title { margin: 0 0 8px; color: $sf-text; font-size: 16px; font-weight: 700; }
+.sf_picker_group_title { display: block; margin: 10px 0 6px; color: $sf-sub; font-size: 13px; font-weight: 700; }
+.sf_picker_ports_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  a, button {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid $sf-line;
+    border-radius: $sf-radius;
+    background: #fff;
+    color: $sf-text;
+    font-size: 13px;
+    text-decoration: none;
+    &:hover { border-color: $sf-primary; color: $sf-navy-dark; }
+  }
+}
+
+// ============================================================
+// 6. 버튼
+// ============================================================
+.sf_foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px; // 기존 .searchOpt .btn a+a { margin-left: 7px }
+  padding: 10px 0 25px; // 기존 .searchOpt .btn { padding-top:10px } + .searchOpt { margin-bottom:25px }
+}
+// 회색 박스 밖의 하단 버튼 줄 (기존 .searchOptBox .btn_line 과 같이 흰 배경)
+.sf_box_group {
+  background: #fff;
+  > .sf_box { margin-bottom: 0; }
+  > .sf_foot_out { padding: 20px 0 28px; }
+}
+
+.sf_btn_reset,
+.sf_btn_primary {
+  // 기존 .btnC 규격: min-width 240 · 높이 54(+테두리 2) · 18px / 500 · letter-spacing -0.5px
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 240px;
+  height: 56px;
+  padding: 0 15px;
+  border: 1px solid $sf-navy;
+  border-radius: $sf-radius;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .2s;
+}
+// 흰 바탕 + 남색 테두리 (기존 .btnC)
+.sf_btn_reset {
+  background: #fff;
+  color: $sf-navy;
+  &:hover { background: $sf-navy; color: #fff; }
+}
+// 남색 바탕 (기존 .btnC.Navy) — 호버 시 파랑
+.sf_btn_primary {
+  background: $sf-navy;
+  color: #fff;
+  &:hover { border-color: $sf-primary; background: $sf-primary; }
+}
+
+// 인풋 옆 소형 버튼 — 기존 .btnC_s 규격: min-width 77 · 높이 38(+테두리 2) · 좌우 20 · 15px / 400 · letter-spacing -0.5px
+.sf_btn_sub,
+.sf_btn_sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 77px;
+  height: $sf-h;
+  padding: 0 20px;
+  border: 1px solid $sf-navy;
+  border-radius: $sf-radius;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .2s;
+}
+.sf_btn_sub {
+  background: #fff;
+  color: $sf-navy;
+  &:hover { background: $sf-navy; color: #fff; }
+  // 기존 btnC_s.Gray : 회색 바탕, 흰 글자
+  &.sf_btn_gray {
+    border-color: #666;
+    background: #666;
+    color: #fff;
+    &:hover { border-color: #666; background: #666; color: #fff; }
+  }
+}
+.sf_btn_sm.sf_btn_primary {
+  min-width: 77px;
+  height: $sf-h;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.sf_btn_close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: $sf-radius;
+  background: transparent $sf-ico-close no-repeat center;
+  &:hover { background-color: #fff; }
+}
+
+// ============================================================
+// 7. 안내 · 도움말
+// ============================================================
+.sf_hint {
+  margin: 6px 0 0;
+  color: $sf-sub;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sf_hint_accent {
+  // color: $sf-navy-dark;
+  font-weight: 500;
+}
+// 안내 문구 앞 "i" 아이콘 — 기존 p.exclam 에서 쓰던 이미지를 그대로 사용 (클라이언트 요청으로 유지)
+//   .sf_hint_icon          : ico_exclam.png        (기존 p.exclam)
+//   .sf_hint_icon_orange   : sprite_component.png  (기존 p.exclam.Orange — 원본 스프라이트 -356px -124px)
+.sf_hint_icon {
+  position: relative;
+  padding-left: 24px;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 18px;
+    height: 18px;
+    background: url("../img/common/ico_exclam.png") no-repeat center / 18px 18px;
+  }
+}
+.sf_hint_icon.sf_hint_icon_orange::before {
+  background: url("../img/common/sprite_component.png") no-repeat -356px -124px;
+}
+// 선택한 국가: 기존 .tit_line 의 아래 구분선. 안내 문구가 레이블 아래로 내려온 뒤에도 체크 목록 위에 둔다.
+.sf_label_row + .sf_hint {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d9d9d9;
+}
+.sf_body > .sf_hint { margin: 0 0 6px; }
+
+// 물음표 도움말 버튼 · 말풍선 — 기존 .detailSch_area .ico_guide · .totalSearchBox .guide_s 디자인 그대로
+.sf_help_btn {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d2d2d2;
+  color: #666;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  vertical-align: top;
+  cursor: pointer;
+}
+.sf_tooltip {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  box-sizing: border-box;
+  width: 247px;
+  max-width: calc(100vw - 40px);
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.5;
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 54px;
+    bottom: -6px;
+    width: 11px;
+    height: 6px;
+    background: url("../img/common/guide_s_arrB.png") no-repeat;
+  }
+}
+.sf_help_btn:hover + .sf_tooltip,
+.sf_help_btn:focus-visible + .sf_tooltip,
+.sf_help_btn.on + .sf_tooltip,
+.sf_help_btn[aria-expanded="true"] + .sf_tooltip { display: block; }
+
+// ============================================================
+// 8. 열기 / 닫기 토글
+// ============================================================
+// 기존 .searchOptBox .boxBtn 의 알약(pill) 버튼을 그대로 이어 쓴다.
+//  - 박스 아래 테두리에 반쯤 걸쳐 가운데에 놓인다 (기존 margin-bottom:-23px)
+//  - 열림 / 상세 검색 : 흰 알약, 테두리 #ddd, 검은 글자, hover #ddd  (기존 .searchOptBox.on .boxBtn)
+//  - 접힘(.sf_is_collapsible 이면서 .sf_is_open 없음) : 파란 알약 + 파란 선 한 줄, hover 파랑 (기존 닫힌 .searchOptBox)
+.sf_toggle_bar {
+  position: relative;
+  height: 45px;
+  margin: 0 0 -23px;
+  font-size: 0;
+  text-align: center;
+}
+.sf_toggle_btn {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 220px;
+  height: 45px;
+  padding: 0 20px;
+  border: 1px solid #ddd;
+  border-radius: 23px;
+  background: #fff;
+  font-size: 0;
+  text-align: center;
+  vertical-align: top;
+  cursor: pointer;
+  transition: .2s;
+  &:hover { background: #ddd; }
+}
+.sf_toggle_text {
+  display: inline-block;
+  overflow: hidden;
+  padding-right: 20px;
+  background: url("../img/common/ico_arrB_s_black.png") no-repeat right center;
+  color: $sf-text;
+  font-family: "Roboto", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 43px;
+}
+.sf_box.sf_is_open .sf_toggle_text { background-image: url("../img/common/ico_arrT_s_black.png"); }
+// 버튼이 박스 아래로 23px 나오므로 아래 간격을 더 둔다
+.sf_box:has(> .sf_wrap > .sf_toggle_bar) { margin-bottom: 40px; }
+
+// 상태 클래스
+.sf_box:not(.sf_is_open) .sf_is_detail { display: none; }
+.sf_box.sf_is_collapsible:not(.sf_is_open) {
+  // 접힘: 회색 패널이 사라지고 파란 선 한 줄 위에 알약만 남는다
+  border-width: 0 0 1px;
+  border-color: #74acff;
+  border-radius: 0;
+  background: #fff;
+  .sf_wrap { padding: 0; }
+  .sf_body,
+  .sf_foot { display: none; }
+  .sf_toggle_btn {
+    border-color: #74acff;
+    &:hover { background: #4286ea; }
+  }
+  .sf_toggle_text {
+    background-image: url("../img/common/ico_arrB_s_blue.png");
+    color: #4286ea;
+  }
+  .sf_toggle_btn:hover .sf_toggle_text {
+    background-image: url("../img/common/ico_arrB_s_white.png");
+    color: #fff;
+  }
+}
+// 비활성 필드: 기존 .searchOptBox .sort.disabled 레이블색(rgba(0,0,0,.5)) 그대로, 컨트롤은 투명도를 낮추지 않는다
+.sf_field.sf_is_disabled {
+  .sf_label { color: rgba(0, 0, 0, .5); }
+}
+
+// ============================================================
+// 10. 레거시 목록 보정 (inp_r · inp_c · inp_c_s) : 레이블이 입력칸을 감싸는 마크업
+//  - total.css 는 입력칸을 `.inp_r > input` 처럼 직계 자식으로 찾아 숨기고, 레이블의 :before 스프라이트를 마크로 쓴다.
+//  - 레이블이 입력칸을 감싸면(<span class="inp_r"><label><input>전체</label></span>) 직계 자식 규칙이 맞지 않아
+//    기본 라디오/체크박스가 함께 보인다. 여기서 감싸진 입력칸을 숨기고, 상태별 마크는 :has() 로 레이블에 붙인다.
+//  - 이 파일은 검색옵션 4개 페이지에서만 불러오므로 total.css 는 건드리지 않는다.
+// ============================================================
+// 라디오 (.inp_r) : 입력칸은 투명하게 레이블 안 왼쪽 위에 깔고, 마크는 레이블 :before 스프라이트
+.inp_r > label > input[type=radio] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.inp_r > label:has(> input[type=radio]:checked):before { background-position: -312px -10px; }
+.inp_r > label:has(> input[type=radio]:disabled):before { background-position: -230px -259px; cursor: default; }
+.inp_r > label:has(> input[type=radio]:disabled:checked):before { background-position: -312px -54px; }
+
+// 체크박스 (.inp_c)
+.inp_c > label > input[type=checkbox] {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  z-index: 0;
+  width: 26px;
+  height: 23px;
+  margin: 0;
+  border: none;
+  box-sizing: content-box;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.inp_c > label:has(> input[type=checkbox]:checked):before { background-position: -98px -259px; }
+.inp_c > label:has(> input[type=checkbox]:disabled):before { background-position: -54px -259px; }
+.inp_c > label:has(> input[type=checkbox]:disabled:checked):before { background-position: -142px -259px; }
+.inp_c > label:has(> input[type=checkbox]:disabled) { color: #b6b6b6; cursor: default; }
+
+// 작은 체크박스 (.inp_c_s) : 마크는 레이블 배경 이미지
+.inp_c_s > label > input[type=checkbox] {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  z-index: 0;
+  width: 16px;
+  height: 12px;
+  margin: 0;
+  border: none;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.inp_c_s > label:has(> input[type=checkbox]:checked) { background-image: url("../img/common/inp_check_s_on.png"); }
+.inp_c_s > label:has(> input[type=checkbox]:disabled) { background-image: url("../img/common/inp_check_s_disable.png"); color: #b6b6b6; cursor: default; }
+.inp_c_s > label:has(> input[type=checkbox]:disabled:checked) { background-image: url("../img/common/inp_check_s_on.png"); opacity: 0.55; }
+
+// 키보드 포커스: 투명한 입력칸 대신 레이블에 외곽선
+.inp_r > label:has(> input:focus-visible),
+.inp_c > label:has(> input:focus-visible),
+.inp_c_s > label:has(> input:focus-visible) { outline: 2px solid #4286ea; outline-offset: 2px; }
+
+// ============================================================
+// 9. 반응형  (_media.scss 기준: 1399 / 1023 / 767 / 479)
+// ============================================================
+// PC 축소
+@media (max-width: 1399px) {
+  .sf_row { --sf-col-gap: 16px; gap: 18px 16px; }
+}
+
+// 모바일 / 태블릿 : 4단 → 2단
+@media (max-width: 1023px) {
+  // ≤1023px : 위 15px · 아래 15px, 좌우 0 (.optGrp 좌우 패딩 없음)
+  .sf_row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 15px 0; }
+  .sf_col_2,
+  .sf_col_3 { grid-column: span 1; } // 1:3 배치(게시일 + 검색어)도 2단에서는 1:1
+  .sf_col_full,
+  .sf_field.sf_col_center { grid-column: 1 / -1; }
+  .sf_date_with_preset > .sf_date_range { flex: 0 1 360px; }
+  .sf_row.sf_row_center > .sf_col_3 { grid-column: 1 / -1; } // 가운데 정렬 행의 3칸 필드(연/월/주차 등)는 2단에서도 한 줄 전체
+  // 가운데 정렬 행의 1칸·2칸 필드는 2단·1단에서도 한 줄을 차지하고, 폭을 360px 로 제한해 가운데에 놓는다 (전수조사 연·월·주차)
+  .sf_row.sf_row_center > .sf_col_1,
+  .sf_row.sf_row_center > .sf_col_2 { grid-column: 1 / -1; justify-self: center; width: min(100%, 360px); }
+  .sf_multi_group { column-gap: 12px; }
+  .sf_input_group > .sf_select:first-child:not(:last-child) { flex: 0 0 36%; } // 검색(3칸) 필드의 1칸 폭 셀렉트도 2단에서는 기존 36%
+  .sf_hint.sf_hint_label { font-size: 13px; }
+  .sf_multi_group.sf_multi_center,
+  .sf_field.sf_col_3 .sf_multi_group.sf_multi_center { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 12px; justify-content: stretch; }
+  // 라디오 · 체크박스: 기존 ≤1023px 규격 — 항목 폭 25%(여백 0 · 오른쪽 안쪽 여백 10px), 표시 20x20, 항목 위아래 간격 8px
+  .sf_choice_list:has(> .sf_radio, > .sf_check) { column-gap: 0; row-gap: 8px; }
+  .sf_choice_list > .sf_radio,
+  .sf_choice_list > .sf_check { box-sizing: border-box; width: 25%; margin: 0; padding-right: 10px; }
+  .sf_radio input,
+  .sf_check input { width: 20px; height: 20px; }
+  .sf_radio input:checked { background-image: radial-gradient(circle, #fff 0, #fff 4px, $sf-primary 4.5px); }
+  .sf_radio input:disabled:checked { background-image: radial-gradient(circle, #fff 0, #fff 4px, #f1f1f1 4.5px); }
+  // 레이어 안 목록은 한 줄에 하나씩 쌓이는 모양을 그대로 둔다
+  .sf_picker_panel .sf_choice_list > .sf_radio,
+  .sf_picker_panel .sf_choice_list > .sf_check { width: auto; padding-right: 0; }
+  .sf_hint_icon { padding-left: 20px; }
+  .sf_hint_icon::before { width: 15px; height: 15px; background-size: 15px 15px; }
+  .sf_hint_icon.sf_hint_icon_orange::before { width: 16px; height: 16px; background-position: -284px -98px; background-size: 360px auto; }
+  .sf_tab_bar a { padding: 12px 8px; font-size: 14px; }
+  // 하단 버튼: 기존 .btnC ≤1023px 규격 (min-width 120 · 높이 32 · 13px)
+  .sf_btn_reset,
+  .sf_btn_primary { min-width: 120px; height: 34px; font-size: 13px; line-height: 32px; }
+  .sf_btn_sm.sf_btn_primary { height: $sf-h; font-size: 15px; line-height: 1; }
+  // 열기/닫기 버튼: 기존 ≤1023px 규격 (149 x 33)
+  .sf_toggle_bar { height: 33px; margin-bottom: -17px; }
+  .sf_toggle_btn { width: 149px; height: 33px; padding: 0 15px; border-radius: 17px; }
+  .sf_toggle_text { padding-right: 15px; background-size: auto 6px; font-size: 13px; line-height: 31px; }
+  .sf_box:has(> .sf_wrap > .sf_toggle_bar) { margin-bottom: 32px; }
+}
+
+// 폰 : 1단
+@media (max-width: 767px) {
+  .sf_wrap { padding: 0 20px; } // 원본 ≤767px : .searchOpt_wrap { padding:0 20px }
+  .sf_tooltip { width: 180px; br { display: none; } } // 원본 ≤767px : .totalSearchBox .guide_s
+  .sf_tab_bar { margin: 0 -20px 10px; }
+  .sf_row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sf_col_2,
+  .sf_col_3,
+  .sf_col_full { grid-column: 1 / -1; }
+  .sf_choice_list > .sf_radio,
+  .sf_choice_list > .sf_check { width: 50%; } // 기존 ≤767px : .radioNcheck>li { width:50% }
+  .sf_picker_panel .sf_choice_list > .sf_radio,
+  .sf_picker_panel .sf_choice_list > .sf_check { width: auto; }
+  // 검색범위처럼 한 줄 가로 정렬이 필요한 목록 (.sf_choice_inline) : 이 목록만 ≤767px 50% 규칙을 풀고 가로로 나열한다
+  .sf_choice_list.sf_choice_inline { column-gap: 16px; }
+  .sf_choice_list.sf_choice_inline > .sf_radio,
+  .sf_choice_list.sf_choice_inline > .sf_check { width: auto; padding-right: 0; }
+  .sf_tab_bar li { flex: 1 1 50%; }
+  .sf_tab_bar li:nth-child(2n) a { border-right: 0; }
+  .sf_date_with_preset > .sf_date_range { flex: 1 1 100%; }
+  // 하단 버튼(.sf_btn_reset / .sf_btn_primary)은 ≤1023px 의 원래 .btnC 크기(min-width 120 · 높이 34 · 13px)를 그대로 유지
+  .sf_picker_panel { max-width: none; }
+  .sf_field.sf_label_inline { display: block; .sf_label { margin: 0 0 8px; } }
+}
+
+// 소형 폰
+@media (max-width: 479px) {
+  .sf_title { font-size: 16px; }
+  // 기간(.sf_date_range)만 예외 : 479px 이하에서도 시작/종료 입력 2개를 한 줄(1열)에 둔다.
+  // 폭이 좁으므로 안쪽 여백·글자·아이콘은 압축 모양으로 줄이고, 물결표(~)는 그대로 보인다.
+  .sf_date_range { gap: 4px; @include sf-date-compact; }
+  .sf_input_group { flex-wrap: wrap; }
+  .sf_input_group > .sf_select:first-child:not(:last-child) { flex: 1 1 100%; }
+  .sf_code_lookup { flex-wrap: wrap; }
+  .sf_code_lookup > .sf_input { flex: 1 1 100%; }
+}
+
+// ============================================================
+// 국별 비교(#43) — 원본 마크업(.country_sel_wrap / .sel_country_wrap) 그대로 쓰는 영역
+//  원본은 .compare_dream .cont_data 안에서만 스타일이 먹으므로, sf_box 안에서도 같은 모양이 되도록 같은 규칙을 옮겨 둔다.
+//  (JS는 원본 클래스 그대로 .continent_list>li / .country_list>li / .sel_country_list / .btn_remove / .btn_original / .btn_search 를 잡는다)
+// ============================================================
+.sf_box .country_sel_wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  .continent_box,
+  .country_box { position: relative; width: calc(50% - 15px); padding-top: 20px; }
+  .continent_box .h3,
+  .country_box .h3 { color: $sf-text; font-size: 20px; }
+  .continent_box .continent_list,
+  .country_box .country_list {
+    height: 300px;
+    margin: 5px 0 0;
+    padding: 10px 20px;
+    border: 1px solid #d9d9d9;
+    background-color: #fff;
+    overflow-y: auto;
+    overflow-x: hidden;
+    list-style: none;
+  }
+  .continent_box .continent_list > li,
+  .country_box .country_list > li { color: $sf-text; font-size: 16px; cursor: pointer; }
+  .continent_box .continent_list > li:hover,
+  .continent_box .continent_list > li.active,
+  .continent_box .continent_list > li:active { background-color: #ebf0f5; color: $sf-text; }
+  .country_box .country_list > li { display: flex; justify-content: space-between; align-items: center; }
+  .country_box .country_list > li .txt { color: $sf-text; font-size: 16px; }
+  .country_box .country_list > li .btnC { min-width: auto; margin: 2.5px; padding: 2px 20px; color: $sf-text; font-size: 14px; }
+  .country_box .country_list > li:hover { background-color: #ebf0f5; }
+}
+.sf_box .sel_country_wrap {
+  position: relative;
+  margin: 20px 0 25px;
+  .tit_line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d9d9d9;
+  }
+  .tit_line .h3 { color: $sf-text; font-size: 20px; }
+  .btn_original {
+    display: inline-block;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    width: auto;
+    height: 30px;
+    padding-right: 25px;
+    padding-left: 10px;
+    border: 1px solid #0f0f0f;
+    border-radius: 2px;
+    background: transparent;
+    color: $sf-text;
+    font-size: 13px;
+    line-height: 30px;
+    font-weight: 400;
+    text-align: center;
+    transition: .2s;
+    vertical-align: top;
+    cursor: pointer;
+  }
+  .btn_original:before {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 5px;
+    height: 9px;
+    margin-top: -4.5px;
+    background: url("../img/common/sprite_component.png") no-repeat -313px -424px;
+    transition: none;
+    content: '';
+  }
+  .btn_original:hover { background: $sf-navy; color: #fff; }
+  .btn_original:hover:before { background-position: -339px -424px; }
+  .sel_country_list { display: flex; flex-wrap: wrap; margin: 0; padding: 20px 10px; list-style: none; }
+  .sel_country_list li { margin: 6px 15px; }
+  .sel_country_list li .inp_c { display: inline-flex; align-items: center; margin: 7px 0; }
+  // 원본 .inp_c 는 content-box 기준이라, sf_box 의 border-box 전역 설정을 되돌린다
+  .sel_country_list .inp_c,
+  .sel_country_list .inp_c > input,
+  .sel_country_list .inp_c > label { box-sizing: content-box; }
+  .sel_country_list .btn_remove {
+    display: inline-flex;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: $sf-navy;
+    cursor: pointer;
+  }
+  .sel_country_list .btn_remove::before,
+  .sel_country_list .btn_remove::after {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    width: 1px;
+    height: 10px;
+    background-color: #fff;
+    content: '';
+  }
+  .sel_country_list .btn_remove::before { transform: rotate(45deg); }
+  .sel_country_list .btn_remove::after { transform: rotate(135deg); }
+}
+@media (max-width: 640px) {
+  .sf_box .country_sel_wrap .continent_box,
+  .sf_box .country_sel_wrap .country_box { width: 100%; }
+  .sf_box .country_sel_wrap .country_box { padding-top: 0; }
+  .sf_box .sel_country_wrap .sel_country_list { padding: 20px 0; }
+}
+
+// =============================================================================
+// 검색 도움말 레이어 (?) — 통합검색 상세검색의 "검색 도움말" 패널
+// 마크업: .sf_help_btn[aria-controls="id"] 를 누르면 id 가 같은 .schHelp_area 에 .on 을 붙여 연다.
+// 구 totalSearch.css 에서 이동 (전역 영향 없도록 .sf_box 안쪽으로 한정)
+// =============================================================================
+.sf_box .schHelp_area {
+  display: none;
+  position: absolute;
+  left: auto; // 전역 .schHelp_area(left:50% / translateX) 덮어쓰기
+  right: 0;
+  top: 55px;
+  max-width: 640px;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  z-index: 20;
+  box-shadow: 0 5px 20px 0 rgba(0, 0, 0, .08);
+  transform: none;
+  text-align: left;
+  &.on { display: block; }
+  .search_tit {
+    display: block;
+    padding: 12px 25px 15px 25px;
+    border-bottom: 1px solid #d7d7d7;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 700;
+    box-sizing: border-box;
+  }
+  .help_cont {
+    padding: 20px 25px;
+    .list_dotBlack { margin-bottom: 15px; }
+    .list_dotBlack > li { font-size: 15px; line-height: 1.6em; }
+    .list_dotBlack > li::before { top: 9px; }
+    .guide + .guide { margin-top: 30px; }
+    .guide .guide_box { padding: 15px 20px; background: #f4f5f7; box-sizing: border-box; }
+    .guide .guide_tit { margin-bottom: 10px; font-weight: 500; }
+    .guide .guide_txt { padding-left: 20px; margin-bottom: 10px; font-size: 15px; color: #666; }
+    .guide .guide_tit + .guide_txt { margin-top: -5px; }
+    .guide .guide_box .box_tit { font-size: 15px; color: #4286ea; font-weight: 500; }
+    .guide .guide_box .box_tit .txt_gray { display: block; color: #666; font-weight: 400; line-height: 20px; }
+    .guide .guide_box .exArea { position: relative; padding-left: 37px; margin-top: 5px; box-sizing: border-box; }
+    .guide .guide_box .exArea .ex {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 31px;
+      height: 19px;
+      border-radius: 20px;
+      box-sizing: border-box;
+      background: #212e4e;
+      font-size: 14px;
+      color: #fff;
+      text-align: center;
+    }
+    .guide .guide_box .exArea .ex::before { content: ''; position: absolute; left: 20px; top: 23px; display: block; width: 1px; height: 14px; background: #4286ea; }
+    .guide .guide_box .exArea .ex::after { content: ''; position: absolute; left: 20px; top: 36px; display: block; width: 14px; height: 1px; background: #4286ea; }
+    .guide .guide_box .exArea .ex_tit { font-size: 15px; font-weight: 500; color: #212e4e; }
+    .guide .guide_box .exArea .ex_txt { padding-top: 4px; font-size: 15px; color: #666; }
+    .guide .guide_box + .guide_box { margin-top: 10px; }
+  }
+  .btn_close {
+    position: absolute;
+    right: 27px;
+    top: 22px;
+    display: block;
+    width: 17px;
+    height: 17px;
+    border: 0;
+    background: url(../img/common/ico_close_detaiolSch.png) no-repeat;
+    cursor: pointer;
+    > span { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 1px; border: none; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  }
+}
+@media (max-width: 1041px) {
+  .sf_box .schHelp_area { top: 45px; right: 0; width: 100%; }
+  .sf_box .schHelp_area .search_tit { padding: 12px 15px; font-size: 17px; }
+  .sf_box .schHelp_area .btn_close { top: 15px; right: 15px; width: 14px; height: 14px; background-size: 14px auto; }
+  .sf_box .schHelp_area .help_cont { padding: 15px; }
+  .sf_box .schHelp_area .help_cont .list_dotBlack > li { font-size: 13px; }
+  .sf_box .schHelp_area .help_cont .list_dotBlack > li::before { top: 7px; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box { padding: 12px 15px; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .box_tit { font-size: 14px; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .box_tit .txt_gray { font-size: 13px; margin-top: 5px; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .exArea { padding-left: 0; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .exArea .ex_tit { margin-bottom: 3px; font-size: 13px; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .exArea .ex_txt { font-size: 13px; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .exArea .ex { position: static; display: flex; margin: 8px 0; }
+  .sf_box .schHelp_area .help_cont .guide .guide_box .exArea .ex::before,
+  .sf_box .schHelp_area .help_cont .guide .guide_box .exArea .ex::after { display: none; }
+  .sf_box .schHelp_area .help_cont .guide .guide_txt { font-size: 13px; margin-bottom: 10px; }
+}
+
+// =============================================================================
+// 가이드 전용 (AS-IS 통합검색 상세검색 미리보기) — 구 totalSearch.css 에서 이동
+// 사용처: _dream_search_option_sample.html, _dream_search_option_전수조사_시각화.html 의 .cat-preview (AS-IS)
+// :where(.cat-preview) 로 범위를 한정하고 우선순위는 원본과 동일 (전역 영향 없음)
+// =============================================================================
+:where(.cat-preview) .totalSearchBox {
+  position:relative;
+  width:940px;
+  margin:-100px auto 0 auto;
+  padding-top:0px;
+  transition:0.2s;
+  z-index:100;
+}
+:where(.cat-preview) .totalSearchBox .btn_close {
+  position:absolute;
+  right:0;
+  top:-49px;
+  overflow:hidden;
+  width:29px;
+  height:29px;
+  background:url(../img/common/searchBox_close.png) no-repeat center;
+  text-indent:-999px;
+}
+:where(.cat-preview) .totalSearchBox {
+  animation:searchBoxAni 0.5s forwards ease-out;
+}
+:where(.cat-preview) .totalSearchBox .guide_s {
+  display:none;
+  position:absolute;
+  top:-83px;
+  left:-74px;
+  width:247px;
+  padding:7px 10px;
+  background:#222;
+  border-radius:5px;
+  font-size:12px;
+  color:#fff;
+  z-index:1;
+  box-sizing:border-box;
+  font-weight:300;
+}
+:where(.cat-preview) .totalSearchBox .guide_s:before {
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-6px;
+  margin-left:-5.5px;
+  display:block;
+  width:11px;
+  height:6px;
+  background:url(../img/common/guide_s_arrB.png) no-repeat;
+}
+:where(.cat-preview) .totalSearchBox .ico_guide:hover+.guide_s {
+  display:block;
+}
+:where(.cat-preview) .detailSch_area {
+  display:none;
+  position:absolute;
+  left:0;
+  top:55px;
+  width:100%;
+  z-index:1;
+}
+:where(.cat-preview) .detailSch_area.on {
+  display:block;
+}
+:where(.cat-preview) .detailSch_area .search_tit {
+  display:block;
+  padding:12px 25px 15px 25px;
+  border-bottom:1px solid #d7d7d7;
+  text-align:left;
+  font-size:20px;
+  font-weight:700;
+  box-sizing:border-box;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt {
+  padding:0 25px;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox.on .searchOpt_wrap {
+  padding:0;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp {
+  padding:0;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.sort {
+  width:130px;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt {
+  width:calc(100% - 130px) !important;
+  margin-left:130px;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .inp_c>label {
+  line-height:18px;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .radioNcheck li+li {
+  margin-left:15px;
+}
+:where(.cat-preview) .detailSch_area .w_schWord {
+  width:calc(100% + 17px);
+  margin-left:-17px;
+  font-size:0;
+}
+:where(.cat-preview) .detailSch_area .w_schWord>input {
+  width:calc(33.333% - 17px);
+  margin-left:17px;
+}
+:where(.cat-preview) .detailSch_area .w_schNation {
+  width:calc(100% + 17px);
+  margin-left:-17px;
+  font-size:0;
+}
+:where(.cat-preview) .detailSch_area .w_schNation>.inp_s {
+  width:calc(33.333% - 17px);
+  margin-left:17px;
+}
+:where(.cat-preview) .detailSch_area .guide_txt {
+  text-align:left;
+  padding-left:130px;
+  box-sizing:border-box;
+  font-size:15px;
+}
+:where(.cat-preview) .detailSch_area .inp_t::-webkit-input-placeholder {
+  /* Chrome/Opera/Safari */color:#666;
+  font-family:'Roboto','Noto Sans KR',굴림,Gulim,돋움,Dotum, Sans-serif;
+}
+:where(.cat-preview) .detailSch_area .ico_guide {
+  display:inline-block;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#d2d2d2;
+  font-size:13px;
+  line-height:18px;
+  color:#666;
+  text-align:center;
+  font-weight:500;
+  vertical-align:top;
+}
+:where(.cat-preview) .detailSch_area .schDate .inp_t {
+  max-width:140px;
+}
+:where(.cat-preview) .detailSch_area .schDate>span {
+  display:inline-block;
+  width:30px;
+  height:40px;
+  vertical-align:top;
+  font-size:15px;
+  color:#666;
+  text-align:center;
+  line-height:40px;
+}
+:where(.cat-preview) .detailSch_area .schCode {
+  font-size:0;
+}
+:where(.cat-preview) .detailSch_area .schCode .inp_t {
+  width:290px;
+  margin-right:10px;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt>ul>li.typeForm {
+  text-align:left;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt>ul>li.typeForm .inp_s {
+  width:215px;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt>ul>li.typeForm .optGrp+.optGrp {
+  float:right;
+}
+:where(.cat-preview) .detailSch_area .typeForm .optGrp {
+  width:auto;
+}
+:where(.cat-preview) .detailSch_area .btn_close {
+  position:absolute;
+  right:27px;
+  top:22px;
+  display:block;
+  width:17px;
+  height:17px;
+  background:url(../img/common/ico_close_detaiolSch.png) no-repeat;
+}
+:where(.cat-preview) .detailSch_area .btn_close>span {
+  position:absolute;
+  top:0;
+  left:0;
+  width:1px;
+  height:1px;
+  margin:1px;
+  border:none;
+  overflow:hidden;
+  clip:rect(0, 0, 0, 0);
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .btn .btnC {
+  background:transparent;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .btn .btnC.Navy {
+  background:#212e4e;
+}
+@media (max-width: 1041px) {
+  :where(.cat-preview) .totalSearchBox {
+    width:90%;
+    margin-top:-57px;
+  }
+  :where(.cat-preview) .totalSearchBox .btn_close {
+    top:-39px;
+    width:19px;
+    height:19px;
+    background-size:auto 19px;
+  }
+  :where(.cat-preview) .detailSch_area .search_tit {
+    padding:12px 15px;
+    font-size:17px;
+  }
+  :where(.cat-preview) .detailSch_area {
+    top:45px;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt {
+    padding:0 15px;
+  }
+  :where(.cat-preview) .totalSearchBox .detailSch_area .btn_close {
+    top:15px;
+    right:15px;
+    width:14px;
+    height:14px;
+    background-size:14px auto;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt {
+    width:calc(100% - 100px) !important;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .radioNcheck {
+    position:relative;
+    top:-4px;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .radioNcheck li {
+    width:auto;
+  }
+  :where(.cat-preview) .detailSch_area .w_schWord {
+    width:100%;
+    margin-left:0;
+  }
+  :where(.cat-preview) .detailSch_area .w_schWord>input {
+    width:100%;
+    margin-left:0;
+  }
+  :where(.cat-preview) .detailSch_area .w_schNation {
+    width:100%;
+    margin-left:0;
+  }
+  :where(.cat-preview) .detailSch_area .w_schNation>.inp_s {
+    width:100%;
+    margin-left:0;
+  }
+  :where(.cat-preview) .detailSch_area .guide_txt {
+    padding-left:100px;
+    padding-bottom:5px;
+    font-size:13px;
+  }
+  :where(.cat-preview) .detailSch_area .schDate .inp_t {
+    width:115px;
+  }
+  :where(.cat-preview) .detailSch_area .schDate>span {
+    width:20px;
+    height:30px;
+    line-height:30px;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.sort {
+    overflow:visible;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt>ul>li.typeForm .optGrp+.optGrp {
+    float:inherit;
+  }
+  :where(.cat-preview) .detailSch_area .schCode .inp_t {
+    width:150px;
+    margin-right:5px;
+  }
+  :where(.cat-preview) .totalSearchBox .ico_guide:hover+.guide_s {
+    display:none;
+  }
+  :where(.cat-preview) .totalSearchBox .guide_s {
+    left:-43px;
+    top:-90px;
+    width:180px;
+  }
+  :where(.cat-preview) .totalSearchBox .guide_s br {
+    display:none;
+  }
+}
+@media (max-width: 768px) {
+  :where(.cat-preview) .detailSch_area .guide_txt {
+    padding-left:0;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt {
+    width:100% !important;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.sort {
+    margin-bottom:10px;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt>ul>li.typeForm .optGrp+.optGrp {
+    margin-top:10px;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .radioNcheck li {
+    margin-right:10px;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .radioNcheck li+li {
+    margin-left:0;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .btn .btnC {
+    width:100%;
+  }
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .btn a+a {
+    margin-left:0;
+    margin-top:7px;
+  }
+}
+@media (max-width: 360px) {
+  :where(.cat-preview) .detailSch_area .schDate .inp_t {
+    width:100%;
+    max-width:100%;
+  }
+  :where(.cat-preview) .detailSch_area .schDate .inp_t:first-child {
+    margin-bottom:0;
+  }
+  :where(.cat-preview) .detailSch_area .schDate>span {
+    width:100%;
+    height:20px;
+    line-height:20px;
+    text-align:center;
+  }
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .schDate .btn-line {
+  display: inline-block;
+  margin-left:10px;
+  vertical-align: bottom;
+}
+:where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .schDate .btn-line .btnC_s {
+  margin-bottom: 10px;
+}
+@media (max-width: 768px) {
+  :where(.cat-preview) .detailSch_area .searchOptBox .searchOpt .optGrp>.opt .schDate .btn-line {
+    margin-left:0px;
+  }
+}
+
+@keyframes searchBoxAni {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}

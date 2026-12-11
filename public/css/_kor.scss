@@ -1163,7 +1163,7 @@ p.txt+.txtGrayBox {margin-top:10px;}
 .compare_Btn{display:inline-block;padding:0 15px;border:1px solid #111111;box-sizing:border-box;border-radius:3px;}
 .compare_Btn>span{position:relative;display:block;height:38px;padding-right:35px;font-size:15px;line-height:40px;
     // color: #111;
-    color:#0f0f0f;background:url(../../common/img/common/icon_compare_Btn.png) no-repeat right center;}
+    color:#0f0f0f;background:url(../img/common/icon_compare_Btn.png) no-repeat right center;}
 .compare_Btn.Green {border:1px solid #008580;transition:0.3s all;}
 .compare_Btn.Green>span {background:none;color:#008580}
 .compare_Btn.Green>span:before {content:'';position:absolute;right:0;top:50%;display:block;width:19px;height:17px;margin-top:-8.5px;background: url(../img/common/sprite_component.png) no-repeat  -167px -303px;}
@@ -1173,11 +1173,11 @@ p.txt+.txtGrayBox {margin-top:10px;}
 .compareSeting_Btn{display:inline-block;padding:0 15px;border:1px solid #111111;box-sizing:border-box;border-radius:3px;}
 .compareSeting_Btn>span{display:block;height:38px;padding-right:35px;font-size:15px;line-height:40px;
     // color: #111;
-    color:#0f0f0f;background:url(../../common/img/common/icon_compareSeting_Btn.png) no-repeat right center;}
+    color:#0f0f0f;background:url(../img/common/icon_compareSeting_Btn.png) no-repeat right center;}
 .compareOne_Btn{display:inline-block;padding:0 15px;border:1px solid #111111;box-sizing:border-box;border-radius:3px;}
 .compareOne_Btn>span{display:block;height:38px;padding-right:30px;font-size:15px;line-height:40px;
     // color: #111;
-    color:#0f0f0f;background:url(../../common/img/common/icon_compareOne_Btn.png) no-repeat right 1px center;}
+    color:#0f0f0f;background:url(../img/common/icon_compareOne_Btn.png) no-repeat right 1px center;}
 
 .compareOne_Btn.Blue {border:1px solid #4286ea;transition:0.3s all;}
 .compareOne_Btn.Blue>span {position:relative;background-image:url(../img/common/icon_compareOne_Btn_blue.png);color:#4286ea}
@@ -2291,9 +2291,9 @@ text-align:center;letter-spacing:-.5px;transition:.2s;}
 .multi_Dot_Info .btnC_s{position:absolute;right:50px;top:20px;padding:0 20px;}
 .multi_Dot_Info .infoTit {padding-left:160px;text-align:center;font-size:20px;font-weight:500;letter-spacing:-.5px;}
 .btnView_web{display:inline-block;width:87px;padding:0 15px;background:#4286ea;box-sizing:border-box;border-radius:2px;}
-.btnView_web>span{display:block;height:40px;padding-left:27px;font-size:15px;line-height:40px;color:#fff;background:url(../../common/img/common/ico_viewWeb.png) no-repeat left center;}
+.btnView_web>span{display:block;height:40px;padding-left:27px;font-size:15px;line-height:40px;color:#fff;background:url(../img/common/ico_viewWeb.png) no-repeat left center;}
 .btnView_report{display:inline-block;width:100px;padding:0 15px;border:1px solid #4286ea;box-sizing:border-box;border-radius:2px;}
-.btnView_report>span{display:block;height:39px;padding-left:27px;font-size:15px;line-height:39px;color:#4286ea;background:url(../../common/img/common/ico_viewReport.png) no-repeat left center;}
+.btnView_report>span{display:block;height:39px;padding-left:27px;font-size:15px;line-height:39px;color:#4286ea;background:url(../img/common/ico_viewReport.png) no-repeat left center;}
 .multi_Dot_Info .btn {position:absolute;right:50px;top:22px;font-size:0;}
 .multi_Dot_Info .btn button+button {margin-left:5px;}
 
@@ -2414,7 +2414,7 @@ text-align:center;letter-spacing:-.5px;transition:.2s;}
     color:#0f0f0f;font-size:15px;line-height:17px;text-align:left;z-index:1;cursor:pointer;box-sizing:border-box;letter-spacing:0.5px;}
 .inp_c_s>input[type=checkbox]:checked+label{background:url(../img/common/inp_check_s_on.png) no-repeat 0 0;}
 .inp_c_s>input[type=checkbox]:disabled+label{background:url(../img/common/inp_check_s_disable.png) no-repeat 0 0;cursor:default;color:#b6b6b6;}
-.inp_c_s>input[type=checkbox]:disabled:checked+label{background:url(../img/common/inp_check_s_on_disable.png) no-repeat 0 0;cursor:default;color:#b6b6b6;}
+.inp_c_s>input[type=checkbox]:disabled:checked+label{background:url(../img/common/inp_check_s_on.png) no-repeat 0 0;cursor:default;color:#b6b6b6;opacity:0.55;}
 
 .searchOptBox.VerDreamAI .searchOpt .optGrp.typeHalf {width:calc(68% - 40px);margin-right:0;}
 .searchOptBox.VerDreamAI .searchOpt .optGrp.nationFilter .selectBox.typeChk .defaultBtn {padding-left:12px;color:#666;font-size:16px;}
@@ -2571,7 +2571,7 @@ text-align:center;letter-spacing:-.5px;transition:.2s;}
 .foreign_investment .box_step1{overflow-x:auto;overflow-y:hidden;padding-bottom:80px;margin-bottom:0;}
 .foreign_investment .box_step1 ul{min-width:1440px;}
 .foreign_investment .box_step1 ul li{min-height:220px;}
-.foreign_investment .box_step1 ul li.no::after{content:"NO";width:calc(100% + 55px);position:absolute;left:50%;bottom:-65px;height:55px;padding-top:30px;box-sizing:border-box;background:url(https://dream.kotra.or.kr/type/news/img/7_investment/foreign_investment_No.png) no-repeat left top;background-size:100% auto;z-index:2;font-size:18px;font-weight:500;text-align:center;color:#4286ea}
+.foreign_investment .box_step1 ul li.no::after{content:"NO";width:calc(100% + 55px);position:absolute;left:50%;bottom:-65px;height:55px;padding-top:30px;box-sizing:border-box;background:url(https://dream.kotra.or.kr/img/7_investment/foreign_investment_No.png) no-repeat left top;background-size:100% auto;z-index:2;font-size:18px;font-weight:500;text-align:center;color:#4286ea}
 
 .box_step1.item4 ul li{width:calc(25% - 45px);margin-right:60px;}
 .box_step1.item4 ul li:nth-of-type(4n){margin-right:0;}
@@ -2601,14 +2601,14 @@ text-align:center;letter-spacing:-.5px;transition:.2s;}
 .businessInformation .btnArea .btnI{max-width:380px;width:100%;}
 .businessInformation .exclamS{margin-top:25px;}
 .topImg_bottomTxt{width:100%;}
-.topImg_bottomTxt .topImg{display:table;width:100%;height:270px;background:url(../../news/img/7_investment/img_businessInformation_Main.png) no-repeat center center;background-size:cover;}
+.topImg_bottomTxt .topImg{display:table;width:100%;height:270px;background:url(../img/7_investment/img_businessInformation_Main.png) no-repeat center center;background-size:cover;}
 .topImg_bottomTxt .topImg>p{display:table-cell;width:100%;vertical-align:middle;font-size:40px;line-height:1em;letter-spacing:-1px;color:#fff;font-weight:bold;text-align:center;}
 .topImg_bottomTxt .bottomTxt{padding:40px 45px 25px 45px;box-sizing:border-box;background-color:#f2f3f5;}
 .topImg_bottomTxt .bottomTxt ul{font-size:0;}
 .topImg_bottomTxt .bottomTxt ul li{display:inline-block;vertical-align:top;width:50%;padding-right:20px;box-sizing:border-box;margin-bottom:15px;}
 .topImg_bottomTxt .bottomTxt ul li .txtMid{font-weight:normal;margin-bottom:0;}
 .topImg_bottomTxt .bottomTxt ul li .txt:nth-of-type(n+2){margin-top:5px;}
-.txt.Tel{padding-left:25px;box-sizing:border-box;background:url(../../news/img/7_investment/icon_txtTel.png) no-repeat left top 5px;font-weight:500;}
+.txt.Tel{padding-left:25px;box-sizing:border-box;background:url(../img/7_investment/icon_txtTel.png) no-repeat left top 5px;font-weight:500;}
 
 /* 02.상품,산업 > .상품DB POP_HSK_CODE */
 #pop_HSK_CODE{max-width:940px;width:90%;}

@@ -1,0 +1,3663 @@
+[
+  {
+    "typePath": "img/board/blankImg_bookThumb.png",
+    "imgPath": "img/board/blankImg_bookThumb.png",
+    "typeSize": 3561,
+    "imgSize": 3561,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/blankImg_thumb_default.png",
+    "imgPath": "img/board/blankImg_thumb_default.png",
+    "typeSize": 3197,
+    "imgSize": 3197,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/blankImg_thumbList.png",
+    "imgPath": "img/board/blankImg_thumbList.png",
+    "typeSize": 2845,
+    "imgSize": 2845,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/icn_scope.png",
+    "imgPath": "img/board/icn_scope.png",
+    "typeSize": 1576,
+    "imgSize": 1576,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/ico_lock.png",
+    "imgPath": "img/board/ico_lock.png",
+    "typeSize": 1139,
+    "imgSize": 1139,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/ico_noArticle_white.png",
+    "imgPath": "img/board/ico_noArticle_white.png",
+    "typeSize": 2122,
+    "imgSize": 2122,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/ico_noArticle.png",
+    "imgPath": "img/board/ico_noArticle.png",
+    "typeSize": 2170,
+    "imgSize": 2170,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/ico_report_blue.png",
+    "imgPath": "img/board/ico_report_blue.png",
+    "typeSize": 1192,
+    "imgSize": 1192,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/img_opentype01.png",
+    "imgPath": "img/board/img_opentype01.png",
+    "typeSize": 4784,
+    "imgSize": 4784,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/board/img_opentype04.png",
+    "imgPath": "img/board/img_opentype04.png",
+    "typeSize": 4582,
+    "imgSize": 4582,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/favicon_news.ico",
+    "imgPath": "img/common/favicon_news.ico",
+    "typeSize": 1150,
+    "imgSize": 1150,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/file_etc.png",
+    "imgPath": "img/common/file_etc.png",
+    "typeSize": 1199,
+    "imgSize": 1199,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/file_excel.png",
+    "imgPath": "img/common/file_excel.png",
+    "typeSize": 1284,
+    "imgSize": 1284,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/file_hwp.png",
+    "imgPath": "img/common/file_hwp.png",
+    "typeSize": 1327,
+    "imgSize": 1327,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/file_pdf.png",
+    "imgPath": "img/common/file_pdf.png",
+    "typeSize": 1385,
+    "imgSize": 1385,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/file_ppt.png",
+    "imgPath": "img/common/file_ppt.png",
+    "typeSize": 1254,
+    "imgSize": 1254,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/file_word.png",
+    "imgPath": "img/common/file_word.png",
+    "typeSize": 1277,
+    "imgSize": 1277,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_AE.png",
+    "imgPath": "img/common/flag/flag_AE.png",
+    "typeSize": 2113,
+    "imgSize": 2113,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_AR.png",
+    "imgPath": "img/common/flag/flag_AR.png",
+    "typeSize": 2449,
+    "imgSize": 2449,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_AT.png",
+    "imgPath": "img/common/flag/flag_AT.png",
+    "typeSize": 1942,
+    "imgSize": 1942,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_AU.png",
+    "imgPath": "img/common/flag/flag_AU.png",
+    "typeSize": 3180,
+    "imgSize": 3180,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_AZ.png",
+    "imgPath": "img/common/flag/flag_AZ.png",
+    "typeSize": 2424,
+    "imgSize": 2424,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BD.png",
+    "imgPath": "img/common/flag/flag_BD.png",
+    "typeSize": 2429,
+    "imgSize": 2429,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BE.png",
+    "imgPath": "img/common/flag/flag_BE.png",
+    "typeSize": 2056,
+    "imgSize": 2056,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BG.png",
+    "imgPath": "img/common/flag/flag_BG.png",
+    "typeSize": 1983,
+    "imgSize": 1983,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BI.png",
+    "imgPath": "img/common/flag/flag_BI.png",
+    "typeSize": 2946,
+    "imgSize": 2946,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BR.png",
+    "imgPath": "img/common/flag/flag_BR.png",
+    "typeSize": 3388,
+    "imgSize": 3388,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BW.png",
+    "imgPath": "img/common/flag/flag_BW.png",
+    "typeSize": 1977,
+    "imgSize": 1977,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_BY.png",
+    "imgPath": "img/common/flag/flag_BY.png",
+    "typeSize": 3347,
+    "imgSize": 3347,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CA.png",
+    "imgPath": "img/common/flag/flag_CA.png",
+    "typeSize": 2486,
+    "imgSize": 2486,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CH.png",
+    "imgPath": "img/common/flag/flag_CH.png",
+    "typeSize": 2081,
+    "imgSize": 2081,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CI.png",
+    "imgPath": "img/common/flag/flag_CI.png",
+    "typeSize": 2050,
+    "imgSize": 2050,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CL.png",
+    "imgPath": "img/common/flag/flag_CL.png",
+    "typeSize": 2296,
+    "imgSize": 2296,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CN.png",
+    "imgPath": "img/common/flag/flag_CN.png",
+    "typeSize": 2500,
+    "imgSize": 2500,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CO.png",
+    "imgPath": "img/common/flag/flag_CO.png",
+    "typeSize": 2076,
+    "imgSize": 2076,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CU.png",
+    "imgPath": "img/common/flag/flag_CU.png",
+    "typeSize": 2785,
+    "imgSize": 2785,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_CZ.png",
+    "imgPath": "img/common/flag/flag_CZ.png",
+    "typeSize": 2410,
+    "imgSize": 2410,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_DE.png",
+    "imgPath": "img/common/flag/flag_DE.png",
+    "typeSize": 2002,
+    "imgSize": 2002,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_DK.png",
+    "imgPath": "img/common/flag/flag_DK.png",
+    "typeSize": 2098,
+    "imgSize": 2098,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_DO.png",
+    "imgPath": "img/common/flag/flag_DO.png",
+    "typeSize": 3375,
+    "imgSize": 3375,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_DZ.png",
+    "imgPath": "img/common/flag/flag_DZ.png",
+    "typeSize": 2827,
+    "imgSize": 2827,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_EC.png",
+    "imgPath": "img/common/flag/flag_EC.png",
+    "typeSize": 3415,
+    "imgSize": 3415,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_EG.png",
+    "imgPath": "img/common/flag/flag_EG.png",
+    "typeSize": 2792,
+    "imgSize": 2792,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_ES.png",
+    "imgPath": "img/common/flag/flag_ES.png",
+    "typeSize": 3394,
+    "imgSize": 3394,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_ET.png",
+    "imgPath": "img/common/flag/flag_ET.png",
+    "typeSize": 3533,
+    "imgSize": 3533,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_FI.png",
+    "imgPath": "img/common/flag/flag_FI.png",
+    "typeSize": 2040,
+    "imgSize": 2040,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_FJ.png",
+    "imgPath": "img/common/flag/flag_FJ.png",
+    "typeSize": 3399,
+    "imgSize": 3399,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_FR.png",
+    "imgPath": "img/common/flag/flag_FR.png",
+    "typeSize": 2059,
+    "imgSize": 2059,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_GB.png",
+    "imgPath": "img/common/flag/flag_GB.png",
+    "typeSize": 2977,
+    "imgSize": 2977,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_GE.png",
+    "imgPath": "img/common/flag/flag_GE.png",
+    "typeSize": 2325,
+    "imgSize": 2325,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_GH.png",
+    "imgPath": "img/common/flag/flag_GH.png",
+    "typeSize": 2376,
+    "imgSize": 2376,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_GR.png",
+    "imgPath": "img/common/flag/flag_GR.png",
+    "typeSize": 2229,
+    "imgSize": 2229,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_GT.png",
+    "imgPath": "img/common/flag/flag_GT.png",
+    "typeSize": 2925,
+    "imgSize": 2925,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_HK.png",
+    "imgPath": "img/common/flag/flag_HK.png",
+    "typeSize": 3146,
+    "imgSize": 3146,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_HR.png",
+    "imgPath": "img/common/flag/flag_HR.png",
+    "typeSize": 3206,
+    "imgSize": 3206,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_HU.png",
+    "imgPath": "img/common/flag/flag_HU.png",
+    "typeSize": 2021,
+    "imgSize": 2021,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_ID.png",
+    "imgPath": "img/common/flag/flag_ID.png",
+    "typeSize": 1937,
+    "imgSize": 1937,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_IL.png",
+    "imgPath": "img/common/flag/flag_IL.png",
+    "typeSize": 2462,
+    "imgSize": 2462,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_IN.png",
+    "imgPath": "img/common/flag/flag_IN.png",
+    "typeSize": 2423,
+    "imgSize": 2423,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_IQ.png",
+    "imgPath": "img/common/flag/flag_IQ.png",
+    "typeSize": 2619,
+    "imgSize": 2619,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_IR.png",
+    "imgPath": "img/common/flag/flag_IR.png",
+    "typeSize": 2855,
+    "imgSize": 2855,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_IT.png",
+    "imgPath": "img/common/flag/flag_IT.png",
+    "typeSize": 2034,
+    "imgSize": 2034,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_JO.png",
+    "imgPath": "img/common/flag/flag_JO.png",
+    "typeSize": 2762,
+    "imgSize": 2762,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_JP.png",
+    "imgPath": "img/common/flag/flag_JP.png",
+    "typeSize": 2102,
+    "imgSize": 2102,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_KE.png",
+    "imgPath": "img/common/flag/flag_KE.png",
+    "typeSize": 3119,
+    "imgSize": 3119,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_KG.png",
+    "imgPath": "img/common/flag/flag_KG.png",
+    "typeSize": 3706,
+    "imgSize": 3706,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_KH.png",
+    "imgPath": "img/common/flag/flag_KH.png",
+    "typeSize": 3150,
+    "imgSize": 3150,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_KW.png",
+    "imgPath": "img/common/flag/flag_KW.png",
+    "typeSize": 2243,
+    "imgSize": 2243,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_KZ.png",
+    "imgPath": "img/common/flag/flag_KZ.png",
+    "typeSize": 3241,
+    "imgSize": 3241,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_LA.png",
+    "imgPath": "img/common/flag/flag_LA.png",
+    "typeSize": 2260,
+    "imgSize": 2260,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_LK.png",
+    "imgPath": "img/common/flag/flag_LK.png",
+    "typeSize": 2846,
+    "imgSize": 2846,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_MA.png",
+    "imgPath": "img/common/flag/flag_MA.png",
+    "typeSize": 2495,
+    "imgSize": 2495,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_MM.png",
+    "imgPath": "img/common/flag/flag_MM.png",
+    "typeSize": 2589,
+    "imgSize": 2589,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_MN.png",
+    "imgPath": "img/common/flag/flag_MN.png",
+    "typeSize": 2536,
+    "imgSize": 2536,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_MX.png",
+    "imgPath": "img/common/flag/flag_MX.png",
+    "typeSize": 3170,
+    "imgSize": 3170,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_MY.png",
+    "imgPath": "img/common/flag/flag_MY.png",
+    "typeSize": 2977,
+    "imgSize": 2977,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_MZ.png",
+    "imgPath": "img/common/flag/flag_MZ.png",
+    "typeSize": 3314,
+    "imgSize": 3314,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_NA.png",
+    "imgPath": "img/common/flag/flag_NA.png",
+    "typeSize": 3464,
+    "imgSize": 3464,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_NG.png",
+    "imgPath": "img/common/flag/flag_NG.png",
+    "typeSize": 2005,
+    "imgSize": 2005,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_NL.png",
+    "imgPath": "img/common/flag/flag_NL.png",
+    "typeSize": 2039,
+    "imgSize": 2039,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_NZ.png",
+    "imgPath": "img/common/flag/flag_NZ.png",
+    "typeSize": 2893,
+    "imgSize": 2893,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_OM.png",
+    "imgPath": "img/common/flag/flag_OM.png",
+    "typeSize": 2414,
+    "imgSize": 2414,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PA.png",
+    "imgPath": "img/common/flag/flag_PA.png",
+    "typeSize": 2303,
+    "imgSize": 2303,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PE.png",
+    "imgPath": "img/common/flag/flag_PE.png",
+    "typeSize": 1974,
+    "imgSize": 1974,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PH.png",
+    "imgPath": "img/common/flag/flag_PH.png",
+    "typeSize": 3076,
+    "imgSize": 3076,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PK.png",
+    "imgPath": "img/common/flag/flag_PK.png",
+    "typeSize": 2605,
+    "imgSize": 2605,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PL.png",
+    "imgPath": "img/common/flag/flag_PL.png",
+    "typeSize": 1940,
+    "imgSize": 1940,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PT.png",
+    "imgPath": "img/common/flag/flag_PT.png",
+    "typeSize": 3235,
+    "imgSize": 3235,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_PY.png",
+    "imgPath": "img/common/flag/flag_PY.png",
+    "typeSize": 3134,
+    "imgSize": 3134,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_QA.png",
+    "imgPath": "img/common/flag/flag_QA.png",
+    "typeSize": 2553,
+    "imgSize": 2553,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_RO.png",
+    "imgPath": "img/common/flag/flag_RO.png",
+    "typeSize": 2095,
+    "imgSize": 2095,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_RS.png",
+    "imgPath": "img/common/flag/flag_RS.png",
+    "typeSize": 3330,
+    "imgSize": 3330,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_RU.png",
+    "imgPath": "img/common/flag/flag_RU.png",
+    "typeSize": 2032,
+    "imgSize": 2032,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_RW.png",
+    "imgPath": "img/common/flag/flag_RW.png",
+    "typeSize": 2620,
+    "imgSize": 2620,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_SA.png",
+    "imgPath": "img/common/flag/flag_SA.png",
+    "typeSize": 3434,
+    "imgSize": 3434,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_SC.png",
+    "imgPath": "img/common/flag/flag_SC.png",
+    "typeSize": 2950,
+    "imgSize": 2950,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_SE.png",
+    "imgPath": "img/common/flag/flag_SE.png",
+    "typeSize": 2089,
+    "imgSize": 2089,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_SG.png",
+    "imgPath": "img/common/flag/flag_SG.png",
+    "typeSize": 2517,
+    "imgSize": 2517,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_SK.png",
+    "imgPath": "img/common/flag/flag_SK.png",
+    "typeSize": 2903,
+    "imgSize": 2903,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_SN.png",
+    "imgPath": "img/common/flag/flag_SN.png",
+    "typeSize": 2343,
+    "imgSize": 2343,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_TH.png",
+    "imgPath": "img/common/flag/flag_TH.png",
+    "typeSize": 2019,
+    "imgSize": 2019,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_TN.png",
+    "imgPath": "img/common/flag/flag_TN.png",
+    "typeSize": 2855,
+    "imgSize": 2855,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_TR.png",
+    "imgPath": "img/common/flag/flag_TR.png",
+    "typeSize": 2574,
+    "imgSize": 2574,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_TW.png",
+    "imgPath": "img/common/flag/flag_TW.png",
+    "typeSize": 1763,
+    "imgSize": 1763,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_TZ.png",
+    "imgPath": "img/common/flag/flag_TZ.png",
+    "typeSize": 3036,
+    "imgSize": 3036,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_UA.png",
+    "imgPath": "img/common/flag/flag_UA.png",
+    "typeSize": 2041,
+    "imgSize": 2041,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_UG.png",
+    "imgPath": "img/common/flag/flag_UG.png",
+    "typeSize": 2605,
+    "imgSize": 2605,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_US.png",
+    "imgPath": "img/common/flag/flag_US.png",
+    "typeSize": 3440,
+    "imgSize": 3440,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_UZ.png",
+    "imgPath": "img/common/flag/flag_UZ.png",
+    "typeSize": 2481,
+    "imgSize": 2481,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_VN.png",
+    "imgPath": "img/common/flag/flag_VN.png",
+    "typeSize": 2352,
+    "imgSize": 2352,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_ZA.png",
+    "imgPath": "img/common/flag/flag_ZA.png",
+    "typeSize": 3205,
+    "imgSize": 3205,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_ZM.png",
+    "imgPath": "img/common/flag/flag_ZM.png",
+    "typeSize": 2444,
+    "imgSize": 2444,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/flag/flag_ZW.png",
+    "imgPath": "img/common/flag/flag_ZW.png",
+    "typeSize": 3309,
+    "imgSize": 3309,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/guide_s_arrB.png",
+    "imgPath": "img/common/guide_s_arrB.png",
+    "typeSize": 1014,
+    "imgSize": 1014,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/icn-location.png",
+    "imgPath": "img/common/icn-location.png",
+    "typeSize": 405,
+    "imgSize": 405,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_arrB_s_black.png",
+    "imgPath": "img/common/ico_arrB_s_black.png",
+    "typeSize": 1050,
+    "imgSize": 1050,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_arrB_s_blue.png",
+    "imgPath": "img/common/ico_arrB_s_blue.png",
+    "typeSize": 1049,
+    "imgSize": 1049,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_arrB_s_white.png",
+    "imgPath": "img/common/ico_arrB_s_white.png",
+    "typeSize": 1022,
+    "imgSize": 1022,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_arrT_s_black.png",
+    "imgPath": "img/common/ico_arrT_s_black.png",
+    "typeSize": 2913,
+    "imgSize": 2913,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_close_detaiolSch.png",
+    "imgPath": "img/common/ico_close_detaiolSch.png",
+    "typeSize": 1136,
+    "imgSize": 1136,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_down_white.png",
+    "imgPath": "img/common/ico_down_white.png",
+    "typeSize": 1024,
+    "imgSize": 1024,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_exclam.png",
+    "imgPath": "img/common/ico_exclam.png",
+    "typeSize": 1283,
+    "imgSize": 1283,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_favicon.ico",
+    "imgPath": "img/common/ico_favicon.ico",
+    "typeSize": 1150,
+    "imgSize": 1150,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_favicon.png",
+    "imgPath": "img/common/ico_favicon.png",
+    "typeSize": 34181,
+    "imgSize": 34181,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_new.png",
+    "imgPath": "img/common/ico_new.png",
+    "typeSize": 1194,
+    "imgSize": 1194,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_newWin_black.png",
+    "imgPath": "img/common/ico_newWin_black.png",
+    "typeSize": 1012,
+    "imgSize": 1012,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_pageLimit.png",
+    "imgPath": "img/common/ico_pageLimit.png",
+    "typeSize": 1956,
+    "imgSize": 1956,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/ico_s_link.png",
+    "imgPath": "img/common/ico_s_link.png",
+    "typeSize": 1012,
+    "imgSize": 1012,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/icon_link_hover_20.png",
+    "imgPath": "img/common/icon_link_hover_20.png",
+    "typeSize": 659,
+    "imgSize": 659,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/inp_check_s_disable.png",
+    "imgPath": "img/common/inp_check_s_disable.png",
+    "typeSize": 955,
+    "imgSize": 955,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/inp_check_s_on.png",
+    "imgPath": "img/common/inp_check_s_on.png",
+    "typeSize": 1171,
+    "imgSize": 1171,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/inp_selArrB.png",
+    "imgPath": "img/common/inp_selArrB.png",
+    "typeSize": 1076,
+    "imgSize": 1076,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/logo_t_06_s.png",
+    "imgPath": "img/common/logo_t_06_s.png",
+    "typeSize": 2463,
+    "imgSize": 2463,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/mbti/mbit-start-1.png",
+    "imgPath": "img/common/mbti/mbit-start-1.png",
+    "typeSize": 176815,
+    "imgSize": 176815,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/more_siteLogo12.png",
+    "imgPath": "img/common/more_siteLogo12.png",
+    "typeSize": 3711,
+    "imgSize": 3711,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/nav_arrR.png",
+    "imgPath": "img/common/nav_arrR.png",
+    "typeSize": 1035,
+    "imgSize": 1035,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-africa.png",
+    "imgPath": "img/common/oversea-map/continent-africa.png",
+    "typeSize": 18568,
+    "imgSize": 18568,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-asia.png",
+    "imgPath": "img/common/oversea-map/continent-asia.png",
+    "typeSize": 28771,
+    "imgSize": 28771,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-europe.png",
+    "imgPath": "img/common/oversea-map/continent-europe.png",
+    "typeSize": 29650,
+    "imgSize": 29650,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-middle-east.png",
+    "imgPath": "img/common/oversea-map/continent-middle-east.png",
+    "typeSize": 24662,
+    "imgSize": 24662,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-north-america.png",
+    "imgPath": "img/common/oversea-map/continent-north-america.png",
+    "typeSize": 42289,
+    "imgSize": 42289,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-oceania.png",
+    "imgPath": "img/common/oversea-map/continent-oceania.png",
+    "typeSize": 24263,
+    "imgSize": 24263,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/oversea-map/continent-south-america.png",
+    "imgPath": "img/common/oversea-map/continent-south-america.png",
+    "typeSize": 17054,
+    "imgSize": 17054,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/searchBox_close.png",
+    "imgPath": "img/common/searchBox_close.png",
+    "typeSize": 1142,
+    "imgSize": 1142,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/sprite_component.png",
+    "imgPath": "img/common/sprite_component.png",
+    "typeSize": 58193,
+    "imgSize": 58193,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/stamp/stamp_01.png",
+    "imgPath": "img/common/stamp/stamp_01.png",
+    "typeSize": 1850607,
+    "imgSize": 1850607,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/common/trdFraudCase.png",
+    "imgPath": "img/common/trdFraudCase.png",
+    "typeSize": 311087,
+    "imgSize": 311087,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/dreamTalk/exportPartner_topImg.jpg",
+    "imgPath": "img/kor/dreamTalk/exportPartner_topImg.jpg",
+    "typeSize": 38785,
+    "imgSize": 38785,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/dreamTalk/ico_partner.png",
+    "imgPath": "img/kor/dreamTalk/ico_partner.png",
+    "typeSize": 6374,
+    "imgSize": 6374,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/dreamTalk/slickBtn_arrL.png",
+    "imgPath": "img/kor/dreamTalk/slickBtn_arrL.png",
+    "typeSize": 1041,
+    "imgSize": 1041,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/dreamTalk/slickBtn_arrR.png",
+    "imgPath": "img/kor/dreamTalk/slickBtn_arrR.png",
+    "typeSize": 1049,
+    "imgSize": 1049,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/apiUse1.png",
+    "imgPath": "img/kor/etc/apiUse1.png",
+    "typeSize": 83910,
+    "imgSize": 83910,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/apiUse2.png",
+    "imgPath": "img/kor/etc/apiUse2.png",
+    "typeSize": 88902,
+    "imgSize": 88902,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/apiUse3.png",
+    "imgPath": "img/kor/etc/apiUse3.png",
+    "typeSize": 70710,
+    "imgSize": 70710,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/apiUse4.png",
+    "imgPath": "img/kor/etc/apiUse4.png",
+    "typeSize": 78909,
+    "imgSize": 78909,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/apiUse5.png",
+    "imgPath": "img/kor/etc/apiUse5.png",
+    "typeSize": 74226,
+    "imgSize": 74226,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/apiUse6.png",
+    "imgPath": "img/kor/etc/apiUse6.png",
+    "typeSize": 86607,
+    "imgSize": 86607,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/arrR_ss.png",
+    "imgPath": "img/kor/etc/arrR_ss.png",
+    "typeSize": 1025,
+    "imgSize": 1025,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/copyright1.png",
+    "imgPath": "img/kor/etc/copyright1.png",
+    "typeSize": 5196,
+    "imgSize": 5196,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/copyright2.png",
+    "imgPath": "img/kor/etc/copyright2.png",
+    "typeSize": 6214,
+    "imgSize": 6214,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/copyright3.png",
+    "imgPath": "img/kor/etc/copyright3.png",
+    "typeSize": 6149,
+    "imgSize": 6149,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/copyright4.png",
+    "imgPath": "img/kor/etc/copyright4.png",
+    "typeSize": 7244,
+    "imgSize": 7244,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_bg.png",
+    "imgPath": "img/kor/etc/dream_use_bg.png",
+    "typeSize": 16129,
+    "imgSize": 16129,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_logo.png",
+    "imgPath": "img/kor/etc/dream_use_logo.png",
+    "typeSize": 3425,
+    "imgSize": 3425,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_1.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_1.png",
+    "typeSize": 276230,
+    "imgSize": 276230,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_2.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_2.png",
+    "typeSize": 154207,
+    "imgSize": 154207,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_3.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_3.png",
+    "typeSize": 82922,
+    "imgSize": 82922,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_4.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_4.png",
+    "typeSize": 79579,
+    "imgSize": 79579,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_5.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_5.png",
+    "typeSize": 75666,
+    "imgSize": 75666,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_6.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_6.png",
+    "typeSize": 167694,
+    "imgSize": 167694,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dream_use_mockup_2023_7.png",
+    "imgPath": "img/kor/etc/dream_use_mockup_2023_7.png",
+    "typeSize": 121459,
+    "imgSize": 121459,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dropDown_Arr_on.png",
+    "imgPath": "img/kor/etc/dropDown_Arr_on.png",
+    "typeSize": 1603,
+    "imgSize": 1603,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/dropDown_Arr.png",
+    "imgPath": "img/kor/etc/dropDown_Arr.png",
+    "typeSize": 253,
+    "imgSize": 253,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/ico_infoExclam.png",
+    "imgPath": "img/kor/etc/ico_infoExclam.png",
+    "typeSize": 1411,
+    "imgSize": 1411,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/ico_rss_white.png",
+    "imgPath": "img/kor/etc/ico_rss_white.png",
+    "typeSize": 1110,
+    "imgSize": 1110,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/ico_rss.png",
+    "imgPath": "img/kor/etc/ico_rss.png",
+    "typeSize": 1165,
+    "imgSize": 1165,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/info_copyrightPolicy.png",
+    "imgPath": "img/kor/etc/info_copyrightPolicy.png",
+    "typeSize": 6516,
+    "imgSize": 6516,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/info_openData.png",
+    "imgPath": "img/kor/etc/info_openData.png",
+    "typeSize": 231721,
+    "imgSize": 231721,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/policy_arrB.png",
+    "imgPath": "img/kor/etc/policy_arrB.png",
+    "typeSize": 1046,
+    "imgSize": 1046,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/policy_arrB3.png",
+    "imgPath": "img/kor/etc/policy_arrB3.png",
+    "typeSize": 1035,
+    "imgSize": 1035,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/rssUse_info.jpg",
+    "imgPath": "img/kor/etc/rssUse_info.jpg",
+    "typeSize": 21731,
+    "imgSize": 21731,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/step_num_bg_on.png",
+    "imgPath": "img/kor/etc/step_num_bg_on.png",
+    "typeSize": 1735,
+    "imgSize": 1735,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/etc/step_num_bg.png",
+    "imgPath": "img/kor/etc/step_num_bg.png",
+    "typeSize": 2113,
+    "imgSize": 2113,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/bg_distribution.png",
+    "imgPath": "img/kor/overseasexport/bg_distribution.png",
+    "typeSize": 232867,
+    "imgSize": 232867,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/boucher_arrB.png",
+    "imgPath": "img/kor/overseasexport/boucher_arrB.png",
+    "typeSize": 6527,
+    "imgSize": 6527,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/boucher_arrR.png",
+    "imgPath": "img/kor/overseasexport/boucher_arrR.png",
+    "typeSize": 6909,
+    "imgSize": 6909,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_arrBlue.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_arrBlue.png",
+    "typeSize": 1087,
+    "imgSize": 1087,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_arrBlue2.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_arrBlue2.png",
+    "typeSize": 1074,
+    "imgSize": 1074,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_arrRed.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_arrRed.png",
+    "typeSize": 1108,
+    "imgSize": 1108,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_arrRed2.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_arrRed2.png",
+    "typeSize": 1080,
+    "imgSize": 1080,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_arrTB1.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_arrTB1.png",
+    "typeSize": 1181,
+    "imgSize": 1181,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_arrTB2.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_arrTB2.png",
+    "typeSize": 1184,
+    "imgSize": 1184,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_ico.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_ico.png",
+    "typeSize": 1625,
+    "imgSize": 1625,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/buyerCredit_way_img.png",
+    "imgPath": "img/kor/overseasexport/buyerCredit_way_img.png",
+    "typeSize": 98801,
+    "imgSize": 98801,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc1_b.png",
+    "imgPath": "img/kor/overseasexport/contracDoc1_b.png",
+    "typeSize": 97437,
+    "imgSize": 97437,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc1.png",
+    "imgPath": "img/kor/overseasexport/contracDoc1.png",
+    "typeSize": 31135,
+    "imgSize": 31135,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc2_b.png",
+    "imgPath": "img/kor/overseasexport/contracDoc2_b.png",
+    "typeSize": 259185,
+    "imgSize": 259185,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc2.png",
+    "imgPath": "img/kor/overseasexport/contracDoc2.png",
+    "typeSize": 65696,
+    "imgSize": 65696,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc3_b.png",
+    "imgPath": "img/kor/overseasexport/contracDoc3_b.png",
+    "typeSize": 100999,
+    "imgSize": 100999,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc3.png",
+    "imgPath": "img/kor/overseasexport/contracDoc3.png",
+    "typeSize": 22190,
+    "imgSize": 22190,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc4_b.png",
+    "imgPath": "img/kor/overseasexport/contracDoc4_b.png",
+    "typeSize": 172556,
+    "imgSize": 172556,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc4.png",
+    "imgPath": "img/kor/overseasexport/contracDoc4.png",
+    "typeSize": 32746,
+    "imgSize": 32746,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc5_b.png",
+    "imgPath": "img/kor/overseasexport/contracDoc5_b.png",
+    "typeSize": 288892,
+    "imgSize": 288892,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc5.png",
+    "imgPath": "img/kor/overseasexport/contracDoc5.png",
+    "typeSize": 59171,
+    "imgSize": 59171,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc6_b.png",
+    "imgPath": "img/kor/overseasexport/contracDoc6_b.png",
+    "typeSize": 240360,
+    "imgSize": 240360,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contracDoc6.png",
+    "imgPath": "img/kor/overseasexport/contracDoc6.png",
+    "typeSize": 48683,
+    "imgSize": 48683,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/contractsTerms_pattern.png",
+    "imgPath": "img/kor/overseasexport/contractsTerms_pattern.png",
+    "typeSize": 946,
+    "imgSize": 946,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/deptCollection1.jpg",
+    "imgPath": "img/kor/overseasexport/deptCollection1.jpg",
+    "typeSize": 19358,
+    "imgSize": 19358,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/deptCollection2.jpg",
+    "imgPath": "img/kor/overseasexport/deptCollection2.jpg",
+    "typeSize": 26713,
+    "imgSize": 26713,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/deptCollection3.jpg",
+    "imgPath": "img/kor/overseasexport/deptCollection3.jpg",
+    "typeSize": 14001,
+    "imgSize": 14001,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/exportFlow_arrB_gray.png",
+    "imgPath": "img/kor/overseasexport/exportFlow_arrB_gray.png",
+    "typeSize": 1053,
+    "imgSize": 1053,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/exportFlow_arrB.png",
+    "imgPath": "img/kor/overseasexport/exportFlow_arrB.png",
+    "typeSize": 1040,
+    "imgSize": 1040,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/exportFlow_arrL_gray.png",
+    "imgPath": "img/kor/overseasexport/exportFlow_arrL_gray.png",
+    "typeSize": 1105,
+    "imgSize": 1105,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/exportFlow_arrR_gray.png",
+    "imgPath": "img/kor/overseasexport/exportFlow_arrR_gray.png",
+    "typeSize": 1099,
+    "imgSize": 1099,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/exportFlow_arrR_green.png",
+    "imgPath": "img/kor/overseasexport/exportFlow_arrR_green.png",
+    "typeSize": 1350,
+    "imgSize": 1350,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/flowChart_arrB_gray2.png",
+    "imgPath": "img/kor/overseasexport/flowChart_arrB_gray2.png",
+    "typeSize": 1476,
+    "imgSize": 1476,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/flowChart_arrR_blue.png",
+    "imgPath": "img/kor/overseasexport/flowChart_arrR_blue.png",
+    "typeSize": 1068,
+    "imgSize": 1068,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/flowChart_arrR_gray.png",
+    "imgPath": "img/kor/overseasexport/flowChart_arrR_gray.png",
+    "typeSize": 1524,
+    "imgSize": 1524,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/flowChart_arrR_gray2.png",
+    "imgPath": "img/kor/overseasexport/flowChart_arrR_gray2.png",
+    "typeSize": 1648,
+    "imgSize": 1648,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/flowChart_arrR_gray3.png",
+    "imgPath": "img/kor/overseasexport/flowChart_arrR_gray3.png",
+    "typeSize": 1514,
+    "imgSize": 1514,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/flowChart_arrT_gray.png",
+    "imgPath": "img/kor/overseasexport/flowChart_arrT_gray.png",
+    "typeSize": 1607,
+    "imgSize": 1607,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img1.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img1.jpg",
+    "typeSize": 39745,
+    "imgSize": 39745,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img10.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img10.jpg",
+    "typeSize": 19990,
+    "imgSize": 19990,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img11.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img11.jpg",
+    "typeSize": 25525,
+    "imgSize": 25525,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img12.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img12.jpg",
+    "typeSize": 28499,
+    "imgSize": 28499,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img13.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img13.jpg",
+    "typeSize": 24202,
+    "imgSize": 24202,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img14.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img14.jpg",
+    "typeSize": 16282,
+    "imgSize": 16282,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img15.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img15.jpg",
+    "typeSize": 12608,
+    "imgSize": 12608,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img2.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img2.jpg",
+    "typeSize": 21730,
+    "imgSize": 21730,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img3.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img3.jpg",
+    "typeSize": 22836,
+    "imgSize": 22836,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img4.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img4.jpg",
+    "typeSize": 22531,
+    "imgSize": 22531,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img5.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img5.jpg",
+    "typeSize": 38074,
+    "imgSize": 38074,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img6.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img6.jpg",
+    "typeSize": 28448,
+    "imgSize": 28448,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img7.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img7.jpg",
+    "typeSize": 25585,
+    "imgSize": 25585,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img8.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img8.jpg",
+    "typeSize": 26954,
+    "imgSize": 26954,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/FTA_info_img9.jpg",
+    "imgPath": "img/kor/overseasexport/FTA_info_img9.jpg",
+    "typeSize": 21911,
+    "imgSize": 21911,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_arrB_proofStep.png",
+    "imgPath": "img/kor/overseasexport/ico_arrB_proofStep.png",
+    "typeSize": 1233,
+    "imgSize": 1233,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_arrB_white_proofStep.png",
+    "imgPath": "img/kor/overseasexport/ico_arrB_white_proofStep.png",
+    "typeSize": 1421,
+    "imgSize": 1421,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_arrR_gray.png",
+    "imgPath": "img/kor/overseasexport/ico_arrR_gray.png",
+    "typeSize": 1210,
+    "imgSize": 1210,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_arrR_proofStep.png",
+    "imgPath": "img/kor/overseasexport/ico_arrR_proofStep.png",
+    "typeSize": 1221,
+    "imgSize": 1221,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_arrR_white_proofStep.png",
+    "imgPath": "img/kor/overseasexport/ico_arrR_white_proofStep.png",
+    "typeSize": 1374,
+    "imgSize": 1374,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_gray_arrB.png",
+    "imgPath": "img/kor/overseasexport/ico_gray_arrB.png",
+    "typeSize": 1219,
+    "imgSize": 1219,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep1.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep1.png",
+    "typeSize": 1064,
+    "imgSize": 1064,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep2.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep2.png",
+    "typeSize": 2530,
+    "imgSize": 2530,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep3.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep3.png",
+    "typeSize": 2871,
+    "imgSize": 2871,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep4.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep4.png",
+    "typeSize": 3397,
+    "imgSize": 3397,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep5.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep5.png",
+    "typeSize": 2828,
+    "imgSize": 2828,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep6.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep6.png",
+    "typeSize": 1571,
+    "imgSize": 1571,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_proofStep7.png",
+    "imgPath": "img/kor/overseasexport/ico_proofStep7.png",
+    "typeSize": 1022,
+    "imgSize": 1022,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ico_trdeMarkRegist.png",
+    "imgPath": "img/kor/overseasexport/ico_trdeMarkRegist.png",
+    "typeSize": 2067,
+    "imgSize": 2067,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_deptCollection_info.png",
+    "imgPath": "img/kor/overseasexport/icon_deptCollection_info.png",
+    "typeSize": 5276,
+    "imgSize": 5276,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_EI_requirement_info.png",
+    "imgPath": "img/kor/overseasexport/icon_EI_requirement_info.png",
+    "typeSize": 5361,
+    "imgSize": 5361,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_exportInsurance_info.png",
+    "imgPath": "img/kor/overseasexport/icon_exportInsurance_info.png",
+    "typeSize": 7519,
+    "imgSize": 7519,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_intellectualProperty_info.png",
+    "imgPath": "img/kor/overseasexport/icon_intellectualProperty_info.png",
+    "typeSize": 6605,
+    "imgSize": 6605,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_onlineDistri_info.png",
+    "imgPath": "img/kor/overseasexport/icon_onlineDistri_info.png",
+    "typeSize": 6578,
+    "imgSize": 6578,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_screeningNreport_info.png",
+    "imgPath": "img/kor/overseasexport/icon_screeningNreport_info.png",
+    "typeSize": 7645,
+    "imgSize": 7645,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_strategyApproval_info.png",
+    "imgPath": "img/kor/overseasexport/icon_strategyApproval_info.png",
+    "typeSize": 5845,
+    "imgSize": 5845,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_supporBus_info.png",
+    "imgPath": "img/kor/overseasexport/icon_supporBus_info.png",
+    "typeSize": 6863,
+    "imgSize": 6863,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_TBToverview_info.png",
+    "imgPath": "img/kor/overseasexport/icon_TBToverview_info.png",
+    "typeSize": 6144,
+    "imgSize": 6144,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_tradePayment_info.png",
+    "imgPath": "img/kor/overseasexport/icon_tradePayment_info.png",
+    "typeSize": 5799,
+    "imgSize": 5799,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icon_tradeReturns_info.png",
+    "imgPath": "img/kor/overseasexport/icon_tradeReturns_info.png",
+    "typeSize": 5080,
+    "imgSize": 5080,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/icoTopBox_strGoodSys.png",
+    "imgPath": "img/kor/overseasexport/icoTopBox_strGoodSys.png",
+    "typeSize": 1979,
+    "imgSize": 1979,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/img060112_2_m.jpg",
+    "imgPath": "img/kor/overseasexport/img060112_2_m.jpg",
+    "typeSize": 219723,
+    "imgSize": 219723,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/img060112_2.jpg",
+    "imgPath": "img/kor/overseasexport/img060112_2.jpg",
+    "typeSize": 117493,
+    "imgSize": 117493,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/internationalAppli_arrR_green.png",
+    "imgPath": "img/kor/overseasexport/internationalAppli_arrR_green.png",
+    "typeSize": 1126,
+    "imgSize": 1126,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/internationalAppli_arrR_purple.png",
+    "imgPath": "img/kor/overseasexport/internationalAppli_arrR_purple.png",
+    "typeSize": 1162,
+    "imgSize": 1162,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/internationalAppli_dot.png",
+    "imgPath": "img/kor/overseasexport/internationalAppli_dot.png",
+    "typeSize": 938,
+    "imgSize": 938,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/internationalAppli_start_blue.png",
+    "imgPath": "img/kor/overseasexport/internationalAppli_start_blue.png",
+    "typeSize": 1088,
+    "imgSize": 1088,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/internationalAppli_start_green.png",
+    "imgPath": "img/kor/overseasexport/internationalAppli_start_green.png",
+    "typeSize": 1102,
+    "imgSize": 1102,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/internationalAppli_start_purple.png",
+    "imgPath": "img/kor/overseasexport/internationalAppli_start_purple.png",
+    "typeSize": 1105,
+    "imgSize": 1105,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg1_2.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg1_2.png",
+    "typeSize": 1312,
+    "imgSize": 1312,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg1_3.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg1_3.png",
+    "typeSize": 1293,
+    "imgSize": 1293,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg1_4.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg1_4.png",
+    "typeSize": 1264,
+    "imgSize": 1264,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg1.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg1.png",
+    "typeSize": 1334,
+    "imgSize": 1334,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg2_2.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg2_2.png",
+    "typeSize": 1353,
+    "imgSize": 1353,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg2_3.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg2_3.png",
+    "typeSize": 1358,
+    "imgSize": 1358,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg2_4.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg2_4.png",
+    "typeSize": 1326,
+    "imgSize": 1326,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_bg2.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_bg2.png",
+    "typeSize": 1382,
+    "imgSize": 1382,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_ico1.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_ico1.png",
+    "typeSize": 2194,
+    "imgSize": 2194,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/itemScreening_ico2.png",
+    "imgPath": "img/kor/overseasexport/itemScreening_ico2.png",
+    "typeSize": 2154,
+    "imgSize": 2154,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/Ksure_logo.png",
+    "imgPath": "img/kor/overseasexport/Ksure_logo.png",
+    "typeSize": 3835,
+    "imgSize": 3835,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ntb_arrLR.png",
+    "imgPath": "img/kor/overseasexport/ntb_arrLR.png",
+    "typeSize": 1159,
+    "imgSize": 1159,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/ntb_arrTB.png",
+    "imgPath": "img/kor/overseasexport/ntb_arrTB.png",
+    "typeSize": 1132,
+    "imgSize": 1132,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineDis_arrR_blue.png",
+    "imgPath": "img/kor/overseasexport/onlineDis_arrR_blue.png",
+    "typeSize": 1076,
+    "imgSize": 1076,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineDis_arrR_white.png",
+    "imgPath": "img/kor/overseasexport/onlineDis_arrR_white.png",
+    "typeSize": 1024,
+    "imgSize": 1024,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo_acrossB.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo_acrossB.png",
+    "typeSize": 9446,
+    "imgSize": 9446,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo_cjLogi.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo_cjLogi.png",
+    "typeSize": 4077,
+    "imgSize": 4077,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo_contGuard.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo_contGuard.png",
+    "typeSize": 9917,
+    "imgSize": 9917,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo_DHL.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo_DHL.png",
+    "typeSize": 1383,
+    "imgSize": 1383,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo_seaVantage.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo_seaVantage.png",
+    "typeSize": 6736,
+    "imgSize": 6736,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo2.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo2.png",
+    "typeSize": 6812,
+    "imgSize": 6812,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/onlineLogo4.png",
+    "imgPath": "img/kor/overseasexport/onlineLogo4.png",
+    "typeSize": 15462,
+    "imgSize": 15462,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/payment_arrLR_red.png",
+    "imgPath": "img/kor/overseasexport/payment_arrLR_red.png",
+    "typeSize": 1198,
+    "imgSize": 1198,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrB_blue.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrB_blue.png",
+    "typeSize": 1579,
+    "imgSize": 1579,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrB_blue2.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrB_blue2.png",
+    "typeSize": 1023,
+    "imgSize": 1023,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrB_red.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrB_red.png",
+    "typeSize": 1174,
+    "imgSize": 1174,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrB_red2.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrB_red2.png",
+    "typeSize": 936,
+    "imgSize": 936,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrB_red3.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrB_red3.png",
+    "typeSize": 1045,
+    "imgSize": 1045,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrR_blue.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrR_blue.png",
+    "typeSize": 1188,
+    "imgSize": 1188,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrR_blue2.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrR_blue2.png",
+    "typeSize": 1399,
+    "imgSize": 1399,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrR_gray.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrR_gray.png",
+    "typeSize": 1040,
+    "imgSize": 1040,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_arrR_red.png",
+    "imgPath": "img/kor/overseasexport/procedures_arrR_red.png",
+    "typeSize": 1055,
+    "imgSize": 1055,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/procedures_ico.png",
+    "imgPath": "img/kor/overseasexport/procedures_ico.png",
+    "typeSize": 2330,
+    "imgSize": 2330,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/progress_arrB.png",
+    "imgPath": "img/kor/overseasexport/progress_arrB.png",
+    "typeSize": 396,
+    "imgSize": 396,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/promotion_arrR.png",
+    "imgPath": "img/kor/overseasexport/promotion_arrR.png",
+    "typeSize": 1226,
+    "imgSize": 1226,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/riskBox_s.png",
+    "imgPath": "img/kor/overseasexport/riskBox_s.png",
+    "typeSize": 972,
+    "imgSize": 972,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/riskBox.png",
+    "imgPath": "img/kor/overseasexport/riskBox.png",
+    "typeSize": 978,
+    "imgSize": 978,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeMark_arrB_mb.png",
+    "imgPath": "img/kor/overseasexport/tradeMark_arrB_mb.png",
+    "typeSize": 1345,
+    "imgSize": 1345,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeMark_arrB.png",
+    "imgPath": "img/kor/overseasexport/tradeMark_arrB.png",
+    "typeSize": 1445,
+    "imgSize": 1445,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeMark_ico_arrB.png",
+    "imgPath": "img/kor/overseasexport/tradeMark_ico_arrB.png",
+    "typeSize": 1019,
+    "imgSize": 1019,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrB_gray.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrB_gray.png",
+    "typeSize": 1125,
+    "imgSize": 1125,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrB_green.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrB_green.png",
+    "typeSize": 1008,
+    "imgSize": 1008,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrL_gray.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrL_gray.png",
+    "typeSize": 1167,
+    "imgSize": 1167,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrR_gray.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrR_gray.png",
+    "typeSize": 1154,
+    "imgSize": 1154,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrR_orange.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrR_orange.png",
+    "typeSize": 1030,
+    "imgSize": 1030,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrT_gray.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrT_gray.png",
+    "typeSize": 1107,
+    "imgSize": 1107,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrT_green.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrT_green.png",
+    "typeSize": 1006,
+    "imgSize": 1006,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_arrT_orange.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_arrT_orange.png",
+    "typeSize": 1020,
+    "imgSize": 1020,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_high.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_high.png",
+    "typeSize": 2064,
+    "imgSize": 2064,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment_low.png",
+    "imgPath": "img/kor/overseasexport/tradepayment_low.png",
+    "typeSize": 2001,
+    "imgSize": 2001,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment1_b.png",
+    "imgPath": "img/kor/overseasexport/tradepayment1_b.png",
+    "typeSize": 110418,
+    "imgSize": 110418,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment1.png",
+    "imgPath": "img/kor/overseasexport/tradepayment1.png",
+    "typeSize": 46154,
+    "imgSize": 46154,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment2_b.png",
+    "imgPath": "img/kor/overseasexport/tradepayment2_b.png",
+    "typeSize": 154581,
+    "imgSize": 154581,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment2.png",
+    "imgPath": "img/kor/overseasexport/tradepayment2.png",
+    "typeSize": 57963,
+    "imgSize": 57963,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment3_b.png",
+    "imgPath": "img/kor/overseasexport/tradepayment3_b.png",
+    "typeSize": 177572,
+    "imgSize": 177572,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradepayment3.png",
+    "imgPath": "img/kor/overseasexport/tradepayment3.png",
+    "typeSize": 114610,
+    "imgSize": 114610,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradePro_flow_arrL_gray.png",
+    "imgPath": "img/kor/overseasexport/tradePro_flow_arrL_gray.png",
+    "typeSize": 1418,
+    "imgSize": 1418,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradePro_flow_arrL_gray2.png",
+    "imgPath": "img/kor/overseasexport/tradePro_flow_arrL_gray2.png",
+    "typeSize": 1190,
+    "imgSize": 1190,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradePro_flow_arrR_green.png",
+    "imgPath": "img/kor/overseasexport/tradePro_flow_arrR_green.png",
+    "typeSize": 1287,
+    "imgSize": 1287,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradePro_flow_arrR_green2.png",
+    "imgPath": "img/kor/overseasexport/tradePro_flow_arrR_green2.png",
+    "typeSize": 1202,
+    "imgSize": 1202,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeReturns_capture1.jpg",
+    "imgPath": "img/kor/overseasexport/tradeReturns_capture1.jpg",
+    "typeSize": 81946,
+    "imgSize": 81946,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeReturns_capture2.jpg",
+    "imgPath": "img/kor/overseasexport/tradeReturns_capture2.jpg",
+    "typeSize": 58501,
+    "imgSize": 58501,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeReturns_capture3.jpg",
+    "imgPath": "img/kor/overseasexport/tradeReturns_capture3.jpg",
+    "typeSize": 62783,
+    "imgSize": 62783,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasexport/tradeReturns_capture4.jpg",
+    "imgPath": "img/kor/overseasexport/tradeReturns_capture4.jpg",
+    "typeSize": 57840,
+    "imgSize": 57840,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/bothArrow1.png",
+    "imgPath": "img/kor/overseasInvestment/bothArrow1.png",
+    "typeSize": 1369,
+    "imgSize": 1369,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/bothArrow2.png",
+    "imgPath": "img/kor/overseasInvestment/bothArrow2.png",
+    "typeSize": 1352,
+    "imgSize": 1352,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/bothArrow3.png",
+    "imgPath": "img/kor/overseasInvestment/bothArrow3.png",
+    "typeSize": 1431,
+    "imgSize": 1431,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/companyInfo_bg1.png",
+    "imgPath": "img/kor/overseasInvestment/companyInfo_bg1.png",
+    "typeSize": 1913,
+    "imgSize": 1913,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/companyInfo_bg2.png",
+    "imgPath": "img/kor/overseasInvestment/companyInfo_bg2.png",
+    "typeSize": 1435,
+    "imgSize": 1435,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_companyInfo_info.png",
+    "imgPath": "img/kor/overseasInvestment/ico_companyInfo_info.png",
+    "typeSize": 5194,
+    "imgSize": 5194,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_fieldStep_info.png",
+    "imgPath": "img/kor/overseasInvestment/ico_fieldStep_info.png",
+    "typeSize": 5160,
+    "imgSize": 5160,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investConcept.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investConcept.png",
+    "typeSize": 3531,
+    "imgSize": 3531,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investExclam1.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investExclam1.png",
+    "typeSize": 2083,
+    "imgSize": 2083,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investExclam2.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investExclam2.png",
+    "typeSize": 2990,
+    "imgSize": 2990,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investExclam3.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investExclam3.png",
+    "typeSize": 2174,
+    "imgSize": 2174,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investExclam4.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investExclam4.png",
+    "typeSize": 1474,
+    "imgSize": 1474,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investExclam5.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investExclam5.png",
+    "typeSize": 2734,
+    "imgSize": 2734,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_investFund.png",
+    "imgPath": "img/kor/overseasInvestment/ico_investFund.png",
+    "typeSize": 3536,
+    "imgSize": 3536,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_report1.png",
+    "imgPath": "img/kor/overseasInvestment/ico_report1.png",
+    "typeSize": 2193,
+    "imgSize": 2193,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_report2.png",
+    "imgPath": "img/kor/overseasInvestment/ico_report2.png",
+    "typeSize": 2046,
+    "imgSize": 2046,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_report3.png",
+    "imgPath": "img/kor/overseasInvestment/ico_report3.png",
+    "typeSize": 2148,
+    "imgSize": 2148,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_report4.png",
+    "imgPath": "img/kor/overseasInvestment/ico_report4.png",
+    "typeSize": 1919,
+    "imgSize": 1919,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_report5.png",
+    "imgPath": "img/kor/overseasInvestment/ico_report5.png",
+    "typeSize": 1649,
+    "imgSize": 1649,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_report6.png",
+    "imgPath": "img/kor/overseasInvestment/ico_report6.png",
+    "typeSize": 1987,
+    "imgSize": 1987,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_settlementStep2.png",
+    "imgPath": "img/kor/overseasInvestment/ico_settlementStep2.png",
+    "typeSize": 3517,
+    "imgSize": 3517,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_settlementStep3.png",
+    "imgPath": "img/kor/overseasInvestment/ico_settlementStep3.png",
+    "typeSize": 3190,
+    "imgSize": 3190,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_support_arrB.png",
+    "imgPath": "img/kor/overseasInvestment/ico_support_arrB.png",
+    "typeSize": 4572,
+    "imgSize": 4572,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_supportSystem.png",
+    "imgPath": "img/kor/overseasInvestment/ico_supportSystem.png",
+    "typeSize": 1990,
+    "imgSize": 1990,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_supportTarget_info.png",
+    "imgPath": "img/kor/overseasInvestment/ico_supportTarget_info.png",
+    "typeSize": 5307,
+    "imgSize": 5307,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/ico_targetSupport.png",
+    "imgPath": "img/kor/overseasInvestment/ico_targetSupport.png",
+    "typeSize": 2241,
+    "imgSize": 2241,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/iinvestReport_arrR.png",
+    "imgPath": "img/kor/overseasInvestment/iinvestReport_arrR.png",
+    "typeSize": 1226,
+    "imgSize": 1226,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/invest_investFund_info.png",
+    "imgPath": "img/kor/overseasInvestment/invest_investFund_info.png",
+    "typeSize": 5242,
+    "imgSize": 5242,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/invest_investReport_info.png",
+    "imgPath": "img/kor/overseasInvestment/invest_investReport_info.png",
+    "typeSize": 6986,
+    "imgSize": 6986,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/invest_support_arrB.png",
+    "imgPath": "img/kor/overseasInvestment/invest_support_arrB.png",
+    "typeSize": 1021,
+    "imgSize": 1021,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/invest_workingFund_info1.png",
+    "imgPath": "img/kor/overseasInvestment/invest_workingFund_info1.png",
+    "typeSize": 6695,
+    "imgSize": 6695,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/invest_workingFund_info2.png",
+    "imgPath": "img/kor/overseasInvestment/invest_workingFund_info2.png",
+    "typeSize": 7972,
+    "imgSize": 7972,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/investConcept_arrowBg.png",
+    "imgPath": "img/kor/overseasInvestment/investConcept_arrowBg.png",
+    "typeSize": 1650,
+    "imgSize": 1650,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/investConcept_main.jpg",
+    "imgPath": "img/kor/overseasInvestment/investConcept_main.jpg",
+    "typeSize": 30707,
+    "imgSize": 30707,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/investField_arrB.png",
+    "imgPath": "img/kor/overseasInvestment/investField_arrB.png",
+    "typeSize": 1034,
+    "imgSize": 1034,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/manufacInfo_arrR.png",
+    "imgPath": "img/kor/overseasInvestment/manufacInfo_arrR.png",
+    "typeSize": 1287,
+    "imgSize": 1287,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/MNA_main.jpg",
+    "imgPath": "img/kor/overseasInvestment/MNA_main.jpg",
+    "typeSize": 51895,
+    "imgSize": 51895,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/overseaImg.jpg",
+    "imgPath": "img/kor/overseasInvestment/overseaImg.jpg",
+    "typeSize": 75793,
+    "imgSize": 75793,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/report_arrB_blue.png",
+    "imgPath": "img/kor/overseasInvestment/report_arrB_blue.png",
+    "typeSize": 1008,
+    "imgSize": 1008,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/report_arrB_gray.png",
+    "imgPath": "img/kor/overseasInvestment/report_arrB_gray.png",
+    "typeSize": 1040,
+    "imgSize": 1040,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/report_line.png",
+    "imgPath": "img/kor/overseasInvestment/report_line.png",
+    "typeSize": 1204,
+    "imgSize": 1204,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_arrL_blue.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_arrL_blue.png",
+    "typeSize": 1166,
+    "imgSize": 1166,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_arrL_orange.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_arrL_orange.png",
+    "typeSize": 1157,
+    "imgSize": 1157,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_arrL_red.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_arrL_red.png",
+    "typeSize": 1545,
+    "imgSize": 1545,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_arrR_black.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_arrR_black.png",
+    "typeSize": 1185,
+    "imgSize": 1185,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_arrR_black2.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_arrR_black2.png",
+    "typeSize": 1162,
+    "imgSize": 1162,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_arrR_orange.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_arrR_orange.png",
+    "typeSize": 1148,
+    "imgSize": 1148,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_dot_black.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_dot_black.png",
+    "typeSize": 938,
+    "imgSize": 938,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/shortInsurance_dot_orange.png",
+    "imgPath": "img/kor/overseasInvestment/shortInsurance_dot_orange.png",
+    "typeSize": 937,
+    "imgSize": 937,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/supportSys_arrB.png",
+    "imgPath": "img/kor/overseasInvestment/supportSys_arrB.png",
+    "typeSize": 3333,
+    "imgSize": 3333,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/kor/overseasInvestment/supportSys_arrT.png",
+    "imgPath": "img/kor/overseasInvestment/supportSys_arrT.png",
+    "typeSize": 3226,
+    "imgSize": 3226,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/btn_topSite_close.png",
+    "imgPath": "img/layout/btn_topSite_close.png",
+    "typeSize": 1090,
+    "imgSize": 1090,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_bnr_arrL.png",
+    "imgPath": "img/layout/f_bnr_arrL.png",
+    "typeSize": 1077,
+    "imgSize": 1077,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_bnr_arrR.png",
+    "imgPath": "img/layout/f_bnr_arrR.png",
+    "typeSize": 1082,
+    "imgSize": 1082,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_family_arrB.png",
+    "imgPath": "img/layout/f_family_arrB.png",
+    "typeSize": 1278,
+    "imgSize": 1278,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_family_arrT.png",
+    "imgPath": "img/layout/f_family_arrT.png",
+    "typeSize": 1251,
+    "imgSize": 1251,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/gnb_stepArrR.png",
+    "imgPath": "img/layout/gnb_stepArrR.png",
+    "typeSize": 1145,
+    "imgSize": 1145,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/gnb_arrB.png",
+    "imgPath": "img/layout/m/gnb_arrB.png",
+    "typeSize": 2899,
+    "imgSize": 2899,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/gnb_arrT.png",
+    "imgPath": "img/layout/m/gnb_arrT.png",
+    "typeSize": 1044,
+    "imgSize": 1044,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/ico_menuSearch.png",
+    "imgPath": "img/layout/m/ico_menuSearch.png",
+    "typeSize": 1607,
+    "imgSize": 1607,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/menuSearch_bg.png",
+    "imgPath": "img/layout/m/menuSearch_bg.png",
+    "typeSize": 28724,
+    "imgSize": 28724,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/logo/logo_kotra_news_white.svg",
+    "imgPath": "img/logo/logo_kotra_news_white.svg",
+    "typeSize": 72637,
+    "imgSize": 72637,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/logo/logo_market_news.png",
+    "imgPath": "img/logo/logo_market_news.png",
+    "typeSize": 4335,
+    "imgSize": 4335,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/logo/logo-kotra-light.svg",
+    "imgPath": "img/logo/logo-kotra-light.svg",
+    "typeSize": 1743,
+    "imgSize": 1743,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/bg01.png",
+    "imgPath": "img/main/bg01.png",
+    "typeSize": 1304723,
+    "imgSize": 1304723,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_arrL_white.png",
+    "imgPath": "img/main/btn_arrL_white.png",
+    "typeSize": 1065,
+    "imgSize": 1065,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_arrR_white.png",
+    "imgPath": "img/main/btn_arrR_white.png",
+    "typeSize": 1054,
+    "imgSize": 1054,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_openArrL.png",
+    "imgPath": "img/main/btn_openArrL.png",
+    "typeSize": 1370,
+    "imgSize": 1370,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_openArrR.png",
+    "imgPath": "img/main/btn_openArrR.png",
+    "typeSize": 1378,
+    "imgSize": 1378,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_play_gray.png",
+    "imgPath": "img/main/btn_play_gray.png",
+    "typeSize": 1014,
+    "imgSize": 1014,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_play_white.png",
+    "imgPath": "img/main/btn_play_white.png",
+    "typeSize": 981,
+    "imgSize": 981,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_stop_gray.png",
+    "imgPath": "img/main/btn_stop_gray.png",
+    "typeSize": 939,
+    "imgSize": 939,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/btn_stop_white.png",
+    "imgPath": "img/main/btn_stop_white.png",
+    "typeSize": 940,
+    "imgSize": 940,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/bu_arw.png",
+    "imgPath": "img/main/bu_arw.png",
+    "typeSize": 995,
+    "imgSize": 995,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/family_slider_next.png",
+    "imgPath": "img/main/family_slider_next.png",
+    "typeSize": 297,
+    "imgSize": 297,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/family_slider_play.png",
+    "imgPath": "img/main/family_slider_play.png",
+    "typeSize": 208,
+    "imgSize": 208,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/family_slider_prev.png",
+    "imgPath": "img/main/family_slider_prev.png",
+    "typeSize": 297,
+    "imgSize": 297,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/family_slider_stop.png",
+    "imgPath": "img/main/family_slider_stop.png",
+    "typeSize": 949,
+    "imgSize": 949,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico1.png",
+    "imgPath": "img/main/FTA_step_ico1.png",
+    "typeSize": 2543,
+    "imgSize": 2543,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico2.png",
+    "imgPath": "img/main/FTA_step_ico2.png",
+    "typeSize": 2087,
+    "imgSize": 2087,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico3.png",
+    "imgPath": "img/main/FTA_step_ico3.png",
+    "typeSize": 2049,
+    "imgSize": 2049,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico4.png",
+    "imgPath": "img/main/FTA_step_ico4.png",
+    "typeSize": 2163,
+    "imgSize": 2163,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico5.png",
+    "imgPath": "img/main/FTA_step_ico5.png",
+    "typeSize": 3070,
+    "imgSize": 3070,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico6.png",
+    "imgPath": "img/main/FTA_step_ico6.png",
+    "typeSize": 1958,
+    "imgSize": 1958,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/FTA_step_ico7.png",
+    "imgPath": "img/main/FTA_step_ico7.png",
+    "typeSize": 2008,
+    "imgSize": 2008,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/ico_btnMore.png",
+    "imgPath": "img/main/ico_btnMore.png",
+    "typeSize": 1414,
+    "imgSize": 1414,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/ico_bubble_arrT.png",
+    "imgPath": "img/main/ico_bubble_arrT.png",
+    "typeSize": 1008,
+    "imgSize": 1008,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/ico_hasFile.png",
+    "imgPath": "img/main/ico_hasFile.png",
+    "typeSize": 1070,
+    "imgSize": 1070,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/ico_list_down.png",
+    "imgPath": "img/main/ico_list_down.png",
+    "typeSize": 1138,
+    "imgSize": 1138,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/ico_video.png",
+    "imgPath": "img/main/ico_video.png",
+    "typeSize": 3283,
+    "imgSize": 3283,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_close.png",
+    "imgPath": "img/main/icon_close.png",
+    "typeSize": 712,
+    "imgSize": 712,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_more.png",
+    "imgPath": "img/main/icon_more.png",
+    "typeSize": 606,
+    "imgSize": 606,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_mPop_dayClosed.png",
+    "imgPath": "img/main/icon_mPop_dayClosed.png",
+    "typeSize": 266,
+    "imgSize": 266,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_play.png",
+    "imgPath": "img/main/icon_play.png",
+    "typeSize": 1804,
+    "imgSize": 1804,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_plus.png",
+    "imgPath": "img/main/icon_plus.png",
+    "typeSize": 272,
+    "imgSize": 272,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_pop_minus.png",
+    "imgPath": "img/main/icon_pop_minus.png",
+    "typeSize": 145,
+    "imgSize": 145,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_pop_plus.png",
+    "imgPath": "img/main/icon_pop_plus.png",
+    "typeSize": 200,
+    "imgSize": 200,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_popular.png",
+    "imgPath": "img/main/icon_popular.png",
+    "typeSize": 1860,
+    "imgSize": 1860,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_refresh.png",
+    "imgPath": "img/main/icon_refresh.png",
+    "typeSize": 609,
+    "imgSize": 609,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_search_del.png",
+    "imgPath": "img/main/icon_search_del.png",
+    "typeSize": 465,
+    "imgSize": 465,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_search.png",
+    "imgPath": "img/main/icon_search.png",
+    "typeSize": 2603,
+    "imgSize": 2603,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_search02.png",
+    "imgPath": "img/main/icon_search02.png",
+    "typeSize": 836,
+    "imgSize": 836,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/m/btn_keywordOff.png",
+    "imgPath": "img/main/m/btn_keywordOff.png",
+    "typeSize": 1054,
+    "imgSize": 1054,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/m/btn_keywordOn.png",
+    "imgPath": "img/main/m/btn_keywordOn.png",
+    "typeSize": 1076,
+    "imgSize": 1076,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/main_slider_next.png",
+    "imgPath": "img/main/main_slider_next.png",
+    "typeSize": 204,
+    "imgSize": 204,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/main_slider_play.png",
+    "imgPath": "img/main/main_slider_play.png",
+    "typeSize": 160,
+    "imgSize": 160,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/main_slider_prev.png",
+    "imgPath": "img/main/main_slider_prev.png",
+    "typeSize": 227,
+    "imgSize": 227,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/main_slider_stop.png",
+    "imgPath": "img/main/main_slider_stop.png",
+    "typeSize": 1117,
+    "imgSize": 1117,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mNavIco_ico2_white.png",
+    "imgPath": "img/main/mNavIco_ico2_white.png",
+    "typeSize": 1473,
+    "imgSize": 1473,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mNavIco_ico3_white.png",
+    "imgPath": "img/main/mNavIco_ico3_white.png",
+    "typeSize": 1236,
+    "imgSize": 1236,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mNavIco_ico5_white.png",
+    "imgPath": "img/main/mNavIco_ico5_white.png",
+    "typeSize": 1498,
+    "imgSize": 1498,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/more-icon.svg",
+    "imgPath": "img/main/more-icon.svg",
+    "typeSize": 295,
+    "imgSize": 295,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mVisual_arrR_back_w.png",
+    "imgPath": "img/main/mVisual_arrR_back_w.png",
+    "typeSize": 1283,
+    "imgSize": 1283,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mVisual_arrR_back.png",
+    "imgPath": "img/main/mVisual_arrR_back.png",
+    "typeSize": 1211,
+    "imgSize": 1211,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mVisual_arrR_front_w.png",
+    "imgPath": "img/main/mVisual_arrR_front_w.png",
+    "typeSize": 1301,
+    "imgSize": 1301,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mVisual_arrR_front.png",
+    "imgPath": "img/main/mVisual_arrR_front.png",
+    "typeSize": 1214,
+    "imgSize": 1214,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mVisual_ico1.png",
+    "imgPath": "img/main/mVisual_ico1.png",
+    "typeSize": 11726,
+    "imgSize": 11726,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mVisual_ico2.png",
+    "imgPath": "img/main/mVisual_ico2.png",
+    "typeSize": 16156,
+    "imgSize": 16156,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/organInfo_bg_l2.png",
+    "imgPath": "img/main/organInfo_bg_l2.png",
+    "typeSize": 59348,
+    "imgSize": 59348,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/organInfo_bg_r2.png",
+    "imgPath": "img/main/organInfo_bg_r2.png",
+    "typeSize": 72734,
+    "imgSize": 72734,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/rank_bg.png",
+    "imgPath": "img/main/rank_bg.png",
+    "typeSize": 1439,
+    "imgSize": 1439,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/reN/btn_banner_stop.png",
+    "imgPath": "img/main/reN/btn_banner_stop.png",
+    "typeSize": 944,
+    "imgSize": 944,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/reN/ico_ai.png",
+    "imgPath": "img/main/reN/ico_ai.png",
+    "typeSize": 6350,
+    "imgSize": 6350,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/reN/m/mVisual_bg.png",
+    "imgPath": "img/main/reN/m/mVisual_bg.png",
+    "typeSize": 402631,
+    "imgSize": 402631,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/reN/mSearch_ico_search.png",
+    "imgPath": "img/main/reN/mSearch_ico_search.png",
+    "typeSize": 1316,
+    "imgSize": 1316,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/reN/mVisual_bg.jpg",
+    "imgPath": "img/main/reN/mVisual_bg.jpg",
+    "typeSize": 1404496,
+    "imgSize": 1404496,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/reN/slider_s_play.png",
+    "imgPath": "img/main/reN/slider_s_play.png",
+    "typeSize": 1036,
+    "imgSize": 1036,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec01_default_icon.png",
+    "imgPath": "img/main/sec01_default_icon.png",
+    "typeSize": 1528,
+    "imgSize": 1528,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec01_system_icon.png",
+    "imgPath": "img/main/sec01_system_icon.png",
+    "typeSize": 873,
+    "imgSize": 873,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_arrow_right_on.png",
+    "imgPath": "img/main/sec06_arrow_right_on.png",
+    "typeSize": 1098,
+    "imgSize": 1098,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_arrow_right.png",
+    "imgPath": "img/main/sec06_arrow_right.png",
+    "typeSize": 354,
+    "imgSize": 354,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg_icon.png",
+    "imgPath": "img/main/sec06_bg_icon.png",
+    "typeSize": 2254,
+    "imgSize": 2254,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg_icon02.png",
+    "imgPath": "img/main/sec06_bg_icon02.png",
+    "typeSize": 2570,
+    "imgSize": 2570,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg_icon03.png",
+    "imgPath": "img/main/sec06_bg_icon03.png",
+    "typeSize": 2252,
+    "imgSize": 2252,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg_icon04.png",
+    "imgPath": "img/main/sec06_bg_icon04.png",
+    "typeSize": 1474,
+    "imgSize": 1474,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg01.jpg",
+    "imgPath": "img/main/sec06_bg01.jpg",
+    "typeSize": 76253,
+    "imgSize": 76253,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg02.jpg",
+    "imgPath": "img/main/sec06_bg02.jpg",
+    "typeSize": 137079,
+    "imgSize": 137079,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg03.jpg",
+    "imgPath": "img/main/sec06_bg03.jpg",
+    "typeSize": 68301,
+    "imgSize": 68301,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec06_bg04.jpg",
+    "imgPath": "img/main/sec06_bg04.jpg",
+    "typeSize": 75131,
+    "imgSize": 75131,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec08_icon01.png",
+    "imgPath": "img/main/sec08_icon01.png",
+    "typeSize": 954,
+    "imgSize": 954,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec08_icon02.png",
+    "imgPath": "img/main/sec08_icon02.png",
+    "typeSize": 1672,
+    "imgSize": 1672,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec08_icon03.png",
+    "imgPath": "img/main/sec08_icon03.png",
+    "typeSize": 1698,
+    "imgSize": 1698,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec08_icon04.png",
+    "imgPath": "img/main/sec08_icon04.png",
+    "typeSize": 1258,
+    "imgSize": 1258,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec08_icon05.png",
+    "imgPath": "img/main/sec08_icon05.png",
+    "typeSize": 778,
+    "imgSize": 778,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/sec08_icon06.png",
+    "imgPath": "img/main/sec08_icon06.png",
+    "typeSize": 1275,
+    "imgSize": 1275,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/section02_bg.png",
+    "imgPath": "img/main/section02_bg.png",
+    "typeSize": 1777,
+    "imgSize": 1777,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/7_investment/foreign_investment_No.png",
+    "imgPath": "img/7_investment/foreign_investment_No.png",
+    "typeSize": 333,
+    "imgSize": 333,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/7_investment/icon_txtTel.png",
+    "imgPath": "img/7_investment/icon_txtTel.png",
+    "typeSize": 380,
+    "imgSize": 380,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/7_investment/img_businessInformation_Main.png",
+    "imgPath": "img/7_investment/img_businessInformation_Main.png",
+    "typeSize": 503088,
+    "imgSize": 503088,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/btn_t_close.png",
+    "imgPath": "img/layout/btn_t_close.png",
+    "typeSize": 1158,
+    "imgSize": 1158,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/btn_topSite_close.png",
+    "imgPath": "img/layout/btn_topSite_close.png",
+    "typeSize": 1090,
+    "imgSize": 1090,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_bnr_arrL.png",
+    "imgPath": "img/layout/f_bnr_arrL.png",
+    "typeSize": 1077,
+    "imgSize": 1077,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_bnr_arrR.png",
+    "imgPath": "img/layout/f_bnr_arrR.png",
+    "typeSize": 1082,
+    "imgSize": 1082,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_family_arrB.png",
+    "imgPath": "img/layout/f_family_arrB.png",
+    "typeSize": 1278,
+    "imgSize": 1278,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/f_family_arrT.png",
+    "imgPath": "img/layout/f_family_arrT.png",
+    "typeSize": 1251,
+    "imgSize": 1251,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/gnb_stepArrR.png",
+    "imgPath": "img/layout/gnb_stepArrR.png",
+    "typeSize": 1145,
+    "imgSize": 1145,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/ico_cirArrB_blue_Rotate.png",
+    "imgPath": "img/layout/ico_cirArrB_blue_Rotate.png",
+    "typeSize": 1325,
+    "imgSize": 1325,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/ico_f_facebook.png",
+    "imgPath": "img/layout/ico_f_facebook.png",
+    "typeSize": 1153,
+    "imgSize": 1153,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/ico_f_instagram.png",
+    "imgPath": "img/layout/ico_f_instagram.png",
+    "typeSize": 1772,
+    "imgSize": 1772,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/ico_f_nBlog.png",
+    "imgPath": "img/layout/ico_f_nBlog.png",
+    "typeSize": 1550,
+    "imgSize": 1550,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/ico_f_youtube.png",
+    "imgPath": "img/layout/ico_f_youtube.png",
+    "typeSize": 1338,
+    "imgSize": 1338,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/layout_sprite.png",
+    "imgPath": "img/layout/layout_sprite.png",
+    "typeSize": 59234,
+    "imgSize": 59234,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/gnb_arrB.png",
+    "imgPath": "img/layout/m/gnb_arrB.png",
+    "typeSize": 2899,
+    "imgSize": 2899,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/gnb_arrT.png",
+    "imgPath": "img/layout/m/gnb_arrT.png",
+    "typeSize": 1044,
+    "imgSize": 1044,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/ico_menuSearch.png",
+    "imgPath": "img/layout/m/ico_menuSearch.png",
+    "typeSize": 1607,
+    "imgSize": 1607,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/layout_sprite_m.png",
+    "imgPath": "img/layout/m/layout_sprite_m.png",
+    "typeSize": 6242,
+    "imgSize": 6242,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/m/menuSearch_bg.png",
+    "imgPath": "img/layout/m/menuSearch_bg.png",
+    "typeSize": 28724,
+    "imgSize": 28724,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/layout/searchBox_arrB.png",
+    "imgPath": "img/layout/searchBox_arrB.png",
+    "typeSize": 963,
+    "imgSize": 963,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/ico_noArticle_white.png",
+    "imgPath": "img/main/ico_noArticle_white.png",
+    "typeSize": 2122,
+    "imgSize": 2122,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_galleryBtn_on.png",
+    "imgPath": "img/main/icon_galleryBtn_on.png",
+    "typeSize": 106,
+    "imgSize": 106,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_galleryBtn.png",
+    "imgPath": "img/main/icon_galleryBtn.png",
+    "typeSize": 118,
+    "imgSize": 118,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_listBtn_on.png",
+    "imgPath": "img/main/icon_listBtn_on.png",
+    "typeSize": 106,
+    "imgSize": 106,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_listBtn.png",
+    "imgPath": "img/main/icon_listBtn.png",
+    "typeSize": 106,
+    "imgSize": 106,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_mEtcSlider_next.png",
+    "imgPath": "img/main/icon_mEtcSlider_next.png",
+    "typeSize": 214,
+    "imgSize": 214,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_mEtcSlider_prev.png",
+    "imgPath": "img/main/icon_mEtcSlider_prev.png",
+    "typeSize": 211,
+    "imgSize": 211,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_mPlus.png",
+    "imgPath": "img/main/icon_mPlus.png",
+    "typeSize": 111,
+    "imgSize": 111,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_mPop_dayClosed.png",
+    "imgPath": "img/main/icon_mPop_dayClosed.png",
+    "typeSize": 266,
+    "imgSize": 266,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_newBtn_on.png",
+    "imgPath": "img/main/icon_newBtn_on.png",
+    "typeSize": 264,
+    "imgSize": 264,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_newBtn.png",
+    "imgPath": "img/main/icon_newBtn.png",
+    "typeSize": 1651,
+    "imgSize": 1651,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_popularBtn_on.png",
+    "imgPath": "img/main/icon_popularBtn_on.png",
+    "typeSize": 1613,
+    "imgSize": 1613,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_popularBtn.png",
+    "imgPath": "img/main/icon_popularBtn.png",
+    "typeSize": 286,
+    "imgSize": 286,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_secondNews_play.png",
+    "imgPath": "img/main/icon_secondNews_play.png",
+    "typeSize": 1460,
+    "imgSize": 1460,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/icon_secondNewsSlider_next.png",
+    "imgPath": "img/main/icon_secondNewsSlider_next.png",
+    "typeSize": 332,
+    "imgSize": 332,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mAlert_ico1.png",
+    "imgPath": "img/main/mAlert_ico1.png",
+    "typeSize": 1332,
+    "imgSize": 1332,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mAlert_ico2.png",
+    "imgPath": "img/main/mAlert_ico2.png",
+    "typeSize": 1404,
+    "imgSize": 1404,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mAlert_ico3.png",
+    "imgPath": "img/main/mAlert_ico3.png",
+    "typeSize": 1062,
+    "imgSize": 1062,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/mTit_arrR.png",
+    "imgPath": "img/main/mTit_arrR.png",
+    "typeSize": 1171,
+    "imgSize": 1171,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/secondNewsSlider_mask.png",
+    "imgPath": "img/main/secondNewsSlider_mask.png",
+    "typeSize": 2977,
+    "imgSize": 2977,
+    "sameSize": true
+  },
+  {
+    "typePath": "img/main/videoNewsList_btn.png",
+    "imgPath": "img/main/videoNewsList_btn.png",
+    "typeSize": 1073,
+    "imgSize": 1073,
+    "sameSize": true
+  }
+]

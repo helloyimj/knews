@@ -89,19 +89,23 @@
 	$().ready(function () {
 		if (!$(".invest_companyInfo").length && !$(".board_area[data-board-type=invest]").length) return;
 
-		//대륙 선택
+		function showStaticFilterAreas() {
+			if ($("#natArea").children().length) {
+				$(".natArea").css("display", "flex");
+			}
+			if ($("#kbcArea").children().length) {
+				$(".kbcArea").css("display", "flex");
+			}
+		}
+
+		//대륙 선택 — AJAX 성공 시에만 비움 (로컬 정적 마크업·실서버 동적 로드 공존)
 		$(document).on("click", "[name=pRegnCd]", function () {
-			var ck = "";
-			if ("true" == "true") ck = "checked";
-			$("#natArea").html("");
-
-			$("#kbcArea").html("");
-			$(".kbcArea").css("display", "none");
-
 			var val = $(this).val();
 
 			if (val == "") {
-				$(".natArea").css("display", "none");
+				$("#natArea").html("");
+				$("#kbcArea").html("");
+				$(".natArea, .kbcArea").css("display", "none");
 				return;
 			}
 
@@ -111,17 +115,15 @@
 				dataType: "json",
 				async: false,
 				success: function (data) {
-					if (null != data) {
+					if (null != data && data.length) {
+						$("#natArea").html("");
+						$("#kbcArea").html("");
+						$(".kbcArea").css("display", "none");
 						$(".natArea").css("display", "flex");
 
 						var html = "";
 						for (var idx = 0; idx < data.length; idx++) {
-							ck = "";
-
-							if ("" == data[idx].UN_NAT_CD) {
-								ck = "checked";
-							}
-
+							var ck = "" == data[idx].UN_NAT_CD ? "checked" : "";
 							html += '<input type="radio" name="pNatCd" id="nat' + data[idx].UN_NAT_CD + '" value="' + data[idx].UN_NAT_CD + '" ' + ck + ">";
 							html += '<label style="cursor: pointer;" for="nat' + data[idx].UN_NAT_CD + '">';
 							html +=
@@ -133,25 +135,26 @@
 								data[idx].UNTY_NAT_NAME;
 							html += "</label>";
 						}
-
 						$(html).appendTo($("#natArea"));
+					} else {
+						showStaticFilterAreas();
 					}
 
 					$("#sendForm [name=pageNo]").val("1");
 					fn_list();
+				},
+				error: function () {
+					showStaticFilterAreas();
 				}
 			});
 		});
 
-		//국가 선택
+		//국가 선택 — AJAX 성공 시에만 무역관 영역 교체
 		$(document).on("click", "[name=pNatCd]", function () {
-			var ck = "";
-			if ("true" == "true") ck = "checked";
-			$("#kbcArea").html("");
-
 			var val = $(this).val();
 
 			if (val == "") {
+				$("#kbcArea").html("");
 				$(".kbcArea").css("display", "none");
 				return;
 			}
@@ -162,26 +165,28 @@
 				dataType: "json",
 				async: false,
 				success: function (data) {
-					if (null != data) {
+					if (null != data && data.length) {
+						$("#kbcArea").html("");
 						$(".kbcArea").css("display", "flex");
 
 						var html = "";
 						for (var idx = 0; idx < data.length; idx++) {
-							ck = "";
-
-							if ("" == data[idx].UN_NAT_CD) {
-								ck = "checked";
-							}
-
+							var ck = "" == data[idx].UN_NAT_CD ? "checked" : "";
 							html += '<input type="radio" name="pKbcCd" id="kbc' + data[idx].CMMN_CD + '" value="' + data[idx].CMMN_CD + '" ' + ck + ">";
 							html += '<label style="cursor: pointer; margin-right: 10px;" for="kbc' + data[idx].CMMN_CD + '">' + data[idx].CD_NAME + "</label>";
 						}
-
 						$(html).appendTo($("#kbcArea"));
+					} else if ($("#kbcArea").children().length) {
+						$(".kbcArea").css("display", "flex");
 					}
 
 					$("#sendForm [name=pageNo]").val("1");
 					fn_list();
+				},
+				error: function () {
+					if ($("#kbcArea").children().length) {
+						$(".kbcArea").css("display", "flex");
+					}
 				}
 			});
 		});
@@ -202,6 +207,7 @@
 			}
 		});
 
+		// 초기: 대륙 미선택 → 하단 숨김(실서버와 동일). 정적 마크업은 클릭 후 AJAX 실패 시에만 노출.
 		fn_list();
 
 		$(document).on("click", ".btnC_s", function () {

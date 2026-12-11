@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<title>대외경제정보통합플랫폼 CMS</title>
+<!-- 기존파일 -->
+<link rel="stylesheet" href="/type/common/css/jquery-ui.css" />
+<link rel="stylesheet" href="/type/common/css/jquery-ui.theme.css" />
+<link rel="stylesheet" href="/type/admin/css/default.css" />
+<link rel="stylesheet" href="/type/admin/css/dev.css" id="devcss" />
+<link rel="stylesheet" href="/type/admin/css/jquery-ui.multidatespicker.css" />
+
+<!--[if lt IE 9]>
+<script src="./js/html5shiv.js"></script>
+<![endif]-->
+
+<script src="/type/common/js/jquery-3.5.1.min.js"></script>
+<script src="/type/common/js/jquery.easing.1.3.js"></script>
+<script src="/type/common/js/jquery-ui.min.js"></script>
+<script src="/type/admin/js/jquery-ui.multidatespicker.js"></script>
+<script src="/type/admin/js/jquery.form.js"></script>
+
+<!--<script src="/type/admin/js/design.js"></script>-->
+<script src="/type/admin/js/comm.js"></script>
+<script src="/type/admin/js/jquery.tmpl.js"></script>
+<script src="/type/admin/js/util.js"></script>
+
+<!--<link rel="stylesheet" href="/type/admin/css/main.css" />-->
+<!-- //기존파일 -->
+
+<!-- 리뉴얼/신규 파일 -->
+<!-- <link rel="stylesheet" href="/type/admin/css/reN_cms.css" /> -->
+<link rel="stylesheet" href="/type/admin/css/reN_cms_v2.css" />
+<!-- 리뉴얼/신규 파일 -->
+
+<style>
+body {padding:20px;}
+body>h1 {display:block;width:100%;margin-bottom:20px;border-bottom:1px solid #111;font-size:20px;font-weight:bold;line-height:30px;}
+body>h2 {display:block;padding:5px;color:#333;font-size:14px;font-weight:bold;line-height:24px;background:#f0f0f0;}
+body>h3 {display:block;margin-bottom:15px;color:#555;font-size:14px;line-height:24px;}
+body>h3>span {font-size:12px;}
+body>hr {position:relative;left:auto;width:100%;height:1px;margin:0 0 10px;border:none;background:#e0e0e0;}
+.sampleGrp {/*overflow:hidden;*/padding:10px 0;}
+body>h3+div {margin-bottom:30px;}
+.guide_info {padding:10px;font-size:13px;line-height:24px;background:#f6f6f6;color:#666;}
+.guide_notice {padding:5px 0;color:#666;font-size:14px;line-height:24px;}
+
+.typeColor>span {display:inline-block;padding:10px;font-size:12px;font-weight:bold;}
+.typeColor>span+span {margin-left:15px;}
+.colorBox01, .colorBox01_t, .colorBox02, .colorBox02_t {display:inline-block;height:30px;padding:0 15px;line-height:30px;text-align:center;vertical-align:top;}
+.colorBox01_t,
+.colorBox02_t {color:#fff;font-weight:bold;}
+.colorBox01>span,
+.colorBox02>span,
+.colorBox01_t>span,
+.colorBox02_t>span {margin-right:15px;color:#333;font-size:12px;}
+</style>
+
+</head>
+
+<body class="reN_cms reN_v2" style="background:#fff;">
+
+<h1>
+    CMS 샘플소스
+    <span style="display:block;padding:5px 0;color:#666;font-size:12px;line-height:18px;">
+        - 본 스타일 가이드의 샘플소스는 CMS으로 쓰는 기본 소스임.<br />
+        - 현행 CMS 소스에 스타일만 리뉴얼 스타일로 변경(reN_cms.css)이 원칙<br />
+        &nbsp;&nbsp;&nbsp;(일부 소스는 신규로 제작될 수 있음.)<br />
+        &nbsp;&nbsp;&nbsp;(일부 소스는 예전 소스여서 IE브라우저에 제약이 있을 수 있음.)<br />
+    </span>
+</h1>
+
+<h2>페이징</h2>
+<div class="sampleGrp">
+<!-- 소스 -->
+
+    <span id="p_pagination">
+        <p class="paging">PAGE : <b>1</b> / 2</p>
+        <p class="pagination">
+            <a href="#none" class="btn_first">처음</a>
+            <a href="#none" class="btn_prev">이전</a>
+            <span>
+                <a class="on" href="javascript:;">1</a>
+                <a onclick="linkPage(2);" href="javascript:;">2</a>
+            </span>
+            <a href="#none" class="btn_next">다음</a>
+            <a href="#none" class="btn_end">끝</a>
+        </p>
+    </span>
+
+<!-- //소스 -->
+</div>
+
+<hr noshade="noshade" />
+
+<h2>버튼</h2>
+<p class="guide_info">
+    *class만 적용하면 됨(a, button, span 등 태그 종류 제약없음)
+</p>
+<div class="sampleGrp">
+<!-- 소스 -->
+
+    <h3>Big(페이지버튼)</h3>
+
+    <a class="btn_box add" href="#;">권한그룹등록</a>
+    <!-- 22-05-09 추가 -->
+    <a class="btn_box add green" href="#;">권한그룹등록</a>
+    <a class="btn_box" href="#;">저장</a>
+    <a class="btn_box lineBlack" href="#;">목록</a>
+    <a class="btn_box down" href="#;">엑셀다운로드</a>
+    <!-- 22-05-09 추가 -->
+    <a class="btn_box down green" href="#;">엑셀다운로드</a>
+    <a class="btn_box print" href="#;">인쇄</a>
+    <a class="btn_box reg" href="#;">등록</a>
+    <a class="btn_box lineGray" href="#;">선택삭제</a>
+    <a class="btn_box black" href="#;">삭제</a>
+
+    <br /><br />
+
+    <h3>Small(컨텐츠 버튼)</h3>
+    <a class="btn_boxM" href="#;">검색</a>
+    <a class="btn_boxM black" href="#;">관리</a>
+    <a class="btn_boxM lineBlack" href="#;">파일</a>
+    <a class="btn_boxM lineGray" href="#;">이전</a>
+    <!-- 22-05-09 추가 -->
+    <a class="btn_boxM brown" href="#;">검색</a>
+
+    <br /><br />
+
+	<a class="btn_boxS" href="#none">수정</a>
+    <a class="btn_boxS lineGray" href="#none">삭제</a>
+    <a class="btn_boxS lineGray" href="#none">수정취소</a>
+    <a class="btn_boxS black" href="#none">추가</a>
+    <!-- 22-05-09 추가 -->
+    <a class="btn_boxS brown" href="#none">수정</a>
+
+    <br /><br />
+
+    <a class="btn_icoAdd" href="#none">추가</a>
+    <a class="btn_icoDel" href="#none">삭제</a>
+    <a class="btn_icoMoveOver" href="#none">위로 이동</a>
+    <a class="btn_icoMoveUnder" href="#none">아래로 이동</a>
+    <a class="btn_icoCateg" href="#none">카테고리명</a>
+    <a class="btn_file" href="#none">파일찾기</a>
+
+    <br /><br />
+
+    <a class="btn_check" href="#none">신청</a>
+    <a class="btn_check mint" href="#none">승인</a>
+    <a class="btn_check violet" href="#none">미승인</a>
+    <a class="btn_check black" href="#none">이용완료</a>
+    <a class="btn_check orange" href="#none">예약부도</a>
+    <a class="btn_check red" href="#none">예약취소</a>
+
+    <br /><br />
+
+    <a class="btn_check disable" href="#none">신청</a>
+    <a class="btn_check mint disable" href="#none">승인</a>
+    <a class="btn_check violet disable" href="#none">미승인</a>
+    <a class="btn_check black disable" href="#none">이용완료</a>
+    <a class="btn_check orange disable" href="#none">예약부도</a>
+    <a class="btn_check red disable" href="#none">예약취소</a>
+
+    <br /><br />
+
+    <a class="btn_dashed" href="#none">예약</a>
+    <a class="btn_dashed disable" href="#none">예약취소</a>
+
+<!-- //소스 -->
+</div>
+
+<hr noshade="noshade" />
+
+<h2>[컨텐츠] 입력</h2>
+<p class="guide_info">
+    * 기본 width값 : 100%
+</p>
+
+<div class="sampleGrp">
+<!-- 소스 -->
+    *기존 radio/checkbox 소스(리뉴얼 스타일 적용)<br />
+    <label><input type="radio">라디오버튼</label>
+    <label><input type="radio" checked="checked">라디오버튼(선택)</label>
+    <label><input type="radio" disabled="disabled">라디오버튼(비활성)</label>
+    <label><input type="radio" checked="checked" disabled="disabled">라디오버튼(선택 비활성)</label>
+
+    <br><br>
+
+    <label><input type="checkbox">체크박스</label>
+    <label><input type="checkbox" checked="checked">체크박스(선택)</label>
+    <label><input type="checkbox" disabled="disabled">체크박스(비활성)</label>
+    <label><input type="checkbox" checked="checked" disabled="disabled">체크박스(선택 비활성)</label>
+
+    <br><br>
+
+    *신규 radio/checkbox 소스<br />
+    <span class="inp_radio"><input type="radio" name="inp_r01" id="inp_r01"><label for="inp_r01">라디오버튼(기본)</label></span>
+    <span class="inp_radio"><input type="radio" name="inp_r01" id="inp_r01_2" checked="checked"><label for="inp_r01_2">라디오버튼 선택</label></span>
+    <span class="inp_radio"><input type="radio" name="inp_r01" id="inp_r01_3" disabled="disabled"><label for="inp_r01_3">라디오버튼(비활성)</label></span>
+    <span class="inp_radio"><input type="radio" name="inp_r01" id="inp_r01_4" checked="checked" disabled="disabled"><label for="inp_r01_4">라디오버튼(선택 비활성)</label></span>
+    <br><br>
+
+    <span class="inp_checkbox"><input type="checkbox" name="inp_c01" id="inp_c01"><label for="inp_c01">체크박스(기본)</label></span>
+    <span class="inp_checkbox"><input type="checkbox" name="inp_c01" id="inp_c01_2" checked=""><label for="inp_c01_2">체크박스 선택</label></span>
+    <span class="inp_checkbox"><input type="checkbox" name="inp_c01" id="inp_c01_3" disabled="disabled"><label for="inp_c01_3">체크박스(비활성)</label></span>
+    <span class="inp_checkbox"><input type="checkbox" name="inp_c01" id="inp_c01_4" checked="checked" disabled="disabled"><label for="inp_c01_4">체크박스(선택 비활성)</label></span>
+
+    <br><br><br><br>
+
+    <select class="select" title="옵션 선택">
+        <option>선택</option>
+        <option>옵션</option>
+        <option>옵션옵션옵션옵션옵션옵션옵션</option>
+    </select>
+
+    <br><br>
+
+    <select class="select round" title="옵션 선택">
+        <option>선택</option>
+        <option>옵션</option>
+        <option>옵션옵션옵션옵션옵션옵션옵션</option>
+    </select>
+
+    <br><br>
+
+    <input type="text" class="txt" name="" id="" title="입력값" placeholder="입력하세요" />
+
+    <br><br>
+
+    <textarea rows="10" title="입력하세요">샘플텍스트
+샘플텍스트
+샘플텍스트
+샘플텍스트
+샘플텍스트
+    </textarea>
+
+    <br><br>
+
+<!-- //소스 -->
+</div>
+
+<hr noshade="noshade" />
+
+<h2>[컨텐츠] 입력</h2>
+<p class="guide_info">
+    * 기본 width값 : 100%
+</p>
+
+<div class="sampleGrp">
+<!-- 소스 -->
+
+    <p class="exclam">이미 신청된 예약이 있을 경우 비활성화할 수 없습니다.</p>
+
+<!-- //소스 -->
+</div>
+
+<hr noshade="noshade" />
+
+<h2>[컨텐츠] 탭</h2>
+<div class="sampleGrp">
+<!-- 소스 -->
+
+    <ul class="tabMenu">
+        <li><a href="#none" class="on">예약현황</a></li>
+        <li><a href="#none">시간설정</a></li>
+        <li><a href="#none">통계</a></li>
+    </ul>
+
+    <br><br>
+
+    <ul class="tabMenu no_bg">
+        <li><a href="#none" class="on">탭명칭</a></li>
+        <li><a href="#none">탭</a></li>
+        <li><a href="#none">탭명칭</a></li>
+        <li><a href="#none">탭명칭 길 때</a></li>
+        <li><a href="#none">탭명칭은 길자 제한이 없습니다.</a></li>
+        <li><a href="#none">탭</a></li>
+        <li><a href="#none">탭명칭</a></li>
+        <li><a href="#none">탭명칭 길 때</a></li>
+        <li><a href="#none">탭명칭은 길자 제한이 없습니다.</a></li>
+    </ul>
+
+</div>
+
+<hr noshade="noshade" />
+
+<h2>[컨텐츠] 상태표시</h2>
+
+<div class="sampleGrp">
+<!-- 소스 -->
+
+    <span class="case">신청</span>
+    <span class="case mint">승인</span>
+    <span class="case violet">미승인</span>
+    <span class="case black">이용완료</span>
+    <span class="case orange">예약부도</span>
+    <span class="case red">예약표시</span>
+
+    <br /><br />
+
+    <span class="case_s">기본</span>
+    <span class="case_s violet">신규</span>
+    <span class="case_s red">공지</span>
+
+    <br /><br />
+    <img src="http://ulm.bvs.co.kr/type/admin/./img/layout/ico_new.png" alt="new" />
+    <span class="case_recommd">추천</span>
+
+<!-- //소스 -->
+</div>
+
+<hr noshade="noshade" />
+
+<h2>[컨텐츠] 테이블</h2>
+<div class="sampleGrp">
+<!-- 소스 -->
+
+<table class="listTable">
+    <colgroup><col width="6%"><col width="*"><col width="12.5%"><col width="15%"></colgroup>
+    <thead>
+    <tr>
+        <th>번호</th>
+        <th>권한그룹명</th>
+        <th>등록사용자수</th>
+        <th>관리</th>
+    </tr>
+    </thead>
+    <tbody id="tbody">
+        <tr>
+            <td colspan="4">조회된 자료가 없습니다</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td class="al"><a class="act_upt" onclick="viewPage('14');" href="#;">법인이사회회의록 관리자</a></td>
+            <td>1</td>
+            <td>
+                <a class="btn_icon modify act_upt" onclick="viewPage('14');" href="#;">수정</a>
+                <button class="btn_icon del act_del" onclick="authDel('14');">삭제</button>
+            </td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td class="al"><a class="act_upt" onclick="viewPage('13');" href="#;">입학홍보처장</a></td>
+            <td>1</td>
+            <td>
+                <a class="btn_icon modify act_upt" onclick="viewPage('13');" href="#;">수정</a>
+                <button class="btn_icon del act_del" onclick="authDel('13');">삭제</button>
+            </td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td class="al"><a class="act_upt" onclick="viewPage('12');" href="#;">학과홈페이지관리자(학생)</a></td>
+            <td>7</td>
+            <td>
+                <a class="btn_icon modify act_upt" onclick="viewPage('12');" href="#;">수정</a>
+                <button class="btn_icon del act_del" onclick="authDel('12');">삭제</button>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td class="al"><a class="typeLink">링크가 걸려있는 텍스트임을 표시할때 typeLink 클래스 추가</a></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+    <br /><br />
+
+<table class="listTable line">
+    <colgroup><col width="6%"><col width="*"><col width="12.5%"><col width="15%"></colgroup>
+    <thead>
+    <tr>
+        <th>번호</th>
+        <th>권한그룹명</th>
+        <th>등록사용자수</th>
+        <th>관리</th>
+    </tr>
+    </thead>
+    <tbody id="tbody">
+        <tr>
+            <td colspan="4">조회된 자료가 없습니다</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td class="al"><a class="act_upt" onclick="viewPage('14');" href="#;">법인이사회회의록 관리자</a></td>
+            <td>1</td>
+            <td>
+                <a class="btn_icon modify act_upt" onclick="viewPage('14');" href="#;">수정</a>
+                <button class="btn_icon del act_del" onclick="authDel('14');">삭제</button>
+            </td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td class="al"><a class="act_upt" onclick="viewPage('13');" href="#;">입학홍보처장</a></td>
+            <td>1</td>
+            <td>
+                <a class="btn_icon modify act_upt" onclick="viewPage('13');" href="#;">수정</a>
+                <button class="btn_icon del act_del" onclick="authDel('13');">삭제</button>
+            </td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td class="al"><a class="act_upt" onclick="viewPage('12');" href="#;">학과홈페이지관리자(학생)</a></td>
+            <td>7</td>
+            <td>
+                <a class="btn_icon modify act_upt" onclick="viewPage('12');" href="#;">수정</a>
+                <button class="btn_icon del act_del" onclick="authDel('12');">삭제</button>
+            </td>
+            <tr>
+                <td></td>
+                <td class="al"><a class="typeLink">링크가 걸려있는 텍스트임을 표시할때 typeLink 클래스 추가</a></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tr>
+    </tbody>
+</table>
+
+    <br /><br />
+
+    
+
+<!-- //소스 -->
+</div>
+
+<hr noshade="noshade" />
+
+<h2>[컨텐츠] 검색옵션</h2>
+<p class="guide_info">
+    * 검색옵션 layout을 table로 변경(단일검색(기본)은 제외)<br />
+    - 항목 너비는 col태그에서 지정<br />
+    * 각 옵션 태그(input, select, textarea, radio영역, checkbox 영역 등)의 기본 사이즈는 100%<br />
+    - 개별 사이즈 필요시엔 태그에 직접 width 추가(datepicker는 제외) <br />
+    - <span style="color:red">datepicker width값은 고정값(col width : 265px)</span> / 고정값 없을시 cell width값이 좁으면 hidden됨 <br />
+</p>
+
+<div class="sampleGrp">
+<!-- 소스 -->
+
+    <link rel="stylesheet" type="text/css" href="/type/common/js/datepicker_master/datepicker.css"><!-- datepicker -->
+    <script type="text/javascript" src="/type/common/js/datepicker_master/datepicker.js"></script><!-- datepicker -->
+
+    *단일검색(기본)<br />
+    <form id="sendForm" method="post">
+        <fieldset class="search_box">
+            <legend>검색옵션</legend>
+            <input name="GROUP_NAME" class="txt" type="text" />
+
+            <<!-- 검색버튼 -->
+            <button type="button" class="btn_search">검색</button>
+            <!-- //검색버튼 -->
+        </fieldset>
+    </form>
+
+    *옵션검색<br />
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="100px" />
+                    <col width="*" />
+                    <col width="100px" />
+                    <col width="*" />
+                    <col width="100px" />
+                    <col width="265px" /><!-- datepicker가 있는 항목 -->
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>검색조건임</th>
+                        <td>
+                            <select class="select" title="검색조건 설정">
+                                <option>선택하기</option>
+                            </select>
+                        </td>
+
+                        <th>검색조건검색조건검색조건</th>
+                        <td>
+                            <input type="text" class="txt" title="검색조건 입력" />
+                        </td>
+
+                        <th>최대5글자</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker01_1" id="datepicker01_1" title="검색조건 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker01_2" id="datepicker01_2" title="검색조건 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker01_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker01_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="50px" />
+                    <col width="*" />
+                    <col width="80px" />
+                    <col width="265px" /><!-- datepicker가 있는 항목 -->
+                    <col width="80px" />
+                    <col width="*" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>공항</th>
+                        <td>
+                            <select class="select" title="공항 선택">
+                                <option>전체</option>
+                            </select>
+                        </td>
+
+                        <th>예약일</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker02_1" id="datepicker02_1" title="예약 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker02_2" id="datepicker02_2" title="예약 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker02_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker02_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+
+                        <th>진행상황</th>
+                        <td>
+                            <select class="select" title="진행상황 선택">
+                                <option>선택하기</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>성명</th>
+                        <td>
+                            <input type="text" class="txt" title="성명 입력" />
+                        </td>
+
+                        <th>예약번호</th>
+                        <td>
+                            <input type="text" class="txt" title="예약번호 입력" />
+                        </td>
+
+                        <th></th>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="80px" />
+                    <col width="*" />
+                    <col width="50px" />
+                    <col width="*" />
+                    <col width="80px" />
+                    <col width="265px" /><!-- datepicker가 있는 항목 -->
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>공항</th>
+                        <td colspan="3">
+                            <select class="select" title="공항 선택">
+                                <option>전체</option>
+                            </select>
+                        </td>
+
+                        <th>예약일</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker05_1" id="datepicker05_1" title="예약 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker05_2" id="datepicker05_2" title="예약 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker05_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker05_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+
+                    <tr>
+
+                        <th>예약번호</th>
+                        <td>
+                            <input type="text" class="txt" title="예약번호 입력" />
+                        </td>
+
+                        <th>성명</th>
+                        <td>
+                            <input type="text" class="txt" title="성명 입력" />
+                        </td>
+
+                        <th>진행상황</th>
+                        <td>
+                            <select class="select" title="진행상황 선택">
+                                <option>선택하기</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table style="max-width:800px;"><!-- 옵션영역 조절 가능 -->
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="80px" />
+                    <col width="*" />
+                    <col width="80px" />
+                    <col width="265px" /><!-- datepicker가 있는 항목 -->
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>공항</th>
+                        <td colspan="3">
+                            <select class="select" title="공항 선택">
+                                <option>전체</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>예약일</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker03_1" id="datepicker03_1" title="예약 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker03_2" id="datepicker03_2" title="예약 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker03_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker03_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+
+                        <th>진행상황</th>
+                        <td>
+                            <select class="select" title="진행상황 선택">
+                                <option>선택하기</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>성명</th>
+                        <td>
+                            <input type="text" class="txt" title="성명 입력" />
+                        </td>
+
+                        <th>예약번호</th>
+                        <td>
+                            <input type="text" class="txt" title="예약번호 입력" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="80px" />
+                    <col width="*" />
+                    <col width="80px" />
+                    <col width="265px" /><!-- datepicker가 있는 항목 -->
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>공항</th>
+                        <td>
+                            <select class="select" title="공항 선택">
+                                <option>전체</option>
+                            </select>
+                        </td>
+
+                        <th>예약일</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker04_1" id="datepicker04_1" title="예약 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker04_2" id="datepicker04_2" title="예약 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker04_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker04_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>진행상황</th>
+                        <td colspan="3">
+                            <div class="inpR_grp">
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용사용사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용사용사용</label>
+                                <label><input name="USE_YN" title="사용여부를 선택해주세요." class="req" type="radio" checked="checked" value="Y"> 사용</label>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>공항선택</th>
+                        <td colspan="3">
+                            <div class="inpR_grp">
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_kac"><label for="siteType_kac">공사</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a1"><label for="siteType_a1">김포</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a2"><label for="siteType_a2">김해</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a3"><label for="siteType_a3">제주</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a4"><label for="siteType_a4">대구</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a5"><label for="siteType_a5">청주</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a6"><label for="siteType_a6">무안</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a7"><label for="siteType_a7">양양</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a8"><label for="siteType_a8">울산</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a9"><label for="siteType_a9">광주</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a10"><label for="siteType_a10">여수</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a11"><label for="siteType_a11">포항</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a12"><label for="siteType_a12">사천</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a13"><label for="siteType_a13">군산</label></span>
+                                <span class="inp_radio"><input type="radio" name="siteType" id="siteType_a14"><label for="siteType_a14">원주</label></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    <br />
+    *Kotra 옵션(검색옵션 종류별 취합)
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="120px" />
+                    <col width="*" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>제목</th>
+                        <td>
+                            <input type="text" class="txt" title="제목 입력" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>구분</th>
+                        <td>
+                            <select class="select" title="구분값 선택">
+                                <option>선택</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>분류</th>
+                        <td>
+                            <select class="select" title="대분류 선택" style="width:calc(50% - 2px);" >
+                                <option>선택</option>
+                            </select>
+                            <input type="text" class="txt" title="상세 분류 입력" style="width:calc(50% - 2px);" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>지역</th>
+                        <td>
+                            <select class="select" title="지역 선택" style="width:calc(33.2% - 2px);">
+                                <option>지역검색</option>
+                            </select>
+                            <select class="select" title="국가 선택" style="width:calc(33.2% - 2px);">
+                                <option>국가검색</option>
+                            </select>
+                            <select class="select" title="무역관 선택" style="width:calc(33.2% - 2px);">
+                                <option>무역관검색</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>날짜</th>
+                        <td>
+                            <div class="pickerNum01"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker_k01_1" id="datepicker_k01_1" title="날짜 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k01_1":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>기간</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker_k02_1" id="datepicker_k02_1" title="기간 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker_k02_2" id="datepicker_k02_2" title="기간 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k02_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k02_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>인정/공개/결재/정렬/공공누리</th>
+                        <td>
+                            <table class="innerTb">
+                                <caption><p>선택그룹</p></caption>
+                                <colgroup>
+                                    <col width="80px" />
+                                    <col width="*" />
+                                    <col width="80px" />
+                                    <col width="*" />
+                                    <col width="60px" />
+                                    <col width="*" />
+                                </colgroup>
+                                <tbody>
+                                    <tr>
+                                        <th>인정여부</th>
+                                        <td>
+                                            <select class="select" title="인정여부 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                        <th>공개</th>
+                                        <td>
+                                            <select class="select" title="공개여부 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                        <th>결제</th>
+                                        <td>
+                                            <select class="select" title="결제내용 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>정렬기준</th>
+                                        <td>
+                                            <select class="select" title="정렬기준 선택">
+                                                <option>작성일</option>
+                                            </select>
+                                        </td>
+                                        <th>공공누리</th>
+                                        <td>
+                                            <select class="select" title="공공누리 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                        <th></th>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>정보분류</th>
+                        <td>
+                            <div class="inpC_grp">
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_01"><label for="infoType_01">경제무역</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_02"><label for="infoType_02">통상&middot;무역</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_03"><label for="infoType_03">투자진출</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_04"><label for="infoType_04">현장&middot;인터뷰</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_05"><label for="infoType_05">외부전문가 기고</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_06"><label for="infoType_06">트렌드</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_07"><label for="infoType_07">상품DB</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_08"><label for="infoType_08">국별주요산업</label></span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>공개여부</th>
+                        <td>
+                            <div class="inpR_grp">
+                                <span class="inp_radio"><input type="radio" name="openType" id="openType_yes"><label for="openType_yes">공개</label></span>
+                                <span class="inp_radio"><input type="radio" name="openType" id="openType_no"><label for="openType_no">비공개</label></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    *kotra 옵션(게시물관리)
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="120px" />
+                    <col width="*" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>분류</th>
+                        <td>
+                            <select class="select" title="대분류 선택" style="width:calc(50% - 2px);">
+                                <option>선택</option>
+                            </select>
+                            <input type="text" class="txt" title="상세 분류 입력" style="width:calc(50% - 2px);" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>정보분류</th>
+                        <td>
+                            <div class="inpC_grp">
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_01"><label for="infoType_01">경제무역</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_02"><label for="infoType_02">통상&middot;무역</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_03"><label for="infoType_03">투자진출</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_04"><label for="infoType_04">현장&middot;인터뷰</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_05"><label for="infoType_05">외부전문가 기고</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_06"><label for="infoType_06">트렌드</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_07"><label for="infoType_07">상품DB</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="infoType" id="infoType_08"><label for="infoType_08">국별주요산업</label></span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>지역</th>
+                        <td>
+                            <select class="select" title="지역 선택" style="width:calc(33.2% - 2px);">
+                                <option>지역검색</option>
+                            </select>
+                            <select class="select" title="국가 선택" style="width:calc(33.2% - 2px);">
+                                <option>국가검색</option>
+                            </select>
+                            <select class="select" title="무역관 선택" style="width:calc(33.2% - 2px);">
+                                <option>무역관검색</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>기간</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker_k03_1" id="datepicker_k03_1" title="기간 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker_k03_2" id="datepicker_k03_2" title="기간 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k03_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k03_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>산업분류</th>
+                        <td>
+                            <select class="select" title="산업분류 선택">
+                                <option>선택</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>인정/공개/결재/정렬/공공누리</th>
+                        <td>
+                            <table class="innerTb">
+                                <caption><p>선택그룹</p></caption>
+                                <colgroup>
+                                    <col width="80px" />
+                                    <col width="*" />
+                                    <col width="80px" />
+                                    <col width="*" />
+                                    <col width="60px" />
+                                    <col width="*" />
+                                </colgroup>
+                                <tbody>
+                                    <tr>
+                                        <th>인정여부</th>
+                                        <td>
+                                            <select class="select" title="인정여부 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                        <th>공개</th>
+                                        <td>
+                                            <select class="select" title="공개여부 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                        <th>결제</th>
+                                        <td>
+                                            <select class="select" title="결제내용 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>정렬기준</th>
+                                        <td>
+                                            <select class="select" title="정렬기준 선택">
+                                                <option>작성일</option>
+                                            </select>
+                                        </td>
+                                        <th>공공누리</th>
+                                        <td>
+                                            <select class="select" title="공공누리 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                        <th></th>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>메인노출여부</th>
+                        <td>
+                            <select class="select" title="메인노출여부 선택">
+                                <option>선택</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>데이터복사/핫크립</th>
+                        <td>
+                            <div class="inpC_grp">
+                                <span class="inp_checkbox"><input type="checkbox" name="hotType" id="hotType_01"><label for="hotType_01">코로나19</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="hotType" id="hotType_02"><label for="hotType_02">무역사기사례</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="hotType" id="hotType_03"><label for="hotType_03">일자리 동향</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="hotType" id="hotType_04"><label for="hotType_04">부품소재</label></span>
+                                <span class="inp_checkbox"><input type="checkbox" name="hotType" id="hotType_05"><label for="hotType_05">경제동향 및 전망</label></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    *kotra 옵션(간행물 일반서적 목록)
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="60px" />
+                    <col width="*" />
+                    <col width="60px" />
+                    <col width="*" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>구분</th>
+                        <td>
+                            <select class="select" title="구분 선택">
+                                <option>전체</option>
+                            </select>
+                        </td>
+
+                        <th>제목</th>
+                        <td>
+                            <input type="text" class="txt" title="제목 입력" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>지역</th>
+                        <td>
+                            <select class="select" title="지역 선택">
+                                <option>지역검색</option>
+                            </select>
+                        </td>
+
+                        <th>날짜</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker_k04_1" id="datepicker_k04_1" title="날짜 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker_k04_2" id="datepicker_k04_2" title="날짜 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k04_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k04_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+
+    *kotra 옵션(게시판 관리)
+    <form id="sendForm" method="post">
+        <fieldset class="reN_optTb">
+            <legend>검색옵션</legend>
+            <table>
+                <caption><p>검색 옵션 리스트</p></caption>
+                <colgroup>
+                    <col width="80px" />
+                    <col width="*" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th>분류</th>
+                        <td>
+                            <select class="select" title="대분류 선택" style="width:calc(50% - 2px);">
+                                <option>선택</option>
+                            </select>
+                            <input type="text" class="txt" title="상세 분류 입력" style="width:calc(50% - 2px);" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>산업분류</th>
+                        <td>
+                            <select class="select" title="산업분류 선택">
+                                <option>전체</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>지역</th>
+                        <td>
+                            <select class="select" title="지역 선택" style="width:calc(33.2% - 2px);">
+                                <option>지역검색</option>
+                            </select>
+                            <select class="select" title="국가 선택" style="width:calc(33.2% - 2px);">
+                                <option>국가검색</option>
+                            </select>
+                            <select class="select" title="무역관 선택" style="width:calc(33.2% - 2px);">
+                                <option>무역관검색</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>기간</th>
+                        <td>
+                            <div class="pickerNum02"><!-- datepicker 갯수에 따라 1개면 pickerNum01, 2개면 pickerNum02 -->
+                                <input type="text" class="txt calendar" name="datepicker_k05_1" id="datepicker_k05_1" title="기간 시작일 입력" />
+                                <span class="picker_txt"> ~ </span>
+                                <input type="text" class="txt calendar" name="datepicker_k05_2" id="datepicker_k05_2" title="기간 종료일 입력" />
+                            </div>
+
+                            <script>
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k05_1":"%Y/%m/%d"
+                                }
+                            });
+                            datePickerController.createDatePicker({
+                                formElements:{
+                                    "datepicker_k05_2":"%Y/%m/%d"
+                                }
+                            });
+                            </script>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>인정/결제/공공누리</th>
+                        <td>
+                            <table class="innerTb">
+                                <caption><p>선택그룹</p></caption>
+                                <colgroup>
+                                    <col width="70px" />
+                                    <col width="*" />
+                                    <col width="50px" />
+                                    <col width="*" />
+                                    <col width="70px" />
+                                    <col width="*" />
+                                </colgroup>
+                                <tbody>
+                                    <tr>
+                                        <th>인정여부</th>
+                                        <td>
+                                            <select class="select" title="인정여부 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+
+                                        <th>결제</th>
+                                        <td>
+                                            <select class="select" title="결제내용 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+
+                                        <th>공공누리</th>
+                                        <td>
+                                            <select class="select" title="공공누리 선택">
+                                                <option>선택</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <!-- 검색버튼 -->
+        <div class="optTb_btnArea">
+            <button type="button" class="btn_search"><span>검색</span></button>
+            <button type="button" class="btn_reSet"><span>초기화</span></button>
+        </div>
+        <!-- //검색버튼 -->
+    </form>
+<!-- //소스 -->
+</div>
+
+</body>
+</html>

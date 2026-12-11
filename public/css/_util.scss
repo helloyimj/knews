@@ -9,13 +9,17 @@
 
 /* btn_top */
 /* .typeMain #btn_top {display:none;} */
-#btn_top {display:block;position:fixed;right:30px;bottom:263px;overflow:hidden;width:48px;height:48px;border-radius:20%;background: url(../img/layout/layout_sprite.png) no-repeat -89px -94px;text-indent:-9999999px;z-index:10;opacity:0;transition:opacity 0.3s;}
+#btn_top {display:block;position:fixed;right:30px;bottom:263px;overflow:hidden;width:48px;height:48px;border-radius:50%;background: url(../img/layout/layout_sprite.png) no-repeat -89px -94px;text-indent:-9999999px;z-index:10;opacity:0;transition:opacity 0.3s;}
 #btn_top.on {opacity:1;}
 /* #btn_top:focus-visible → 상단 진한 채움 버튼 포커스 링 묶음 */
 
 @media all and (max-width:1023px) {
     #btn_top {
-        right:15px;bottom:100px;width:36px;height:36px;background-size:auto 36px;
+        right:15px;bottom:100px;width:36px;height:36px;
+        /* 스프라이트 전체(514px)를 36px로 줄이면 -89/-94 아이콘이 버튼 밖으로 나감.
+           TOP 아이콘(48px, 원점 89,94)만 36px 버튼에 맞게 축소 */
+        background-size: 388.5px 385.5px;
+        background-position: -66.75px -70.5px;
     }
     #btn_top.on {
         opacity:0.7

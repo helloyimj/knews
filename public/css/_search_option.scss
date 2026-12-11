@@ -1,5 +1,29 @@
 @charset "utf-8";
 
+
+// ============================================================
+// 공용  필수 입력 표시  .req_mark   (프로젝트 전역 사용 · sf_ 와 무관)
+// 2026-12-04
+//  사용법: 레이블 "맨 앞"에 span 하나만 넣는다. 별표는 레이블 글자의 왼쪽 상단에 걸려 표시되며
+//          레이블 글자 시작 위치는 필수/비필수 항목 모두 동일하다(정렬 유지).
+//
+//    <label class="sf_label" for="f_kw"><span class="req_mark" aria-hidden="true">*</span>검색어<span class="sr_only">필수 입력</span></label>
+//
+//  - aria-hidden 별표(시각용) + .sr_only 문구(스크린리더용) 를 함께 쓴다.
+//  - 부모(label/legend/strong 등)에 별도 클래스·position 이 필요 없다.
+// ============================================================
+.req_mark {
+    display: inline-block;
+    width: 10px;
+    margin-left: -10px;
+    color: #ff0000; // 기존 필수 표시 점(.sort.required)과 같은 빨강
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: left;
+    vertical-align: top;
+  }
+  
 /*검색조건*/
 /* 0930: _search_filter.scss 와 동일 본문 + 반응형. filter 파일은 제거함. */
 .searchOptBox { position:relative;margin-bottom:60px;background:#fff;}
@@ -114,7 +138,7 @@
 .searchOptBox .inp_r>label,
 .searchOptBox .inp_c>label { white-space:nowrap;}
 .compare_Btn{display:inline-block;box-sizing:border-box;padding:0 15px;border:1px solid #111111;border-radius:3px;}
-.compare_Btn>span{display:block;height:38px;padding-right:35px;background:url(../../common/img/common/icon_compare_Btn.png) no-repeat right center;
+.compare_Btn>span{display:block;height:38px;padding-right:35px;background:url(../img/common/icon_compare_Btn.png) no-repeat right center;
     // color: #111;
     color:#0f0f0f;font-size:15px;line-height:40px;}
 .searchOptBox .searchOpt>ul>li.compare { position:relative;padding-right:220px;}
@@ -250,7 +274,7 @@
     right:0;
     width:40px;
     height:40px;
-    background-image: url(../img/common/icon_search03.png);
+    background-image: url(../img/common/icon_search02.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 20px;

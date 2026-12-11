@@ -1,0 +1,1287 @@
+<div id="container">
+		
+
+
+ 
+  <script>
+  $(function(){
+    
+    var slickSnbBookmark = {
+            infinite: true,
+            autoplay: false,
+            arrows: true,
+            button: false,
+            slidesToShow: 5,
+            slidesToScroll: 1,
+            speed: 600,
+            variableWidth: true,
+            responsive: [
+                {
+                    breakpoint: 1041,
+                    settings: {
+                        slidesToShow: 5
+                    }
+                }
+            ]
+        }
+      $("#snb_board .snb_bookmark .list").not('.slick-initialized').slick(slickSnbBookmark);
+  });
+  </script>
+  <div id="snb_board">
+    
+  </div>
+      
+      <div id="contents">
+        
+  
+  <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+  
+   
+  <script>
+  $(function(){
+    $(".btn_print").bind("click", function(){
+      if($('.nation_areainfo').length>0){
+        $('.nation_areainfo').printThis();		
+      } else if($('#pdfArea').length>0){
+        $('#pdfArea').printThis();		
+      }else if($(".lineList_v").length>0){
+        $(".lineList_v").printThis();		
+      }else {
+        window.print();			
+      }
+    });
+    
+    var clipboard = new ClipboardJS('.btn_urlCopy', {
+      text: function() {
+        return fn_getUrl();
+      }
+    });
+    clipboard.on('success', function(e) {
+      alert("URL이 복사되었습니다.");
+    });
+    clipboard.on('error', function(e) {
+      alert("URL복사에 실패했습니다.");
+    }); 
+    
+    $(document).on('click', '.btn_bookmark', function(){
+      var val = $(this).val();
+      if(val == null || val == '') val = "N";
+      fn_comm_ajax({
+              url : "/ajaxf/frCom/setBookmark.do",
+              data : {SITE_NO : "3", MENU_NO : "210", CONTENTS_NO : "1", bookmarkYn : val},
+              dataType : "json",
+              success : function(data) {
+                  if(data != null){
+                    alert(data.MSG);
+                    
+                    if("SUCCESS" == data.RESULT){
+                      if(val == "Y"){
+                        $(".btn_bookmark").val('N');
+                        $(".btn_bookmark").removeClass('on');
+                      }else{
+                        $(".btn_bookmark").val('Y');
+                        $(".btn_bookmark").addClass('on');
+                      }
+                    }
+                  }
+              }
+          });
+    });
+    
+    //$("#copyUrl").val(fn_getUrl());	
+    $(document).on('click', '.btn_share', function(){
+      if($('#copyUrl').val() == '') $("#copyUrl").val(fn_getUrl());
+    });
+    try {
+        Kakao.init('db8f875d5ed49c0de3dbd61f92fbc7d0');
+    } catch(e) {
+    
+    }
+    
+    var title2 = $(document).attr("title");
+    
+    var newsImageUrl = "http://dream.kotra.or.kr/type/news/img/layout/logo_navi.png";
+    
+    try {
+      Kakao.Link.createDefaultButton({
+        container: '#kakao-link-btn',
+        objectType: 'feed',
+        content: {
+          title: title2,
+          description: title2,
+          imageUrl: newsImageUrl,
+          imageWidth : 60,
+          imageHeight : 15,
+          link: {
+            mobileWebUrl: location.href,
+            webUrl: location.href,
+            androidExecParams:location.href,
+            iosExecParams:location.href
+          }
+        },
+        buttons: [
+          {
+            title: '웹으로 보기',
+            link: {
+            mobileWebUrl: location.href,
+            webUrl: location.href
+            }
+          }
+        ]
+      });	
+    } catch(e) {
+    
+    }
+  
+  });
+  
+  function fn_getUrl(){
+    var rtnUrl = ""; 
+    var url = decodeURIComponent(location.href);
+    url = decodeURIComponent(url).replace("#","");
+    url = decodeURIComponent(url).replace(";","");
+    rtnUrl = url.replace("#;","");
+    rtnUrl = fn_makeShortUrl(rtnUrl);
+    return rtnUrl;
+  }
+   
+  // 2024-06-25 네이버 밴드 추가
+  function shareSns(sns){
+    var snsTitle = '';
+    var snsItems = new Array();
+    var winOpt = new Array();	
+    var snsUrl = fn_getUrl();
+  
+    snsItems['facebook'] = "http://www.facebook.com/share.php?t="+encodeURIComponent(snsTitle) + "&u=" + encodeURIComponent(snsUrl);
+    snsItems['twitter'] = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(snsTitle + "\n" + snsUrl);
+    snsItems['kakao'] = "https://story.kakao.com/share?url="+encodeURIComponent(snsUrl);
+    snsItems['blog'] = "http://blog.naver.com/openapi/share?url="+encodeURIComponent(snsUrl)+"&title="+encodeURIComponent(snsTitle);
+    snsItems['band'] = "https://band.us/plugin/share?body=" + encodeURIComponent(snsUrl);
+  
+    
+    winOpt['facebook'] = "width=700, height=500, resizable=yes";
+    winOpt['twitter'] = "width=700, height=500, resizable=yes";
+    winOpt['kakao'] = "width=500, height=500, resizable=yes";
+    winOpt['blog'] = "width=500, height=500, resizeable=yes";
+    winOpt['band'] = "width=500, height=500, resizeable=yes";
+    
+    var win = window.open(snsItems[sns], sns, winOpt[sns]);
+    if (win) {
+      win.focus();
+    }
+  }
+  
+  function fn_makeShortUrl(url){
+    var shortUrl;
+    
+    fn_comm_ajax({
+      url : "/ajaxf/frBoard/getKotraShortUrl.do",
+      data : {"url" : encodeURIComponent(url)},
+      dataType : "json",
+      async : false,
+      success : function(data){
+        if(data != null && data.shortUrl != null) {
+          shortUrl = data.shortUrl;
+        } else{
+          shortUrl = url;
+        }
+      }
+      });
+    
+    return shortUrl; 
+  }
+  </script>
+  <div id="pnb">
+      <div class="pnb_nav">
+          <a href="/kotranews/index.do" class="btn_home" title="홈 화면 이동" target="_self"><span class="txtHidden">홈</span></a>
+          <ul>
+        
+          <li>
+            <div class="navList">
+                    <div class="menu">
+                        <button type="button" class="btnTit" title="열기">상품·산업</button>
+                        
+                        <ul>
+                          
+                            
+                                <li><a href="#;" data-menuno="10" title="현재창 이동" target="_self">뉴스</a></li>
+                            
+                          
+                            
+                                <li><a href="#;" data-menuno="20" title="현재창 이동" target="_self">상품·산업</a></li>
+                            
+                          
+                            
+                                <li><a href="#;" data-menuno="30" title="현재창 이동" target="_self">국가·지역정보</a></li>
+                            
+                          
+                            
+                                <li><a href="#;" data-menuno="40" title="현재창 이동" target="_self">보고서</a></li>
+                            
+                          
+                            
+                                <li><a href="#;" data-menuno="50" title="현재창 이동" target="_self">멀티미디어뉴스</a></li>
+                            
+                          
+                            
+                                <li><a href="#;" data-menuno="60" title="현재창 이동" target="_self">해외투자</a></li>
+                            
+                          
+                            
+                          
+                            
+                          
+                        </ul>
+                        
+                    </div>
+                </div>
+          </li>
+        
+        
+        
+                    
+          </ul>
+      </div>
+      
+      <div class="pnb_menu">
+      
+          <!-- 메뉴리스트로 있을때 -->
+          <div class="pnbList">
+              <div class="menu">
+                  <button type="button" class="btnTit" title="열기">해외인증정보</button>
+                  
+                  <ul>
+                    
+                      <li><a href="#;" data-menuno="170" title="현재창 이동" target="_self">전체</a></li>
+                    
+                      <li><a href="#;" data-menuno="180" title="현재창 이동" target="_self">트렌드</a></li>
+                    
+                      <li><a href="#;" data-menuno="190" title="현재창 이동" target="_self">상품DB</a></li>
+                    
+                      <li><a href="#;" data-menuno="200" title="현재창 이동" target="_self">국별주요산업</a></li>
+                    
+                      <li><a href="#;" data-menuno="210" title="현재창 이동" target="_self">해외인증정보</a></li>
+                    
+                  </ul>
+                  
+              </div>
+  <!--             <p class="menu_txt"> -->
+  <!--                 <span>메뉴 안내 영역입니다. 한줄을 넘어가지 않는 길이로 요약하여 작성하는 것을 추천합니다.</span> -->
+  <!--             </p> -->
+          </div>
+          <!-- //메뉴리스트로 있을때 -->
+      </div>
+  
+      <div class="pnb_func">
+        
+            <button type="button" class="btn_print" title="프린트">프린트</button>
+            <button type="button" class="btn_share" title="공유하기">공유</button>
+        
+          
+          <!-- 공유박스 -->
+          <!-- 2024-06-25 -->
+          <div class="shareBox">
+              <div class="shareBox_wrap">
+                  <strong>공유하기</strong>
+                  <ul>
+                      <li><a href="javascript:void(0);" class="btn_facebook" onclick="shareSns('facebook');" title="페이스북 공유하기">페이스북</a></li>
+                      <li><a href="javascript:void(0);" class="btn_twitter" onclick="shareSns('twitter');" title="X 공유하기">X</a></li>
+                      <li><a href="javascript:void(0);" id="kakao-link-btn" class="btn_kakaotalk" title="카카오톡 공유하기">카카오톡</a></li>
+                      <li><a href="javascript:void(0);" class="btn_nBlog" onclick="shareSns('blog');" title="네이버블로그 공유하기">네이버블로그</a></li>
+                      <li><a href="javascript:void(0);" class="btn_nBand" onclick="shareSns('band');" title="네이버밴드 공유하기">네이버밴드</a></li>
+                      <li class="etc">
+                          <input type="text" id="copyUrl" title="복사할 URL">
+                          <button type="button" class="btn_urlCopy">URL 복사</button>
+                      </li>
+                  </ul>
+                  <button type="button" class="btn_close">닫기</button>
+              </div>
+          </div>
+          <!-- //공유박스 -->
+      </div>
+  </div>
+      
+        
+  
+        
+      
+        <article>
+                
+  
+  
+  <link rel="stylesheet" href="/type/common/js/datepicker_master/datepicker.css"><!-- datepicker -->
+  <script src="/type/common/js/datepicker_master/datepicker.js"></script><!-- datepicker -->
+  
+   
+   <meta property="keyword" content="KOTRA, globalwindow, 글로벌윈도우, KOTRA해외시장뉴스, 코트라, 해외인증정보">
+  
+  <script src="/type/common/js/jspdf.min.js"></script>
+  <script src="/type/common/js/html2canvas.min.js"></script>
+  <script src="/type/common/js/bluebird.min.js"></script>
+  <script>
+  var chkNatCd = "N";
+  var chkKbcCd = "N";
+  
+  $().ready(function (){
+    
+    // 게시일 수정 (2023-12-05)
+      $(document).on('focus', '[name=pStartDt]', function(){
+          var startDt = $('#pStartDt').val().split('/').join('');
+          datePickerController.setRangeLow('pEndDt', startDt)
+      })
+      
+      $(document).on('focus', '[name=pEndDt]', function(){
+          var endDt = $('#pEndDt').val().split('/').join('');
+          datePickerController.setRangeHigh('pStartDt', endDt)
+      }) 	
+    
+    //뒤로가기시 ready시점 fn_list() #sendForm 파라미터 셋팅 초기화를 위한 부분
+    if(window.performance && window.performance.navigation.type == 2){
+      fn_searchReset();
+    }
+    
+    //뒤로가기시 pageshow시점 검색 파라미터 셋팅 초기화를 위한 부분
+    $(window).bind("pageshow",function(event){
+      if(event.originalEvent.persisted || (window.performance && window.performance.navigation.type == 2)){
+        fn_searchReset();
+        if($('[name=pNatCd]:checked').length < 1) $('#natAll').prop('checked',true);
+      }
+    })
+    
+    if("" != '') chkNatCd = "Y";
+    if("" != '') chkKbcCd = "Y";
+    if("" != '') $("#sendForm [name=sSearchVal]").val(decodeURI(""));
+    
+    
+    $(document).on('change', '.check_all', function() {
+          $('.'+$(this).data('check')).not(":disabled").prop('checked', $(this).prop('checked'));
+          if($('[name=downChk]:checked').length > 10){
+        alert("선택은 최대 10개까지만 가능합니다. \n리스트 조회 기준을 변경해 주세요");
+        $('[name=downChk]:checked').attr('checked', false);
+        $(this).attr('checked', false);
+      }
+      });
+    
+    $(document).on('click', '.listViewType button', function(){
+      var viewType = $(this).data('viewtype');
+      location.href = "/kotranews/cms/com/index.do?MENU_ID=210&CONTENTS_NO=1&viewType=" + viewType + "&"+$("#sendForm").serialize();
+    });
+    
+    $(document).on('click', '.hscdEtcPop', function(){
+      frameBtnObj = $(this);
+      $(document).find('body').css("overflow-y","hidden");
+      $('<iframe id="iframePop" src="/cms/frCom/actionEtcHsSearchPop.do" class="pop_iframe on" height="100%" scrolling="no" frameborder="0" title="HSCODE 품목전체보기 팝업"/>').appendTo($("body #container"));
+    });
+    
+    $(document).on('change', '[name=viewCnt]', function(){
+        var cntVal = $(this).val();
+        if(cntVal != ''){
+          $("#sendForm [name=pageNo]").val('1');
+            $("#sendForm [name=recordCountPerPage]").val(cntVal);
+            fn_list();    		
+        }
+      });
+      
+    //체크박스 10개이상 제한
+    $(document).on('click', '[name=downChk]', function(){
+      if($('[name=downChk]:checked').length > 10){
+        alert("선택은 최대 10개까지만 가능합니다.");
+        $(this).attr('checked', false);
+      }
+    });
+    
+    //대륙 선택
+    $(document).on('click', '[name=pRegnCd]', function(){
+      var ck = "";
+           if("true" == "true") ck = "checked";
+      $("#natArea").html('<li><span class="inp_r"><input type="radio" name="pNatCd" id="natAll" value="" '+ck+'><label for="natAll">전체</label></span></li>');
+      
+      var val =$(this).val();
+      
+      if(val == ''){
+        $("[name=pKbcCd]").html('<option value="" selected="selected">전체</option>');
+        return;
+      }
+      //20240614 데이터가 있는 지역 및 대륙만 표시되도록 변경
+      var bbsSnVal = $("[name=bbsSn]").val();
+        fn_comm_ajax({
+           url: "/ajaxf/frNews/getInNewsNationList.do",
+           data: {"cd" : val, "bbsSn" :	bbsSnVal},
+           dataType: "json",
+           async: false,
+           success: function (data) {
+                 if(null != data){
+                     var html = '';
+                      
+                     for(var idx=0; idx<data.length; idx++){
+                         var ck = "";
+                         
+                         if("" == data[idx].UN_NAT_CD && chkNatCd == "Y"){
+                           ck = "checked";
+                         }
+                         html += '<li>';
+                         html += '<span class="inp_r">';
+                         html += '<input type="radio" name="pNatCd" id="nat'+data[idx].UN_NAT_CD+'" value="'+data[idx].UN_NAT_CD+'" '+ck+'>';
+                         html += '<label for="nat'+data[idx].UN_NAT_CD+'">' + data[idx].UNTY_NAT_NAME + '</label>';
+                         html += '</span>';
+                         html += '</li>';
+                     }
+                     
+                     $(html).appendTo($("#natArea"));
+                     if($("[name=pNatCd]:checked").length < 1){
+                       $("[name=pNatCd]").eq(0).prop('checked', 'checked');
+                     }
+                     
+                     if($("[name=pNatCd]:checked").val() == ''){
+                       $("[name=pKbcCd]").html('<option value="" selected="selected">전체</option>');
+                     }else{
+                       $("[name=pKbcCd]").html('<option value="" selected="selected">선택</option>');
+                     }
+             
+                     if("" != ''){
+                         $("[name=pNatCd]:checked").trigger('click');
+                         chkNatCd = "N";
+                          chkKbcCd = "N";
+                     }
+                 }
+           }
+        });
+    });
+    
+      //국가변경
+      $(document).on('click', '[name=pNatCd]', function(){
+          //하위코드 초기화
+          $("[name=pKbcCd]").html('<option value="" selected="selected">선택</option>');
+  
+          var val =$(this).val();
+          
+          if(val == ''){
+            $("[name=pKbcCd]").html('<option value="" selected="selected">전체</option>');
+            return;
+          }
+          
+          if(val != ''){
+              fn_comm_ajax({
+                  url : "/ajaxf/frNews/getKotraBoardTradeList.do",
+                  data : {"cd" : val},
+                  dataType : "json",
+                  async: false,
+                  success : function(data) {
+                      if(null != data){
+                          var html = '';
+                          for(var idx=0; idx<data.length; idx++){
+                            var ck = "";
+                            if("" == data[idx].CMMN_CD && chkKbcCd == "Y"){
+                              ck = "selected";
+                            }
+                              html += '<option value="' + data[idx].CMMN_CD + '" '+ck+'>' + data[idx].CD_NAME + '</option>';
+                          }
+                          $(html).appendTo("[name=pKbcCd]");
+                          chkNatCd = "N";
+                          chkKbcCd = "N";
+  //                         if("" != ''){
+  //                         	$("[name=pKbcCd]").trigger('change');
+  //                         }
+                      }
+                  }
+              });
+          }
+      });
+      
+    $(document).on('change', '[name=pMtiCd]', function(){
+      var val = $(this).val();
+      var upperCd = $(this).find('option:selected').data('upcd');
+      $("[name=pHsCd]").empty();
+      $("[name=pHsCd]").append("<option value=''>선택하세요.</option>");
+  
+          if(val != ''){
+              fn_comm_ajax({
+                  url : "/ajaxf/frNews/getKotraEtcHsCodeList.do",
+                  data : {"pMtiCd" : val, "pUpperCd" : upperCd},
+                  dataType : "json",
+                  async: false,
+                  success : function(data) {
+                      if(null != data){
+                          var html = '';
+                          for(var idx=0; idx<data.length; idx++){
+                            var ck = "";
+                            if("" == data[idx].CD_VAL){
+                              ck = "selected";
+                            }
+                            html += '<option value="' + data[idx].CD_VAL + '" '+ck+'>' + data[idx].CD_VAL + "[" + data[idx].CD_NAME + ']</option>';
+                          }
+                          $(html).appendTo("[name=pHsCd]");
+                      }
+                  }
+              });
+          }
+    });
+    
+    $(document).on('click', '.hscdPop', function(){
+      $(document).find('body').css("overflow-y","hidden");
+      frameBtnObj = $(this);
+      $('<iframe id="iframePop" src="/cms/frCom/actionHsSearchPop.do" class="pop_iframe on" height="100%" scrolling="no" frameborder="0" title="HSCODE 검색 팝업"/>').appendTo($("body #container"));
+    });
+    
+    $("[name=pMtiCd]").trigger('change');
+    $("[name=pRegnCd]:checked").trigger('click');
+    
+    window.commonUserInfo = {
+        isLogin: false,
+        seq:  "",
+        name: "",
+        flag: "U"
+      };
+    
+    fn_list();
+  });
+  
+  /************************************************************************
+  함수명 : fn_hscodeSel
+  설 명 : HSCODE 선택
+  인 자 : -
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-15  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_hscodeSel(untyCdClCd, hscd, hsnm){
+    $('[name=pHsCd]').val(hscd);
+    $('[name=pHsCodeNm]').val(hsnm);
+    $('[name=pHsCdType]').val(untyCdClCd);
+    
+    fn_ifmPopClose();
+  }
+  
+  /************************************************************************
+  함수명 : fn_ifmPopClose
+  설 명 : iframe 비활성화
+  인 자 : -
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-15  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_ifmPopClose(){
+    $("body").css("overflow","");
+    $("body").css("overflow-y","");
+    $("#iframePop").remove();
+  }
+  
+  /************************************************************************
+  함수명 : fn_list
+  설 명 : KOTRA 게시물 목록 조회
+  인 자 : -
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+  수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-12  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_list(){
+    var pStartDt = $("#pStartDt").val();
+    var pEndDt = $("#pEndDt").val();
+    if(pStartDt != '' && pEndDt != ''){
+      if(pStartDt > pEndDt){
+        alert('시작일은 종료일보다 클 수 없습니다.');
+        return;
+      }
+    }
+    
+    if($("#sendForm [name=pageNo]").val() == ''){
+      $("#sendForm [name=pageNo]").val('1');
+    }
+    
+    if($("#sendForm input:hidden[name=recordCountPerPage]").val() == ""){
+          $("#sendForm input:hidden[name=recordCountPerPage]").val("10");
+      }
+    
+    fn_comm_ajax({
+         url: "/ajaxf/frNews/getKotraBoardList.do",
+         data: $("#sendForm").serialize(),
+         dataType: "json",
+         success: function (data) {
+             fn_comm_setList("#tbody", data, "#listTemplate", "#noListTemplate", "#rowCount", ".pagination");
+             
+             //첨부파일리스트출력
+             if("N" == "Y"){
+               fn_setAttachList(data.list);
+             }
+             
+             // a태그 href 추가
+           $('#tbody tr a').each(function(idx){
+              var setUrl = '';
+              var nttSn = $(this).attr('data-source');
+              $("#sendForm [name=pNttSn]").val(nttSn);
+              setUrl = "/kotranews/cms/news/actionKotraBoardDetail.do?" + $("#sendForm").serialize() + "&sSearchVal=" + encodeURI($("[name=sSearchVal]").val());
+              $(this).attr('href', setUrl);
+              $("#sendForm [name=pNttSn]").val('');
+           })                                
+         }
+    });
+  }
+  
+  /************************************************************************
+  함수명 : fn_setAttachList
+  설 명 : KOTRA 게시물 목록 - 첨부파일 조회
+  인 자 : data(게시물 리스트)
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+  수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-12  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_setAttachList(data){
+    if(null != data && '' != data){
+      for(var idx=0; idx<data.length; idx++){
+        var attachList = data[idx].attachList;
+        var nttSn = data[idx].NTT_SN;
+        
+        if(null != attachList && '' != attachList && 0 < attachList.length){
+          var obj = '';
+          for(var idx2=0; idx2<attachList.length; idx2++){
+            obj += '<a href="#;" class="file-download" title="'+attachList[idx2].NTT_ATFILE_IMG_MVP_DC_CN+'"data-atfilesn="'+attachList[idx2].ATFILE_SN+'"data-filename="'+attachList[idx2].REAL_ATFILE_NAME+'" onclick="fn_fileDown(this);">';
+            obj += '<img src="/type/common/img/common/file_'+attachList[idx2].ATFILE_EXT_NAME+'.png" alt="'+attachList[idx2].NTT_ATFILE_IMG_MVP_DC_CN+'" class="ico_file_'+attachList[idx2].ATFILE_EXT_NAME+'" onError="this.src=\'/type/common/img/common/file_etc.png\'"/>';
+            obj += '</a>&nbsp;';
+          }
+          
+          $(obj).appendTo($("#tbody tr[data-idno="+nttSn+"]").find('.fileArea'));
+        }else{
+          $("#tbody tr[data-idno="+nttSn+"]").find('.fileArea').html('<em class="mSort">첨부파일</em>-');
+        }
+      }
+    }
+  }
+  
+  /************************************************************************
+  함수명 : fn_linkPage
+  설 명 : 리스트 페이징
+  인 자 : pageNo(검색시 페이지 넘버)
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+  수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-12  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_linkPage(pageNo) {
+     $("#sendForm [name='pageNo']").val(pageNo);
+     fn_list();
+  }
+  
+  /************************************************************************
+  함수명 : fn_searchReset
+  설 명 : 검색조건 초기화
+  인 자 :
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+  수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-12  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_searchReset(){
+    $("[name=pStartDt]").val('');
+    $("[name=pEndDt]").val('');
+    $("[name=sSearchGbn] option").eq(0).prop('selected', 'selected');
+    $("[name=sSearchVal]").val('');
+    $("[name=pRegnCd]").eq(0).prop('checked', 'checked');
+    $("[name=pRegnCd]:checked").trigger('click');
+    $("[name=pNatCd]").eq(0).prop('checked', 'checked');
+    $("[name=pKbcCd] option").eq(0).prop('selected', 'selected');
+  // 	$("[name=pIndustCd] option").eq(0).prop('selected', 'selected');
+  // 	$("[name=pMtiCd] option").eq(0).prop('selected', 'selected');
+  // 	$("[name=pMtiCd]").trigger('change');
+    $("[name=pHsCd]").val('');
+    $("[name=pHsCodeNm]").val('');
+    $("[name=pHsCdType]").val('');
+    $("[name=pNttCtgrySn] option").eq(0).prop('selected', 'selected');
+  }
+  
+  /************************************************************************
+  함수명 : fn_ifmPopClose
+  설 명 : iframe 비활성화
+  인 자 : -
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-15  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_ifmPopClose(){
+    $("body").css("overflow","");
+    $("body").css("overflow-y","");
+    $("#iframePop").remove();
+  }
+  
+  /************************************************************************
+  함수명 : fn_view
+  설 명 : 상세페이지 이동
+  인 자 : -
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-15  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_view(nttSn){
+    $("#sendForm [name=pNttSn]").val(nttSn);
+    location.href = "/kotranews/cms/news/actionKotraBoardDetail.do?" + $("#sendForm").serialize() + "&sSearchVal=" + encodeURI($("[name=sSearchVal]").val());
+  }
+  
+  /************************************************************************
+  함수명 : fn_downFile
+  설 명 : 상세화면 html, pdf 다운로드
+  인 자 : -
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-15  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  var totalCnt = 0;
+  var compCnt = 0;
+  function fn_downFile(type){
+    $('#frameDiv').empty();
+    if($('[name=downChk]:checked').length < 1){
+      alert('선택된 게시글이 없습니다.');
+      return;
+    }
+    
+    if($('[name=downChk]:checked').length > 10){
+      alert('다운로드는 최대 10개까지 가능합니다.');
+      return;
+    }
+    
+    totalCnt = $('[name=downChk]:checked').length;
+    compCnt = 0;
+    fn_comm_showProgressbar();
+    
+    $('[name=downChk]:checked').each(function(){
+      var nttSn = $(this).val();
+      var bbsSn = $(this).data('bbssn');
+      var title = $(this).closest('.nttTr').find('.subjectTxt').text();
+      
+      var src = "/kotranews/cms/news/actionKotraBoardDownDetail.do?MENU_ID=210&pNttSn=" + nttSn + "&bbsSn=" + bbsSn;
+      $('<iframe class="pdfFrame" id="downloadFrame'+$(this).val()+'" src="'+src+'" data-title="'+title+'" style="width:100%;visibility:hidden; position:absolute;"></iframe>').appendTo($("#frameDiv"));
+    });
+    
+    $('.pdfFrame').load(function(){
+      var title 	= $(this).data('title').trim();
+      if(title == ''){
+        title = '-';
+      }
+      var cont = this.contentWindow.document.querySelector('#pdfArea');
+      $(cont).find('.fileTr').remove();
+      
+      var serverUrl = 'https://dream.kotra.or.kr/';
+      $(cont).find('img').each(function(){
+        var src = $(this).attr('src');
+        
+        if(src.startsWith('/attach/')){
+          src = src.replace('/attach/', serverUrl + 'attach/');
+          $(this).attr('src', src);
+        }
+      });
+      
+      var id = $(this).attr('id');
+      
+      $(cont).css('width', '100%');
+      
+      if(type == 'pdf'){
+        html2canvas(cont, {
+          allowTaint: true,
+          useCORS: true,
+          scale: 1
+        }).then(function(canvas){
+          var imgData = canvas.toDataURL('image/png');
+          var imgWidth = 210;
+          var pageHeight = imgWidth * 1.414;
+          var imgHeight = canvas.height * imgWidth / canvas.width;
+          var heightLeft = imgHeight;
+          var margin = 0;
+          var doc = new jsPDF('p', 'mm', 'a4');
+          var position = 0;
+          
+          doc.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+          
+          while(heightLeft >= 20){
+            position = heightLeft - imgHeight;
+            doc.addPage();
+            doc.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+          }
+          
+          doc.save(title + '.pdf');
+          $("#"+id).remove();
+          
+          compCnt++;
+          fn_downCallbak(compCnt);
+        });
+      }else{
+        cont = this.contentWindow.document.querySelector('#pdfArea');
+        $(cont).find('.fileArea').remove();
+        $(cont).find('.photoSliderArea').remove();
+        
+        var hostName = "http://"+window.location.host;
+        var content =	"<!doctype html>" 
+              +	"<html lang=\"ko\">"
+              +	"<head>"
+              +	"<meta charset=\"utf-8\">"
+              +	"<link rel='stylesheet' type='text/css' href='"+hostName+"/type/common/css/board.css' />"
+              +	"<link rel='stylesheet' type='text/css' href='"+hostName+"/type/common/css/common.css' />"
+              +	"<title>pdf</title>"
+              +	"</head>"
+              +	"<body class='typeSub'>"
+              +	"<div class='board_area'>"
+              +	"<div class='lineList_v'>"
+              + 	$(cont).html()
+              +	"</div>"
+              +	"</div>"
+              +	"</body>"
+              +	"</html>";
+  
+        var agent = navigator.userAgent.toLowerCase();
+        if(		(navigator.appName == 'Netscape' && navigator.userAgent.search('Trident') != -1)
+          ||	(navigator.appName == 'Netscape' && navigator.userAgent.search('Edge') != -1)	
+          || 	(agent.indexOf("msie") != -1)){
+          var element = document.createElement('a');
+          file = new Blob([content], {type:'text/plain;charset=utf-8'});
+          if(window.navigator.msSaveOrOpenBlob){
+            window.navigator.msSaveOrOpenBlob(file, title+".html");
+          }else{
+            var url = URL.createObjectURL(file);
+            element.href = url;
+            element.download = title+".html";
+            document.body.appendChild(element);
+            element.click();
+            setTimeOut(function(){
+              document.body.removeChild(element);
+              window.URL.revokeObjectURL(url);
+            }, 0);
+            
+          }
+        }else{
+          var element = document.createElement('a');
+          file = new Blob([content], {type:'text/plain;charset=utf-8'});
+          var url = URL.createObjectURL(file);
+          element.href = url;
+          element.download = title+".html";
+          document.body.appendChild(element);
+          element.click();
+          document.body.removeChild(element);
+        }
+        
+        compCnt++;
+        fn_downCallbak(compCnt);
+      }
+    });
+  }
+  
+  /************************************************************************
+  함수명 : fn_downCallbak
+  설 명 : 다운로드콜백함수
+  인 자 : compCnt(다운로드 완료 횟수)
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2021-03-15  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function fn_downCallbak(compCnt){
+    if(totalCnt == compCnt){
+      fn_comm_hideProgressbar();
+    }
+  }
+  
+  /************************************************************************
+  함수명 : isWithin5Days
+  설 명 : update 아이콘 표시 5일동안
+  인 자 : updtDt(수정일)
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2026-06-12  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  function isWithin5Days(updtDt){
+    
+    if(!updtDt) return false;
+    
+    var updt = new Date(Number(updtDt)); //타임스탬프 밀리초 -> Date
+    var now = new Date();
+    now.setHours(0,0,0,0);
+    updt.setHours(0,0,0,0);
+    var diffDays = (now - updt) / (1000 * 60 * 60 * 24);
+    
+    return diffDays >=0 && diffDays <=4;  // 5일까지 표시
+  }
+  
+  
+  /************************************************************************
+  함수명 : isWithin5Days
+  설 명 : update 아이콘 표시 5일동안
+  인 자 : updtDt(수정일)
+  작성자 : [대외경제정보 통합 플랫폼] 포털파트
+   수정일              수정자                                   수정내용
+  ----------  ---------------------   ------------------
+  2026-06-12  [대외경제정보 통합 플랫폼]      최초 생성
+  ************************************************************************/
+  $(document).on('click', '.aiChatImg.ai-chatbot a', function(e) {
+    e.preventDefault();
+    
+  
+    var url = $(this).attr('href');
+  
+    // 팝업 크기
+    var width = 500;
+    var height = 750;
+  
+    // 화면 중앙 위치 계산
+    var left = (screen.width - width) / 2;
+    var top = (screen.height - height) / 2;
+  
+    var windowFeatures = 'width=' + width +
+               ',height=' + height +
+               ',left=' + left +
+               ',top=' + top +
+               ',resizable=yes,scrollbars=yes';
+  
+    //클릭 로그 저장
+    fn_comm_ajax({
+      url: '/ajaxf/frNews/insertChatbotClickHist.do',
+      data: { CHATBOT_GBN_CD: "CHATBOT_CERT_TBT" },
+      dataType: "json",
+      success: function(data) {
+        if (null != data && data.RESULT == "LOGIN_REQUIRED") {
+          alert("로그인이 필요합니다.");
+          location.href="https://www.kotra.or.kr/membership/membershipLoginForm.do?siteName=kn";
+          return;
+        }
+        
+        var params = "/chat.do?id=" + encodeURIComponent(window.commonUserInfo.seq) +
+                "&nm=" + encodeURIComponent(window.commonUserInfo.name) +
+                "&flag=" + window.commonUserInfo.flag;
+        //alert(url + params);
+        window.open(url + params, '_blank', windowFeatures);
+        
+      }
+    }); 
+  });
+  </script>
+  <h2 class="txtHidden">해외인증정보</h2>
+  <div class="searchOptBox on">
+      <div class="searchOpt_wrap">
+      <form id="sendForm" method="post">
+      <input type="hidden" name="pageNo" id="pageNo" value="1">
+      <input type="hidden" name="pagePerCnt" value="10">
+      <input type="hidden" name="SITE_NO" value="3">
+      <input type="hidden" name="MENU_ID" id="MENU_ID" value="210">
+      <input type="hidden" name="CONTENTS_NO" value="1">
+      <input type="hidden" name="bbsGbn" value="257">
+      <input type="hidden" name="bbsSn" value="257">
+      <input type="hidden" name="pNttSn" value="">
+      <input type="hidden" name="recordCountPerPage" value="10">
+      <input type="hidden" name="viewType" value="">
+      
+      <!--
+        <div class="boxBtn">
+        <button type="button" class="btn_optBoxOpen"><span>검색조건 열기</span></button>
+      </div>
+      -->
+      
+      <div class="searchOpt" style="position:relative;">
+        <ul>
+          <li class="L400">
+            <div class="optGrp T3">
+                          <strong class="sort">게시일</strong>
+                          <div class="optSetDate">
+                              <!-- 검색조건-->
+                              <input type="text" class="inp_t" name="pStartDt" id="pStartDt" title="시작 날짜 입력(YYYY/MM/DD)" style="width:137px;" value="" readonly=""><a href="#pStartDt" class="date-picker-control" title="달력 보기" id="fd-but-pStartDt" role="button" aria-haspopup="true" tabindex="0"><span>&nbsp;</span><span class="fd-screen-reader">달력 보기</span></a>
+                              <span class="picker_txt">~</span>
+                              <input type="text" class="inp_t" name="pEndDt" id="pEndDt" title="종료 날짜 입력(YYYY/MM/DD)" style="width:137px;" value="" readonly=""><a href="#pEndDt" class="date-picker-control" title="달력 보기" id="fd-but-pEndDt" role="button" aria-haspopup="true" tabindex="0"><span>&nbsp;</span><span class="fd-screen-reader">달력 보기</span></a>
+                              <script>
+                              datePickerController.createDatePicker({
+                                  formElements:{
+                                      "pStartDt":"%Y/%m/%d"
+                                  }
+                              });
+                              datePickerController.createDatePicker({
+                                  formElements:{
+                                      "pEndDt":"%Y/%m/%d"
+                                  }
+                              });
+                              </script>
+                              <!-- //검색조건 -->
+                          </div>
+                      </div>
+                      
+            <div class="optGrp T3">
+              <strong class="sort">검색</strong>
+              <div class="opt">
+                <div class="optSet01">
+                  <select name="sSearchGbn" class="inp_s" title="검색옵션 선택">
+                    <option value="">전체</option>
+                    <option value="subject">품목명</option>
+                    <option value="systname">인증제도명</option>
+                  </select>
+                  <input type="text" name="sSearchVal" class="inp_t" placeholder="검색어를 입력하세요." title="검색어 입력" onkeypress="if(event.keyCode == 13){fn_linkPage(1);return false;}">
+                </div>
+              </div>
+            </div>
+            
+            
+          </li>
+          
+          
+          <li class="searchBaseDN">
+                      <div class="optGrp T2">
+                          <strong class="sort">대륙</strong>
+                          <p class="exclam Orange" style="float: right;">대륙 및 국가목록은 데이터가 존재하는 지역만 표시됩니다.</p>
+                          <div class="opt">
+                              <ul class="radioNcheck" id="regnArea">
+                  <li>
+                                   <span class="inp_r">
+                                     <input type="radio" name="pRegnCd" id="regnAll" value="" checked="checked">
+                                     <label for="regnAll">전체</label>
+                                   </span>
+                                 </li>
+                                 
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn07" value="07">
+                                      <label for="regn07">
+                                        대양주
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn04" value="04">
+                                      <label for="regn04">
+                                        북미
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn01" value="01">
+                                      <label for="regn01">
+                                        아시아
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn06" value="06">
+                                      <label for="regn06">
+                                        아프리카
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn03" value="03">
+                                      <label for="regn03">
+                                        유럽
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn05" value="05">
+                                      <label for="regn05">
+                                        중남미
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                                  <li>
+                                    <span class="inp_r">
+                                      <input type="radio" name="pRegnCd" id="regn02" value="02">
+                                      <label for="regn02">
+                                        중동
+                                      </label>
+                                    </span>
+                                  </li>
+                                
+                              </ul>
+                          </div>
+                      </div>
+                  </li>
+                  
+                  
+                  
+          <li class="searchBaseDN">
+                      <div class="optGrp T4">
+                          <strong class="sort">국가/지역</strong>
+                          <div class="opt">
+                              <ul class="radioNcheck" id="natArea"><li><span class="inp_r"><input type="radio" name="pNatCd" id="natAll" value="" checked=""><label for="natAll">전체</label></span></li></ul>
+                          </div>
+                      </div>
+                  </li>
+                  
+                  
+                  
+                  <li class="P20 searchBaseDN">
+                      <div class="optGrp T3">
+                          <strong class="sort">무역관</strong>
+                          <div class="opt">
+                              <select class="inp_s" title="무역관 선택" name="pKbcCd" style="width:250px;"><option value="" selected="selected">전체</option></select>
+                          </div>
+                      </div>
+                  </li>
+                  
+                  
+          <li class="P20 searchBaseDN">
+                      <div class="optGrp T6">
+                          <strong class="sort">HSCODE</strong>
+                          <div class="opt typeFindCode2">
+                              <input type="text" class="inp_t" name="pHsCd" id="pHsCode" title="HSCODE를 입력하세요" style="width:150px;" readonly="readonly" value="">
+                              <input type="text" class="inp_t" name="pHsCodeNm" id="pHsCodeNm" title="품목명을 입력하세요" style="width:150px;" readonly="readonly" value="">
+                              <input type="hidden" name="pHsCdType">
+                              
+                              <a href="#;" class="btnC_s Gray hscdPop"><span>찾기</span></a>
+                          </div>
+                      </div>
+                  </li>
+                  
+                  
+              </ul>
+              <div class="btn">
+                  <a href="#;" class="btnC" onclick="fn_searchReset();"><span>조건 초기화</span></a>
+                  <a href="#;" class="btnC Navy btn_search" onclick="fn_linkPage('1');"><span>검색</span></a>
+              </div>
+          </div>
+          <div class="boxBtn">
+              <button type="button" class="btn_optBoxClose seachOptTypeOpen"><span>상세 검색 열기</span></button>
+              
+              
+          </div>
+    </form>
+    </div>
+  </div>
+  
+  <div id="frameDiv"></div>
+  
+  <div class="boardOptBox  hasAiChat">
+    <div class="func_list">
+      <p class="listNum">총<b id="rowCount">1,657</b>건</p>
+      
+      
+      <div class="perPage">
+        <select class="inp_s" name="viewCnt" title="페이지당 목록 수">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+               </select>
+      </div>
+    </div>
+    
+    
+      <div class="aiChatImg ai-chatbot">
+        <a href="https://ai.globalcerti.kr" target="_blank"><img src="/type/common/img/common/icon_aichatbot6.png" alt="AI챗봇" title="해외인증-기술규제 무엇이든 물어보세요! AI챗봇" style="height:110px;"><span class="sr-only" style="display:none;text-align:center;">해외인증-기술규제 무엇이든 물어보세요! AI 챗봇</span></a>  
+      </div>
+    
+    
+      <div class="func">
+        
+      </div>
+  </div>
+  
+  <div class="board_area">
+    <div class="lineList_tb noCateg ">
+      <table>
+        <caption><p>해외인증정보 목록</p></caption>
+        <colgroup>
+          <col style="width:7%">
+          
+          
+          <col style="width:12%">
+          <col>
+          <col style="width:12%">
+          
+            <col style="width:12%">
+          
+          
+            <col style="width:12%">
+          
+          
+          <col style="width:12%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            
+            
+            <th scope="col">품목 명</th>
+            <th scope="col">인증제도 명</th>
+            <th scope="col">HS Code</th>
+            
+              <th scope="col">국가</th>
+            
+            
+              <th scope="col">무역관</th>
+            
+            
+            <th scope="col">게시일</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"><tr class="nttTr " data-idno="245444">      <td class="no">1657</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245444&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="245444">샴푸(일반 화장품)</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245444&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="245444">PMD Act(Pharmaceuticals and Medical Devices Act)/약기법(의약품, 의료기기 등의 품질, 유효성 및 안전성 확보 등에 관한 법률)</a>                      <span class="info_update">update</span>             </td>      <td><em class="mSort">HS Code</em>3305100000</td>             <td><em class="mSort">국가</em>일본</td>                   <td><em class="mSort">무역관</em>오사카무역관</td>                  <td><em class="mSort">게시일</em>2026-12-09</td>     </tr><tr class="nttTr " data-idno="245385">      <td class="no">1656</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245385&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="245385">개·고양이 사료</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245385&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="245385">반려동물 사료 안전법(ペットフード安全法) </a>                      <span class="info_update">update</span>             </td>      <td><em class="mSort">HS Code</em>230910</td>             <td><em class="mSort">국가</em>일본</td>                   <td><em class="mSort">무역관</em>나고야무역관</td>                  <td><em class="mSort">게시일</em>2026-12-09</td>     </tr><tr class="nttTr " data-idno="245320">      <td class="no">1655</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245320&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="245320">음료수</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245320&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="245320">EAC 마크와 EAEU 기술규정 적합성</a>                    </td>      <td><em class="mSort">HS Code</em>210690</td>             <td><em class="mSort">국가</em>카자흐스탄</td>                   <td><em class="mSort">무역관</em>알마티무역관</td>                  <td><em class="mSort">게시일</em>2026-11-26</td>     </tr><tr class="nttTr " data-idno="243919">      <td class="no">1654</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=243919&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="243919">의료용 X선 장비</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=243919&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="243919">의료용 X선 장비 품질·안전 검정(Quality &amp; Safety Inspection Certificate)</a>                    </td>      <td><em class="mSort">HS Code</em>902214</td>             <td><em class="mSort">국가</em>베트남</td>                   <td><em class="mSort">무역관</em>다낭무역관</td>                  <td><em class="mSort">게시일</em>2026-11-26</td>     </tr><tr class="nttTr " data-idno="245100">      <td class="no">1653</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245100&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="245100">안전모</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245100&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="245100">LA 특종노동방호용품 안전표지</a>                    </td>      <td><em class="mSort">HS Code</em>392690</td>             <td><em class="mSort">국가</em>중국</td>                   <td><em class="mSort">무역관</em>상하이무역관</td>                  <td><em class="mSort">게시일</em>2026-11-23</td>     </tr><tr class="nttTr " data-idno="245094">      <td class="no">1652</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245094&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="245094">인스턴트 라면(Instant Noodles)</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245094&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="245094">캘리포니아주 Proposition 65</a>                    </td>      <td><em class="mSort">HS Code</em>190230</td>             <td><em class="mSort">국가</em>미국</td>                   <td><em class="mSort">무역관</em>로스앤젤레스무역관</td>                  <td><em class="mSort">게시일</em>2026-11-23</td>     </tr><tr class="nttTr " data-idno="245156">      <td class="no">1651</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245156&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="245156">플라스틱제 생활용품(식품용 플라스틱 병·용기)</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=245156&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="245156">식품용 기구·용기포장 포지티브리스트 제도(食品用器具・容器包装のポジティブリスト制度, Positive List System for Food Utensils, Containers and Packaging)</a>                    </td>      <td><em class="mSort">HS Code</em>392330</td>             <td><em class="mSort">국가</em>일본</td>                   <td><em class="mSort">무역관</em>도쿄무역관</td>                  <td><em class="mSort">게시일</em>2026-11-20</td>     </tr><tr class="nttTr " data-idno="244444">      <td class="no">1650</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=244444&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="244444">전자레인지</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=244444&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="244444">고주파 이용 설비의 형식 확인(高周波利用設備の型式確認, Type Confirmation of Equipment Utilizing High Frequency Current)</a>                    </td>      <td><em class="mSort">HS Code</em>851650</td>             <td><em class="mSort">국가</em>일본</td>                   <td><em class="mSort">무역관</em>도쿄무역관</td>                  <td><em class="mSort">게시일</em>2026-11-17</td>     </tr><tr class="nttTr " data-idno="244980">      <td class="no">1649</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=244980&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="244980">안과용 기기</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=244980&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="244980">QMS(Quality Management System)/QSD(Quality System Documentation): QMS는 현지 제조업체 대상이며, QSD는 해외 제조업체를 대상으로 함. QMS, QSD 모두 ISO 13485 국제표준을 반영하고 있음.</a>                    </td>      <td><em class="mSort">HS Code</em>901850</td>             <td><em class="mSort">국가</em>대만</td>                   <td><em class="mSort">무역관</em>타이베이무역관</td>                  <td><em class="mSort">게시일</em>2026-11-10</td>     </tr><tr class="nttTr " data-idno="244979">      <td class="no">1648</td>                  <td><em class="mSort">품목명</em><a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=244979&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" data-source="244979">방사선 의료기기 부품</a></td>      <td class="txtL">       <a href="/kotranews/cms/news/actionKotraBoardDetail.do?pageNo=1&amp;pagePerCnt=10&amp;SITE_NO=3&amp;MENU_ID=210&amp;CONTENTS_NO=1&amp;bbsGbn=257&amp;bbsSn=257&amp;pNttSn=244979&amp;recordCountPerPage=10&amp;viewType=&amp;pStartDt=&amp;pEndDt=&amp;sSearchGbn=&amp;sSearchVal=&amp;pRegnCd=&amp;pNatCd=&amp;pKbcCd=&amp;pHsCd=&amp;pHsCodeNm=&amp;pHsCdType=&amp;sSearchVal=" class="subjectTxt" data-source="244979">QMS(Quality Management System)/QSD(Quality System Documentation): QMS는 현지 제조업체 대상이며, QSD는 해외 제조업체를 대상으로 함. QMS, QSD 모두 ISO 13485 국제표준을 반영하고 있음.</a>                    </td>      <td><em class="mSort">HS Code</em>902290</td>             <td><em class="mSort">국가</em>대만</td>                   <td><em class="mSort">무역관</em>타이베이무역관</td>                  <td><em class="mSort">게시일</em>2026-11-10</td>     </tr></tbody>
+  
+        
+        
+        
+        
+          
+        
+        
+          
+        
+        
+        <script id="noListTemplate" type="text/x-jquery-tmpl">
+                <tr class="typeNoArticle">
+                  <td colspan="7">
+              <p class="no_article">등록된 게시물이 없습니다.</p>
+            </td>
+                  </tr>
+               </script>
+              <script id="listTemplate" type="text/x-jquery-tmpl">	
+          <tr class="nttTr {%if CMMNT_CNT > 0 %}typeCommen typeIco{%/if%}" data-idno="{%= NTT_SN%}">
+            <td class="no">{%= RNUM_DESC%}</td>
+            
+            
+            <td><em class="mSort">품목명</em><a href="#;" data-source="{%= NTT_SN %}">{%= NTT_SJ%}</a></td>
+            <td class="txtL">
+              <a href="#;" class="subjectTxt" data-source="{%= NTT_SN %}">{%= SYST_NAME%}</a>
+              {%if CMMNT_CNT > 0 %}<span class="info_comment"><em>댓글</em>[{%= CMMNT_CNT %}]</span>{%/if%}
+              {{if isWithin5Days(UPDT_DT)}}
+                <span class="info_update">update</span>
+              {{/if}}
+            </td>
+            <td><em class="mSort">HS Code</em>{%= HSCD%}</td>
+            
+              <td><em class="mSort">국가</em>{%= NAT%}</td>
+            
+            
+              <td><em class="mSort">무역관</em>{%= KBC%}</td>
+            
+            
+            <td><em class="mSort">게시일</em>{%= OTHBC_DT_NM%}</td>
+          </tr>
+        </script>
+      </table>
+    </div>
+    <div class="pagination">
+  
+  
+  
+  <div class="num_paging"><span>Page 1/166</span></div><button type="button" class="btn_first" onclick="fn_linkPage(1);" title="첫 페이지로 이동"><span>처음</span></button> <button type="button" class="btn_prev" onclick="fn_linkPage(1);" title="이전 5개 목록 페이지로 이동"><span>이전</span></button> <ul class="paging"><li><button type="button" class="on" title="선택됨">1</button></li> <li><button type="button" onclick="fn_linkPage(2);" title="2번 페이지로 이동">2</button></li> <li><button type="button" onclick="fn_linkPage(3);" title="3번 페이지로 이동">3</button></li> <li><button type="button" onclick="fn_linkPage(4);" title="4번 페이지로 이동">4</button></li> <li><button type="button" onclick="fn_linkPage(5);" title="5번 페이지로 이동">5</button></li> </ul><button type="button" class="btn_next" onclick="fn_linkPage(6);" title="다음 5개 목록 페이지로 이동"><span>다음</span></button> <button type="button" class="btn_end" onclick="fn_linkPage(166);" title="마지막 페이지로 이동"><span>끝</span></button> </div>
+  </div>
+  
+  
+   
+  
+        </article>
+        
+        
+      </div>
+      
+    </div>

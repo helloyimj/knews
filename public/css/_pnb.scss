@@ -71,7 +71,14 @@
 #pnb .pnb_nav .pnbTit,
 #pnb .pnb_nav .navList .btnTit { display:inline-block;overflow:hidden;color:#0f0f0f;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:18px;line-height:42px;font-weight:400;text-align:left;letter-spacing:-.5px;vertical-align:top;}
 #pnb .pnb_nav .navList .menu { display:inline-block;position:relative;vertical-align:top;}
-#pnb .pnb_nav .navList .menu>ul { display:none;position:absolute;top:47px;left:0;box-sizing:border-box;min-width:200px;max-width:360px;padding:24px 20px 5px;border:1px solid #d9d9d9;background:#fff;box-shadow:0 5px 15px -10px rgba(0,0,0,0.5);}
+/* 2·3뎁스 사이 47px = 글자 뒤 18 + 화살표 11(원본 6×11을 90도 회전) + 뒤 여백 18. 뒤 18은 버튼 안 8(right) + 다음 항목 padding-left 10 */
+#pnb .pnb_nav .navList .menu .btnTit { position:relative;box-sizing:border-box;height:32px;margin-top:5px;padding:0 26px 0 10px;border:none;border-radius:8px;line-height:32px;cursor:pointer;}
+#pnb .pnb_nav .navList .menu .btnTit:after { content:'';position:absolute;top:50%;right:8px;width:11px;height:11px;margin-top:-5.5px;background:url(../img/common/nav_arrR.png) no-repeat center;transform:rotate(90deg);transition:transform 0.2s;}
+#pnb .pnb_nav .navList .menu .btnTit:hover,
+#pnb .pnb_nav .navList .menu .btnTit[aria-expanded="true"] { background-color:#edf0f6;}
+#pnb .pnb_nav .navList .menu .btnTit[aria-expanded="true"]:after { transform:rotate(-90deg);}
+#pnb .pnb_nav>ul>li+li { padding-left:6px;background-image:none;}
+#pnb .pnb_nav .navList .menu>ul { display:none;position:absolute;top:47px;left:0;z-index:50;box-sizing:border-box;min-width:200px;max-width:360px;padding:24px 20px 5px;border:1px solid #d9d9d9;background:#fff;box-shadow:0 5px 15px -10px rgba(0,0,0,0.5);}
 #pnb .pnb_nav .navList .menu>ul>li { margin-bottom:17px;font-size:0;text-align:left;}
 #pnb .pnb_nav .navList .menu>ul>li>a { display:inline-block;overflow:hidden;color:#0f0f0f;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:15px;line-height:19px;font-weight:400;transition:0.2s;vertical-align:top;}
 #pnb .pnb_nav .navList .menu>ul>li>a:hover { color:#4286ea;text-decoration:underline;}
@@ -103,13 +110,14 @@
     #pnb .link img { height:15px;margin-right:0;}
     #pnb .link .btn_shortcut { padding-right:20px;background-size:auto 15px;}
 
-    #pnb .pnb_nav { margin-right:15px;padding-top:5px;}
+    #pnb .pnb_nav { margin-right:20px;padding-top:5px;}
     #pnb .pnb_nav>a { margin-top:8px;}
     #pnb .pnb_nav>ul>li { padding-left:22px;background-position:left 9px top 11px;}
     #pnb .pnb_nav>ul>li>span { font-size:15px;line-height:35px;}
 
     #pnb .pnb_nav .navTit,
     #pnb .pnb_nav .navList .btnTit { font-size:15px;line-height:35px;}
+    #pnb .pnb_nav .navList .menu .btnTit { height:28px;margin-top:3px;line-height:28px;}
     #pnb .pnb_nav .navList .menu>ul { top:35px;}
     #pnb .pnb_nav .navList .menu>ul { min-width:150px;max-width:310px;padding:12px 10px 3px;}
     #pnb .pnb_nav .navList .menu>ul>li { margin-bottom:9px;}
@@ -148,7 +156,7 @@
     #pnb .pnb_func .shareBox .btn_close { right:10px;}
     #pnb .link { display:block;width:160px;}
 
-    #pnb .pnb_nav { display:block;position:relative;z-index:10;padding-top:0;}
+    #pnb .pnb_nav { display:block;position:relative;z-index:20;padding-top:0;}
     #pnb .pnb_menu { position:relative;top:9px;padding-top:0;}
     #pnb .pnb_nav>a { margin-top:9px;}
     #pnb .pnb_nav>ul>li { padding-left:17px;background-position:left 6px top 12px;background-size:5px auto;}
@@ -156,6 +164,7 @@
 
     #pnb .pnb_nav .navTit,
     #pnb .pnb_nav .navList .btnTit { font-size:14px;line-height:35px;}
+    #pnb .pnb_nav .navList .menu .btnTit { height:26px;margin-top:4px;line-height:26px;}
 
     #pnb .pnb_nav { overflow:visible;}
     #pnb .pnb_nav>a { display:inline-block;float:inherit;vertical-align:top;}

@@ -1,0 +1,1120 @@
+{
+  "summary": {
+    "missingRefs": 111,
+    "missingFiles": 67
+  },
+  "missing": [
+    {
+      "path": "attach/namo/images/000937/20240725170143808_G7SQED9N.jpg",
+      "refs": [
+        {
+          "file": "html/__news_page15_게시물 공지사항 상단 키워드 첨부파일 등.html",
+          "url": "https://dream.kotra.or.kr/attach/namo/images/000937/20240725170143808_G7SQED9N.jpg",
+          "kind": "attr",
+          "abs": "attach/namo/images/000937/20240725170143808_G7SQED9N.jpg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "type/common/img/common/flag/flag_ME.png",
+      "refs": [
+        {
+          "file": "html/__news_page8_00_국가지역정보.html",
+          "url": "../type/common/img/common/flag/flag_ME.png",
+          "kind": "attr",
+          "abs": "type/common/img/common/flag/flag_ME.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "type/common/img/common/flag/flag_DJ.png",
+      "refs": [
+        {
+          "file": "html/__news_page8_00_국가지역정보.html",
+          "url": "../type/common/img/common/flag/flag_DJ.png",
+          "kind": "attr",
+          "abs": "type/common/img/common/flag/flag_DJ.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "attach/202603/1774339025990.jpg",
+      "refs": [
+        {
+          "file": "html/__news_page_main.html",
+          "url": "https://dream.kotra.or.kr/attach/202603/1774339025990.jpg",
+          "kind": "attr",
+          "abs": "attach/202603/1774339025990.jpg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "attach/202509/1758764145281.jpg",
+      "refs": [
+        {
+          "file": "html/__news_page_main.html",
+          "url": "https://dream.kotra.or.kr/attach/202509/1758764145281.jpg",
+          "kind": "attr",
+          "abs": "attach/202509/1758764145281.jpg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/btn_popImg_arrL.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/btn_popImg_arrL.png",
+          "kind": "url",
+          "abs": "img/board/btn_popImg_arrL.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_detail.scss",
+          "url": "../img/board/btn_popImg_arrL.png",
+          "kind": "url",
+          "abs": "img/board/btn_popImg_arrL.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/btn_popImg_arrR.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/btn_popImg_arrR.png",
+          "kind": "url",
+          "abs": "img/board/btn_popImg_arrR.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_detail.scss",
+          "url": "../img/board/btn_popImg_arrR.png",
+          "kind": "url",
+          "abs": "img/board/btn_popImg_arrR.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/ico_calendar.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/ico_calendar.png",
+          "kind": "url",
+          "abs": "img/board/ico_calendar.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/ico_calendar.png",
+          "kind": "url",
+          "abs": "img/board/ico_calendar.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/ico_calendar.png",
+          "kind": "url",
+          "abs": "img/board/ico_calendar.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/ico_dotX_red.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/ico_dotX_red.png",
+          "kind": "url",
+          "abs": "img/board/ico_dotX_red.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/ico_dotX_red.png",
+          "kind": "url",
+          "abs": "img/board/ico_dotX_red.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/ico_dotX_red.png",
+          "kind": "url",
+          "abs": "img/board/ico_dotX_red.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/ico_heart_black.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/ico_heart_black.png",
+          "kind": "url",
+          "abs": "img/board/ico_heart_black.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/ico_heart_black.png",
+          "kind": "url",
+          "abs": "img/board/ico_heart_black.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/ico_heart_black.png",
+          "kind": "url",
+          "abs": "img/board/ico_heart_black.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirFacebook.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirFacebook.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirFacebook.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirFacebook.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirFacebook.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirFacebook.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirFacebook.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirNBand.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirNBand.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirNBand.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirNBand.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirNBand.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirNBand.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirNBand.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirKakaoStory.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirKakaoStory.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirKakaoStory.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirKakaoStory.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirKakaoStory.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirKakaoStory.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirKakaoStory.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirTwitter.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirTwitter.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirTwitter.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirTwitter.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirTwitter.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirTwitter.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirTwitter.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirNBlog.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirNBlog.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirNBlog.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirNBlog.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirNBlog.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirNBlog.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirNBlog.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirPinterest.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirPinterest.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirPinterest.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirPinterest.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirPinterest.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirPinterest.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirPinterest.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirGooglePlus.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirGooglePlus.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirGooglePlus.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirGooglePlus.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirGooglePlus.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirGooglePlus.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirGooglePlus.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirTumblr.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirTumblr.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirTumblr.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirTumblr.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirTumblr.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirTumblr.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirTumblr.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/sns_cirUrl.png",
+      "refs": [
+        {
+          "file": "css/board.css",
+          "url": "../img/board/sns_cirUrl.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirUrl.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/board/sns_cirUrl.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirUrl.png",
+          "exists": false
+        },
+        {
+          "file": "css/_board_etc.scss",
+          "url": "../img/board/sns_cirUrl.png",
+          "kind": "url",
+          "abs": "img/board/sns_cirUrl.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/ico_cirCheck_b_black.png",
+      "refs": [
+        {
+          "file": "css/common.css",
+          "url": "../img/common/ico_cirCheck_b_black.png",
+          "kind": "url",
+          "abs": "img/common/ico_cirCheck_b_black.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/common/ico_cirCheck_b_black.png",
+          "kind": "url",
+          "abs": "img/common/ico_cirCheck_b_black.png",
+          "exists": false
+        },
+        {
+          "file": "css/_common.scss",
+          "url": "../img/common/ico_cirCheck_b_black.png",
+          "kind": "url",
+          "abs": "img/common/ico_cirCheck_b_black.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/ico_cirExclam2.png",
+      "refs": [
+        {
+          "file": "css/common.css",
+          "url": "../img/common/ico_cirExclam2.png",
+          "kind": "url",
+          "abs": "img/common/ico_cirExclam2.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/common/ico_cirExclam2.png",
+          "kind": "url",
+          "abs": "img/common/ico_cirExclam2.png",
+          "exists": false
+        },
+        {
+          "file": "css/_common.scss",
+          "url": "../img/common/ico_cirExclam2.png",
+          "kind": "url",
+          "abs": "img/common/ico_cirExclam2.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/ico_check_green.png",
+      "refs": [
+        {
+          "file": "css/common.css",
+          "url": "../img/common/ico_check_green.png",
+          "kind": "url",
+          "abs": "img/common/ico_check_green.png",
+          "exists": false
+        },
+        {
+          "file": "css/total.css",
+          "url": "../img/common/ico_check_green.png",
+          "kind": "url",
+          "abs": "img/common/ico_check_green.png",
+          "exists": false
+        },
+        {
+          "file": "css/_common.scss",
+          "url": "../img/common/ico_check_green.png",
+          "kind": "url",
+          "abs": "img/common/ico_check_green.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "type/common/img/common/inp_check_s_on_disable.png",
+      "refs": [
+        {
+          "file": "css/search_filter.css",
+          "url": "../type/common/img/common/inp_check_s_on_disable.png",
+          "kind": "url",
+          "abs": "type/common/img/common/inp_check_s_on_disable.png",
+          "exists": false
+        },
+        {
+          "file": "css/search_filter.scss",
+          "url": "../type/common/img/common/inp_check_s_on_disable.png",
+          "kind": "url",
+          "abs": "type/common/img/common/inp_check_s_on_disable.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/btn_close.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/btn_close.svg",
+          "kind": "url",
+          "abs": "img/ico/btn_close.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/ico_grade_minus.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/ico_grade_minus.svg",
+          "kind": "url",
+          "abs": "img/ico/ico_grade_minus.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/ico_grade_more.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/ico_grade_more.svg",
+          "kind": "url",
+          "abs": "img/ico/ico_grade_more.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/q_mark.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/q_mark.svg",
+          "kind": "url",
+          "abs": "img/ico/q_mark.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/ico_blue_plus.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/ico_blue_plus.svg",
+          "kind": "url",
+          "abs": "img/ico/ico_blue_plus.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/ico_arrow_up.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/ico_arrow_up.svg",
+          "kind": "url",
+          "abs": "img/ico/ico_arrow_up.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/ico_pdf.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/ico_pdf.svg",
+          "kind": "url",
+          "abs": "img/ico/ico_pdf.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/ico/ico_arrow_right.svg",
+      "refs": [
+        {
+          "file": "css/search_result.css",
+          "url": "../img/ico/ico_arrow_right.svg",
+          "kind": "url",
+          "abs": "img/ico/ico_arrow_right.svg",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/ico_logout.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/common/ico_logout.png",
+          "kind": "url",
+          "abs": "img/common/ico_logout.png",
+          "exists": false
+        },
+        {
+          "file": "css/_popup.scss",
+          "url": "../img/common/ico_logout.png",
+          "kind": "url",
+          "abs": "img/common/ico_logout.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "css/images/mypagechar.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "./images/mypagechar.png",
+          "kind": "url",
+          "abs": "css/images/mypagechar.png",
+          "exists": false
+        },
+        {
+          "file": "css/_snb.scss",
+          "url": "./images/mypagechar.png",
+          "kind": "url",
+          "abs": "css/images/mypagechar.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "js/multidatepicker/datepicker-calendar.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../js/multidatepicker/datepicker-calendar.png",
+          "kind": "url",
+          "abs": "js/multidatepicker/datepicker-calendar.png",
+          "exists": false
+        },
+        {
+          "file": "css/_datepicker.scss",
+          "url": "../js/multidatepicker/datepicker-calendar.png",
+          "kind": "url",
+          "abs": "js/multidatepicker/datepicker-calendar.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "js/multidatepicker/datepicker-close.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../js/multidatepicker/datepicker-close.png",
+          "kind": "url",
+          "abs": "js/multidatepicker/datepicker-close.png",
+          "exists": false
+        },
+        {
+          "file": "css/_datepicker.scss",
+          "url": "../js/multidatepicker/datepicker-close.png",
+          "kind": "url",
+          "abs": "js/multidatepicker/datepicker-close.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/comm/btn_open.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/comm/btn_open.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/comm/btn_open.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site01_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site01_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site01_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site01_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site01_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site01_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site02_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site02_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site02_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site02_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site02_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site02_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site03_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site03_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site03_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site03_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site03_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site03_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site04_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site04_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site04_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site04_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site04_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site04_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site05_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site05_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site05_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site05_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site05_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site05_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site06_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site06_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site06_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site06_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site06_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site06_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site07_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site07_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site07_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site07_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site07_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site07_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site08_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site08_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site08_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site08_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site08_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site08_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site09_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site09_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site09_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site09_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site09_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site09_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site10_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site10_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site10_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site10_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site10_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site10_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site11_off.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site11_off.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site11_off.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/family_site11_on.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/family_site11_on.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/family_site11_on.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "bigdata/resources/images/kh/btn_close.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "https://www.kotra.or.kr/bigdata/resources/images/kh/btn_close.png",
+          "kind": "url",
+          "abs": "bigdata/resources/images/kh/btn_close.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/news/logo_market_news.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/news/logo_market_news.png",
+          "kind": "url",
+          "abs": "img/news/logo_market_news.png",
+          "exists": false
+        },
+        {
+          "file": "css/_header.scss",
+          "url": "../img/news/logo_market_news.png",
+          "kind": "url",
+          "abs": "img/news/logo_market_news.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/icon_search03.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/common/icon_search03.png",
+          "kind": "url",
+          "abs": "img/common/icon_search03.png",
+          "exists": false
+        },
+        {
+          "file": "css/_search_option.scss",
+          "url": "../img/common/icon_search03.png",
+          "kind": "url",
+          "abs": "img/common/icon_search03.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/ico_compare_blue.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/board/ico_compare_blue.png",
+          "kind": "url",
+          "abs": "img/board/ico_compare_blue.png",
+          "exists": false
+        },
+        {
+          "file": "css/_kor.scss",
+          "url": "../img/board/ico_compare_blue.png",
+          "kind": "url",
+          "abs": "img/board/ico_compare_blue.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/board/ico_compare_white.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/board/ico_compare_white.png",
+          "kind": "url",
+          "abs": "img/board/ico_compare_white.png",
+          "exists": false
+        },
+        {
+          "file": "css/_kor.scss",
+          "url": "../img/board/ico_compare_white.png",
+          "kind": "url",
+          "abs": "img/board/ico_compare_white.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/inp_check_s_on_disable.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/common/inp_check_s_on_disable.png",
+          "kind": "url",
+          "abs": "img/common/inp_check_s_on_disable.png",
+          "exists": false
+        },
+        {
+          "file": "css/_kor.scss",
+          "url": "../img/common/inp_check_s_on_disable.png",
+          "kind": "url",
+          "abs": "img/common/inp_check_s_on_disable.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/ico_errorMark.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/common/ico_errorMark.png",
+          "kind": "url",
+          "abs": "img/common/ico_errorMark.png",
+          "exists": false
+        },
+        {
+          "file": "css/_pages.scss",
+          "url": "../img/common/ico_errorMark.png",
+          "kind": "url",
+          "abs": "img/common/ico_errorMark.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/common/sitemapArea_close.png",
+      "refs": [
+        {
+          "file": "css/total.css",
+          "url": "../img/common/sitemapArea_close.png",
+          "kind": "url",
+          "abs": "img/common/sitemapArea_close.png",
+          "exists": false
+        },
+        {
+          "file": "css/_sitemap.scss",
+          "url": "../img/common/sitemapArea_close.png",
+          "kind": "url",
+          "abs": "img/common/sitemapArea_close.png",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "path": "img/layout/logo_navi.png",
+      "refs": [
+        {
+          "file": "js/layout_common.js",
+          "url": "http://dream.kotra.or.kr/img/layout/logo_navi.png",
+          "kind": "js",
+          "abs": "img/layout/logo_navi.png",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}

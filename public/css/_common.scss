@@ -32,7 +32,7 @@
 .contTit_ss { display:block;margin:0 0 8px;color:#0f0f0f;font-size:18px;line-height:1.6em;font-weight:700;letter-spacing:-0.5px;}
 .contTit.typeInfo { display:inline-block;position:relative;padding-right:25px;}
 .contTit.typeInfo .btn_infoOpen { position:absolute;top:50%;right:0;margin-top:-10px;}
-.mTit_check { display:block;margin-bottom:25px;padding-left:24px;background:url(../img/common/ico_cirCheck_b_black.png) no-repeat left top 5px;
+.mTit_check { display:block;margin-bottom:25px;padding-left:24px;
     // color: #000;
     color:#0f0f0f;font-family:'Roboto','Noto Sans KR',sans-serif;font-size:19px;line-height:1.3em;font-weight:400;text-align:left;}
 .pointExclam { display:block;margin-top:15px;color:#fe4455;}
@@ -168,7 +168,7 @@ ul.list_dotLine>li { font-size:14px;line-height:1.5em;}
 .list_dotBlack>li { line-height:1.5em;}
 .list_hyphen>li { line-height:1.5em;}
 .ol_numList>li { line-height:1.5em;}
-.exclam2{padding-left:20px;background:url(../img/common/ico_cirExclam2.png) no-repeat 0 2px;background-size:15px 15px;font-size:14px;}
+.exclam2{padding-left:20px;background:url(../img/common/ico_exclam.png) no-repeat 0 2px;background-size:15px 15px;font-size:14px;}
 }
 @media (max-width: 1023px) {
 .view_country_overview.multi .list_Item:nth-of-type(n+2) { 
@@ -197,7 +197,7 @@ p.exclam {
 /* needs */
 /* ============================================================ */
 /* needs */
-.needs { display:inline-block;padding:0 0 0 17px;background:url(../img/common/ico_check_green.png) no-repeat 0 5px;
+.needs { display:inline-block;padding:0 0 0 17px;
     // color: #555;
     color:#666666;line-height:17px;letter-spacing:-1px;}
 th .needs,

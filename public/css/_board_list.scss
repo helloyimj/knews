@@ -67,6 +67,18 @@
 .lineList_tb.titLine3 td.txtL a {max-height:60px;padding:5px 0;overflow: hidden;text-overflow: ellipsis;display: -webkit-box;-webkit-line-clamp: 3;-webkit-box-orient: vertical;white-space:inherit;font-size:15px;}
 .lineList_tb.titLine3 td.item {padding-right:10px;text-align:left;}
 
+.lineList_tb .info_update {
+	background: #f16921;
+	color: #fff;
+	font-size: 11px;
+	border-radius: 15px;
+	margin: 0 4px 2px;
+	display: inline-block;
+	padding: 0 8px;
+	letter-spacing: normal;
+	position: absolute;
+}
+
 /* file icon */
 td .ico_file_exel,
 td .ico_file_excel,

@@ -25,7 +25,8 @@ input.all_search_input[type=search]:focus::-webkit-search-cancel-button {
   pointer-events: none !important;
 }
 
-input[type=checkbox] {
+/* 통합검색(body.search_result) 전용 — .sf_check 는 search_filter SVG 스킨 사용 */
+.search_result input[type=checkbox]:not(.sf_check *) {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -36,7 +37,7 @@ input[type=checkbox] {
   cursor: pointer;
 }
 
-input[type=checkbox]::after {
+.search_result input[type=checkbox]:not(.sf_check *)::after {
   content: "";
   display: none;
   position: relative;
@@ -49,12 +50,12 @@ input[type=checkbox]::after {
   transform: rotate(45deg);
 }
 
-input[type=checkbox]:checked {
+.search_result input[type=checkbox]:not(.sf_check *):checked {
   border: 0;
   background-color: #4286ea;
 }
 
-input[type=checkbox]:checked::after {
+.search_result input[type=checkbox]:not(.sf_check *):checked::after {
   display: block;
 }
 
@@ -117,7 +118,7 @@ input[type=checkbox]:checked::after {
 .search_result .input_wrap .all_search_input {
   width: 880px;
   height: 80px;
-  padding: 0 30px;
+  padding: 0 130px 0 30px;
   font-size: 26px;
   font-weight: 700;
   border: 1px solid #d7d7d7;
@@ -343,13 +344,19 @@ input[type=checkbox]:checked::after {
   left: 50%;
   top: 235px;
   width: 1080px;
-  background-color: #f2f3f5;
+  max-width: calc(100% - 40px);
+  background: transparent;
   transform: translateX(-50%);
-  box-shadow: 0 8px 24px rgba(33, 46, 78, 0.12);
+  box-shadow: none;
 }
 .detailSch_area.on {
   display: block;
 }
+.detailSch_area > .sf_box {
+  margin-bottom: 0;
+  box-shadow: 0 8px 24px rgba(33, 46, 78, 0.12);
+}
+
 .detailSch_area .search_opt_box {
   margin-bottom: 0;
   background-color: #f2f3f5;
@@ -632,57 +639,78 @@ input[type=checkbox]:checked::after {
 .detailSch_area .search_opt_box .search_opt li.list06 .optGrp select {
   min-width: 280px;
 }
-.detailSch_area .search_opt_box .search_opt .btn {
+/* 하단 액션 — search_filter .sf_foot / .sf_btn_* 와 동일 규격 */
+.detailSch_area .search_opt_box .sf_foot {
   display: flex;
-  gap: 20px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 7px;
+  padding: 10px 0 25px;
 }
-.detailSch_area .search_opt_box .search_opt .btn .btnC {
-  height: 54px;
+.detailSch_area .search_opt_box .sf_btn_reset,
+.detailSch_area .search_opt_box .sf_btn_primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 240px;
+  height: 56px;
   margin: 0;
-  color: #212E4E;
-  font-size: 16px;
+  padding: 0 15px;
+  border: 1px solid #212e4e;
+  border-radius: 2px;
+  font-size: 18px;
   font-weight: 500;
+  letter-spacing: -0.5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
 }
-.detailSch_area .search_opt_box .search_opt .btn .btnC.btn_reset {
-  color: #212E4E;
+.detailSch_area .search_opt_box .sf_btn_reset {
+  background: #fff;
+  color: #212e4e;
 }
-.detailSch_area .search_opt_box .search_opt .btn .btnC.btn_reset:hover {
+.detailSch_area .search_opt_box .sf_btn_reset:hover {
+  background: #212e4e;
   color: #fff;
 }
-.detailSch_area .search_opt_box .search_opt .btn .btnC.btn_search {
+.detailSch_area .search_opt_box .sf_btn_primary {
+  background: #212e4e;
   color: #fff;
-  background-color: #212E4E;
+}
+.detailSch_area .search_opt_box .sf_btn_primary:hover {
+  border-color: #4286ea;
+  background: #4286ea;
 }
 .detailSch_area .btn_help {
   position: absolute;
-  top: 18px;
+  top: 50%;
   right: 77px;
+  z-index: 2;
   color: #212e4e;
   font-size: 15px;
   font-weight: 500;
+  transform: translateY(-50%);
 }
 .detailSch_area .btn_help::before {
   content: "";
   display: inline-block;
   position: absolute;
   left: -28px;
+  top: 50%;
   width: 20px;
   height: 20px;
   margin-right: 8px;
   background: url(../img/search/ico/q_mark.svg) no-repeat center left;
   background-size: contain;
+  transform: translateY(-50%);
 }
-.detailSch_area .btn_reset {
-  padding: 0;
-  background: none;
-  background-color: #fff;
-}
-.detailSch_area .btn_close {
+/* 상세검색 패널 X (레거시) — 도움말(.schHelp_area) 안 닫기는 제외 */
+.detailSch_area .btn_close:not(.schHelp_area *) {
   position: absolute;
-  top: 13px;
+  top: 50%;
   right: 25px;
   z-index: 2; /* search_tit 위에 올려 마우스 클릭 가능하게 */
   width: 32px;
@@ -691,7 +719,9 @@ input[type=checkbox]:checked::after {
   border: 0;
   cursor: pointer;
   background: url(../img/search/ico/btn_close.svg) no-repeat center;
+  transform: translateY(-50%);
 }
+/* 레거시 단독 schHelp (페이지 전역 left:50% 센터) — sf_box 안은 아래·search_filter 가 덮음 */
 .schHelp_area {
   display: none;
   z-index: 10000;
@@ -707,6 +737,20 @@ input[type=checkbox]:checked::after {
 }
 .schHelp_area.on {
   display: block;
+}
+/* 통합검색 상세검색(sf_box) PC — 전수조사와 동일: right:0 · top:55px · max-width:640 */
+.detailSch_area .sf_box .schHelp_area {
+  left: auto;
+  right: 0;
+  top: 55px;
+  max-width: 640px;
+  width: 100%;
+  transform: none;
+  z-index: 20;
+}
+.detailSch_area .sf_box .schHelp_area .help_cont {
+  max-height: none;
+  overflow-y: auto;
 }
 .schHelp_area .search_tit {
   display: block;
@@ -819,7 +863,8 @@ input[type=checkbox]:checked::after {
   font-size: 15px;
   color: #666;
 }
-.schHelp_area .btn_close {
+/* 레거시 단독 schHelp 닫기 — .sf_box 안은 search_filter(.sf_box .schHelp_area .btn_close)만 사용 */
+.schHelp_area .btn_close:not(.sf_box *) {
   position: absolute;
   right: 27px;
   top: 22px;
@@ -832,7 +877,7 @@ input[type=checkbox]:checked::after {
   cursor: pointer;
   background: url(../img/common/ico_close_detaiolSch.png) no-repeat;
 }
-.schHelp_area .btn_close > span {
+.schHelp_area .btn_close:not(.sf_box *) > span {
   position: absolute;
   top: 0;
   left: 0;
@@ -1790,7 +1835,16 @@ input[type=checkbox]:checked::after {
   }
   .search_result .input_wrap .all_search input {
     width: 100%;
-    padding: 8px 20px;
+    padding-left: 20px;
+    padding-right: 86px;
+    height: 54px;
+    font-size: 18px;
+  }
+  .search_result .input_wrap .btn_search {
+    right: 10px;
+  }
+  .search_result .input_wrap .btn_clear {
+    right: 50px;
   }
   .search_result .input_wrap .btn_wrap {
     margin-top: 20px;
@@ -1999,7 +2053,7 @@ input[type=checkbox]:checked::after {
   }
   .pop_filter .aside .filter .filter_title {
     flex-shrink: 0;
-    padding: 18px 0;
+    padding: 18px 40px 18px 0; /* 우측 X 버튼 공간 */
     font-size: 18px;
     font-weight: 700;
   }
@@ -2117,37 +2171,122 @@ input[type=checkbox]:checked::after {
     color: #fff;
     background: #4286ea;
   }
+  /* X는 .aside 안 — 시트와 같이 움직이므로 vh 보정 불필요 */
   .pop_filter .btn_close {
     position: absolute;
-    top: calc(15vh + 15px);
+    top: 15px;
     right: 15px;
     z-index: 1001;
     width: 28px;
     height: 28px;
     background: url("../img/search/ico/btn_close.svg") no-repeat;
     background-size: contain;
-    transform: translateY(85vh);
-    transition: transform 0.3s;
+    transform: none;
   }
   .pop_filter.active {
     visibility: visible;
     opacity: 1;
   }
-  .pop_filter.active .aside,
-  .pop_filter.active .btn_close {
+  .pop_filter.active .aside {
     transform: translateY(0);
+  }
+  /* 상세검색 — sf_box 자체를 바텀시트로 (딤 + 스크롤 잠금) */
+  .detailSch_area {
+    position: fixed;
+    inset: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  .detailSch_area.on {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .detailSch_area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .detailSch_area > .sf_box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 85vh;
+    max-height: 85vh;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 30px 30px 0 0;
+    box-shadow: none;
+  }
+  .detailSch_area > .sf_box > .sf_wrap {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    padding-top: 8px;
+    padding-bottom: 0;
+  }
+  .detailSch_area .sf_head {
+    flex-shrink: 0;
+    margin: 20px 0 0;
+  }
+  .detailSch_area .sf_form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .detailSch_area .sf_body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .detailSch_area .sf_foot {
+    flex-shrink: 0;
+    padding: 10px 0 20px;
+  }
+  /* 시트 안 도움말 — 짧은 화면에서도 내부 스크롤 */
+  .detailSch_area .sf_box .schHelp_area {
+    top: 0; /* ≤1023: 시트 맨 위 */
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85vh;
+  }
+  .detailSch_area .sf_box .schHelp_area.on {
+    display: flex;
+    flex-direction: column;
+  }
+  .detailSch_area .sf_box .schHelp_area .search_tit {
+    flex-shrink: 0;
+  }
+  .detailSch_area .sf_box .schHelp_area .help_cont {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
   body.scroll_lock {
     position: fixed;
     left: 0;
     right: 0;
+    width: 100%;
     overflow: hidden;
-  }
-  .detailSch_area .search_opt_box .search_opt li.list04 .guide_s {
-    left: 15px;
-  }
-  .detailSch_area .search_opt_box .search_opt li.list04 .guide_s::before {
-    margin-left: -77.5px;
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -2155,11 +2294,13 @@ input[type=checkbox]:checked::after {
     padding: 25px 50px 0 50px;
   }
   .detailSch_area {
-    top: 215px;
+    /* ≤1023 바텀시트 유지 — top 오프셋 사용 안 함 */
+    top: 0;
     width: 100%;
   }
   .detailSch_area .search_opt_box .search_tit span {
-    padding: 20px 25px;
+    /* ≤1023 타이틀 헤더 패딩 유지 */
+    padding: 0;
     font-size: 18px;
   }
   .detailSch_area .search_opt_box .search_opt .inp_t {
@@ -2237,9 +2378,6 @@ input[type=checkbox]:checked::after {
     width: 100%;
     margin: 0;
   }
-  .schHelp_area {
-    top: 215px;
-  }
   .pop_filter {
     display: block;
   }
@@ -2255,10 +2393,6 @@ input[type=checkbox]:checked::after {
 @media (max-width: 767px) {
   .search_result .input_wrap {
     height: 200px;
-  }
-  .search_result .input_wrap .all_search_input {
-    height: 54px;
-    font-size: 18px;
   }
   .search_result .input_wrap .btn_search .ico_sch.ico_sch {
     width: 24px;
@@ -2461,11 +2595,13 @@ input[type=checkbox]:checked::after {
     font-size: 13px;
   }
   .detailSch_area {
-    top: 180px;
+    /* ≤1023 바텀시트 유지 */
+    top: 0;
     width: 100%;
   }
   .detailSch_area .search_opt_box .search_tit span {
-    padding: 12px 15px;
+    /* ≤1023 타이틀 헤더 패딩 유지 */
+    padding: 0;
     font-size: 18px;
   }
   .detailSch_area .search_opt_box .search_opt {
@@ -2606,32 +2742,13 @@ input[type=checkbox]:checked::after {
     width: 100%;
     margin: 0;
   }
-  .detailSch_area .search_opt_box .search_opt .btn {
-    gap: 20px;
-    padding-left: 15px;
-    padding-right: 15px;
-    flex-direction: column;
-  }
-  .detailSch_area .search_opt_box .search_opt .btn .btnC {
-    width: 100%;
-    height: 54px;
-  }
-  .detailSch_area .btn_help {
-    top: 15px;
-  }
-  .detailSch_area .btn_close {
-    top: 11px;
-  }
   .popLayout .popConts .popInner {
     padding: 25px 50px 0 50px;
-  }
-  .schHelp_area {
-    top: 180px;
   }
   .schHelp_area .search_tit {
     font-size: 18px;
   }
-  .schHelp_area .btn_close {
+  .schHelp_area .btn_close:not(.sf_box *) {
     top: 16px;
   }
   .pop_filter .aside .filter .acc_item > .acc_head .acc_icon {
@@ -2642,7 +2759,7 @@ input[type=checkbox]:checked::after {
 @media (max-width: 479px) {
   .detailSch_area {
     overflow-x: hidden;
-    top: 180px;
+    top: 0;
     max-width: 100%;
   }
   .detailSch_area .search_opt_box .search_opt {
@@ -2650,12 +2767,6 @@ input[type=checkbox]:checked::after {
   }
   .detailSch_area .search_opt_box .search_opt li .opt .radioNcheck {
     gap: 14px;
-  }
-  .detailSch_area .btn_help {
-    top: 16px;
-  }
-  .detailSch_area .btn_close {
-    top: 10px;
   }
 }
 

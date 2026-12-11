@@ -1,0 +1,127 @@
+{
+    "activeMiss":  1,
+    "backupMiss":  8,
+    "active":  [
+                   {
+                       "path":  "img/layout/logo_navi.png",
+                       "exists":  false,
+                       "refs":  [
+                                    "html/__news_page_header.html:14",
+                                    "html/__news_page_kotra_header.html:14",
+                                    "html/__news_page_layout.html:15",
+                                    "html/__news_page_main.html:15",
+                                    "html/__news_page1_게시판 목록형.html:14",
+                                    "html/__news_page10_게시판 썸네일형_미리보기 없음.html:14",
+                                    "html/__news_page11_게시판 썸네일형_원문 바로가기.html:14",
+                                    "html/__news_page12_게시판 썸네일형_체크박스.html:14",
+                                    "html/__news_page13_게시판 보고서형_상단보고서.html:14",
+                                    "html/__news_page14_게시판 복합형_투자환경.html:14",
+                                    "html/__news_page15_게시물 공지사항 상단 키워드 첨부파일 등.html:14",
+                                    "html/__news_page16_게시물 해외투자안내.html:14",
+                                    "html/__news_page17_고객조사제안.html:14",
+                                    "html/__news_page18_고객조사제안상세.html:14",
+                                    "html/__news_page2_게시판 목록형 상세.html:22",
+                                    "html/__news_page3_게시판 카드형.html:14",
+                                    "html/__news_page4_게시판 썸네일형.html:14",
+                                    "html/__news_page5_게시판 보고서형.html:14",
+                                    "html/__news_page6_게시판 동영상형.html:14",
+                                    "html/__news_page7_게시판 첨부파일형.html:14",
+                                    "html/__news_page8_00_국가지역정보.html:15",
+                                    "html/__news_page8_01_일반_개요.html:15",
+                                    "html/__news_page8_02_일반_한국과의관계.html:14",
+                                    "html/__news_page8_03_일반_경제현황.html:14",
+                                    "html/__news_page8_04_일반_정치.html:14",
+                                    "html/__news_page8_05_일반_주요산업.html:15",
+                                    "html/__news_page8_06_무역_수출입.html:15",
+                                    "html/__news_page8_07_무역_한국과의수출입.html:15",
+                                    "html/__news_page8_08_무역_수출유망항목.html:15",
+                                    "html/__news_page8_09_무역_무역협정.html:14",
+                                    "html/__news_page8_10_무역_수입규제및관세.html:14",
+                                    "html/__news_page8_11_무역_통관ㆍ물류.html:15",
+                                    "html/__news_page8_12_투자_투자환경.html:15",
+                                    "html/__news_page8_13_투자_외국인직접투자.html:15",
+                                    "html/__news_page8_14_투자_한국기업투자.html:14",
+                                    "html/__news_page8_15_투자_투자진출방식.html:15",
+                                    "html/__news_page8_16_투자_외환.html:15",
+                                    "html/__news_page8_17_투자_노무.html:15",
+                                    "html/__news_page8_18_투자_세무.html:15",
+                                    "html/__news_page8_19_투자_지식재산권.html:15",
+                                    "html/__news_page8_20_투자_청산및철수.html:15",
+                                    "html/__news_page8_21_참고정보_시장특성.html:15",
+                                    "html/__news_page8_22_참고정보_비즈니스에티켓.html:15",
+                                    "html/__news_page8_23_참고정보_주요전자상거래플랫폼.html:14",
+                                    "html/__news_page8_24_참고정보_현지진출성공사례.html:14",
+                                    "html/__news_page8_25_참고정보_출입국안내.html:14",
+                                    "html/__news_page8_26_참고정보_유관기관.html:15",
+                                    "html/__news_page8_27_참고정보_물가정보.html:15",
+                                    "html/__news_page8_28_참고정보_출장정보.html:15",
+                                    "html/__news_page8_29_참고정보_생활정보.html:15",
+                                    "html/__news_page8_30_참고정보_KOTRA무역관안내.html:15",
+                                    "html/__news_page8_31_참고정보_전시회정보.html:15",
+                                    "html/__news_page8_32_국별비교하기.html:15",
+                                    "html/__news_page8_33_국가지역정보_항목리스트.html:15",
+                                    "html/__news_page9_게시판 목록형_상단안내카드.html:14",
+                                    "html/__search_total.html:14",
+                                    "html/__temp_page_공지사항목록.html:13"
+                                ]
+                   }
+               ],
+    "backupOnly":  [
+                       {
+                           "path":  "img/ico/ico_input_close.svg",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:111"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/flag_us.png",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:226"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/img01.png",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:282"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/img02.png",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:290"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/img03.png",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:298"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/img04.jpg",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:401"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/img05.jpg",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:409"
+                                    ]
+                       },
+                       {
+                           "path":  "img/images/img06.jpg",
+                           "exists":  false,
+                           "refs":  [
+                                        "html/_back__search.html:417"
+                                    ]
+                       }
+                   ]
+}

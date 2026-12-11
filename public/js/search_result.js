@@ -48,31 +48,27 @@
      * 대상 요소 지정
      * (HTML 의 id, class 이름이 바뀌면 이곳만 고치면 됩니다.)
      * ------------------------------------------------ */
-    const detail = document.querySelector('#detailSch_area');       // 상세검색 팝업 본체
-    const help = document.querySelector('.schHelp_area');           // 도움말 팝업 본체
+    const detail = document.querySelector('#detailSch_area');       // 상세검색 팝업 본체 (sf_box 시트)
     const openButton = document.querySelector('#detailSearchOpen'); // 상세검색 열기 버튼
 
     // 필수 요소가 하나라도 없으면 이 기능 전체를 중단합니다.
     // (이 팝업이 없는 페이지에서 에러가 나지 않게 하려는 안전장치)
-    if (!detail || !help || !openButton) return;
+    if (!detail || !openButton) return;
 
-    const $box = $(detail).find('.searchOptBox');                   // 상세검색 안의 옵션 박스 (열릴 때 on 클래스 추가)
-    const $guide = $('.guide_s');                                   // 게시일 안내 말풍선
-    const $guideButton = $(detail).find('.ico_guide').first();      // 게시일 안내(?) 버튼
+    const $box = $(detail).find('.sf_box').first();                 // 상세검색 sf_ 시트
+    const help = detail.querySelector('.schHelp_area');             // 시트 안 검색 도움말 (search_filter.js 가 토글)
 
     const opened = []; // 열린 팝업 스택. 항목 형태: { popup: 팝업요소, button: 열기 버튼 }
-                     // 예) 상세검색 → 도움말 순으로 열면 [상세검색, 도움말]. 맨 뒤가 맨 위에 떠 있는 팝업.
     let locked = [];   // inert 처리한 배경 요소 목록 (나중에 다시 풀어 주기 위해 기록)
 
 
     /* ------------------------------------------------
      * 팝업의 X 닫기 버튼 찾기
-     *  - 상세검색: #detailSearchClose / .btn_close
-     *  - 도움말: .btn_help_close
+     *  - 상세검색: #detailSearchClose / .sf_btn_close
      * ------------------------------------------------ */
     function findCloseButton(popup) {
       const $close = $(popup).find(
-        '#detailSearchClose, .btn_help_close, .btn_popClose, > .btn_close, [data-pop-close]'
+        '#detailSearchClose, .sf_btn_close, .btn_help_close, .btn_popClose, > .btn_close, [data-pop-close]'
       ).filter(function () {
         return this.tabIndex >= 0 &&
           !$(this).is(':disabled') &&
@@ -181,12 +177,50 @@
 
 
     /* ------------------------------------------------
-     * 게시일 안내(?) 말풍선 열기/닫기
-     *  show: true 면 열기, false 면 닫기
+     * 시트 안 도움말/툴팁 닫기 (search_filter sf_help_btn)
      * ------------------------------------------------ */
-    function showGuide(show) {
-      $guideButton.attr('aria-expanded', String(show));       // 스크린리더에 펼침 상태 전달 ("true"/"false" 문자열)
-      $guide.toggleClass('on', show).prop('hidden', !show);   // 말풍선 표시/숨김 (CSS 클래스와 hidden 속성을 함께 처리)
+    function closeSheetHelps() {
+      $(detail).find('.sf_help_btn[aria-expanded="true"]').attr('aria-expanded', 'false');
+      if (help) $(help).removeClass('on');
+    }
+
+    /* ------------------------------------------------
+     * ≤1023px 상세검색 열림 시 배경 스크롤 잠금
+     *  (바텀시트 뒤에서 본문이 스크롤되지 않게)
+     * ------------------------------------------------ */
+    const sheetMq = window.matchMedia('(max-width: 1023px)');
+    let pageScrollLocked = false;
+    let pageScrollY = 0;
+
+    function lockPageScroll() {
+      if (pageScrollLocked || !sheetMq.matches) return;
+      pageScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      document.body.classList.add('scroll_lock');
+      document.body.style.top = -pageScrollY + 'px';
+      document.body.style.width = '100%';
+      document.documentElement.style.overflow = 'hidden';
+      pageScrollLocked = true;
+    }
+
+    function unlockPageScroll() {
+      if (!pageScrollLocked) return;
+      document.body.classList.remove('scroll_lock');
+      document.body.style.top = '';
+      document.body.style.width = '';
+      document.documentElement.style.overflow = '';
+      window.scrollTo(0, pageScrollY);
+      pageScrollLocked = false;
+    }
+
+    function syncPageScrollLock() {
+      if (opened.length > 0 && sheetMq.matches) lockPageScroll();
+      else unlockPageScroll();
+    }
+
+    if (typeof sheetMq.addEventListener === 'function') {
+      sheetMq.addEventListener('change', syncPageScrollLock);
+    } else if (typeof sheetMq.addListener === 'function') {
+      sheetMq.addListener(syncPageScrollLock);
     }
 
 
@@ -199,13 +233,14 @@
       // 이미 열려 있는 팝업이면 다시 열지 않습니다.
       if (opened.some(function (item) { return item.popup === popup; })) return;
 
-      showGuide(false);                                        // 열기 전에 게시일 안내는 닫아 둡니다.
+      closeSheetHelps();                                       // 열기 전에 시트 안 도움말/툴팁 닫기
       $(popup).prop('hidden', false).addClass('on').show();    // 숨김 해제 + on 클래스 + 화면 표시
-      if (popup === detail) $box.addClass('on');               // 상세검색일 때만 옵션 박스를 활성화
+      if (popup === detail) $box.addClass('sf_is_open');       // 상세검색 sf_box 열림 상태
 
       $(button).attr('aria-expanded', 'true');                 // 열기 버튼의 상태: 펼쳐짐
       opened.push({ popup: popup, button: button });           // 스택에 추가 (이 팝업이 맨 위가 됨)
       updateBackground();                                      // 맨 위 팝업 기준으로 뒤쪽 화면 잠금
+      syncPageScrollLock();                                    // ≤1023 바텀시트일 때 배경 스크롤 잠금
 
       // 1) 대화상자 자체에 포커스 → 스크린리더가 팝업 이름 안내
       // 2) 직후 X 닫기 버튼으로 이동 → Tab 최초 대상과 동일 (모달 포커스 이동)
@@ -235,34 +270,31 @@
       $(current.popup).removeClass('on').prop('hidden', true).hide(); // 팝업 숨김
       $(current.button).attr('aria-expanded', 'false');               // 열기 버튼의 상태: 접힘
       if (current.popup === detail) {
-        $box.removeClass('on');                                // 상세검색을 닫을 때만 옵션 박스를 비활성화
-        showGuide(false);                                      // 게시일 안내도 함께 닫음
+        closeSheetHelps();                                     // 시트 안 도움말/툴팁 닫기
       }
       updateBackground();                                      // 아래에 남은 팝업 기준으로 잠금 다시 계산
+      syncPageScrollLock();                                    // 열린 팝업이 없으면 배경 스크롤 해제
       if (current.button && current.button.focus) current.button.focus(); // 열었던 버튼으로 포커스 복귀
     }
 
 
     /* ------------------------------------------------
      * 초기 상태 설정 + 스크린리더용 이름 부여
-     * 페이지가 로드되면 모든 팝업을 "닫힌 상태"로 맞춥니다.
+     * 페이지가 로드되면 상세검색을 "닫힌 상태"로 맞춥니다.
      * ------------------------------------------------ */
-    [detail, help].forEach(function (popup) {
-      $(popup).attr({
-        role: 'dialog',                                                 // 역할: 대화상자
-        'aria-modal': 'true',                                           // 뒤쪽 내용은 조작할 수 없다고 알림
-        'aria-label': popup === detail ? '상세검색' : '검색 도움말',      // 스크린리더가 읽어 줄 이름
-        tabindex: '-1'                                                  // 스크립트로만 포커스 가능, Tab 순서에는 넣지 않음
-      }).removeAttr('aria-labelledby')                                  // aria-label 과 충돌하지 않도록 기존 aria-labelledby 제거
-        .removeClass('on').prop('hidden', true).hide();                 // 닫힌 상태로 초기화
-    });
-    $box.removeClass('on');
-    showGuide(false);
+    $(detail).attr({
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': 'detailSchTitle',
+      tabindex: '-1'
+    }).removeClass('on').prop('hidden', true).hide();
+    closeSheetHelps();
 
     // 열기 버튼에 "누르면 대화상자가 열린다"는 정보와 초기 상태(접힘)를 알려 줍니다.
-    $(openButton).add('.btn_help').attr({
+    $(openButton).attr({
       'aria-haspopup': 'dialog',
-      'aria-expanded': 'false'
+      'aria-expanded': 'false',
+      'aria-controls': 'detailSch_area'
     });
 
 
@@ -406,20 +438,12 @@
       // 팝업을 열기 전부터 달력을 팝업 안에 넣어 둡니다.
       $('#ui-datepicker-div').appendTo(detail);
 
-      // 캘린더 아이콘(링크)을 누르면 링크 이동을 막고 달력을 표시
-      //  - .off('click.calendarIcon') 으로 같은 이름의 이벤트를 먼저 지워서, 중복 등록을 방지합니다.
-      $('#fd-but-pStartDt, #fd-but-pEndDt')
+      // sf_date_input 클릭 시 달력 표시 (아이콘은 입력 배경 — 별도 date-picker-control 버튼 없음)
+      $dateInputs
         .off('click.calendarIcon')
-        .on('click.calendarIcon', function (e) {
-          e.preventDefault(); // href 로 인해 페이지가 위로 스크롤되는 기본 동작을 막음
-
-          // 누른 아이콘에 해당하는 입력란 찾기
-          const inputId = this.id === 'fd-but-pStartDt' ? 'pStartDt' : 'pEndDt';
-          const input = document.getElementById(inputId);
-          if (!input) return;
-
-          input.focus({ preventScroll: true });  // 입력란으로 포커스 이동 (스크롤 없이)
-          $(input).datepicker('show');           // 해당 입력란의 달력 표시
+        .on('click.calendarIcon', function () {
+          if ($(this).data('calendarFocusReturn')) return;
+          $(this).datepicker('show');
         });
 
       // 입력란에서 포커스가 빠지면 테두리용 클래스 제거
@@ -440,7 +464,7 @@
      *  - 시작일/종료일 값을 모두 지웁니다. (포커스는 옮기지 않고 버튼에 유지)
      *  - 이벤트 위임: 버튼이 나중에 다시 그려져도 동작합니다.
      * ------------------------------------------------ */
-    $(detail).on('click.searchPopup', '.btnC[data-source="N"]', function (e) {
+    $(detail).on('click.searchPopup', '.sf_preset_btn[data-source="N"], .btnC[data-source="N"]', function (e) {
       e.preventDefault();
 
       const $start = $('#pStartDt');
@@ -471,11 +495,8 @@
      * 모든 버튼을 하나의 집합($actions)으로 묶고, 클릭 이벤트 한 곳에서 종류별로 나눠 처리합니다.
      * ------------------------------------------------ */
     const $actions = $(openButton)                                    // 상세검색 열기
-      .add('#detailSearchClose')                                    // 상세검색 닫기
-      .add('.btn_help')                                             // 도움말 열기
-      .add($(help).find('.btn_help_close'))                         // 도움말 닫기 (도움말 팝업 안에서만 검색)
-      .add($(detail).find('.btn_reset'))                            // 조건 초기화 (상세검색 팝업 안에서만 검색)
-      .add($guideButton);                                           // 게시일 안내(?)
+      .add('#detailSearchClose')                                    // 상세검색 닫기 (.sf_btn_close)
+      .add($(detail).find('.sf_btn_reset'));                        // 조건 초기화 (상세검색 팝업 안에서만 검색)
 
     // 버튼 태그 종류에 따른 키보드 접근성 보정
     $actions.each(function () {
@@ -508,23 +529,13 @@
         // 상세검색 열기
         openPopup(detail, this);
 
-      } else if ($(this).is('.btn_help')) {
-        // 도움말 열기
-        openPopup(help, this);
-
       } else if (
         // 닫기: "가장 위에 열린 팝업"의 닫기 버튼일 때만 닫습니다.
-        //  → 도움말 위에 상세검색이 가려져 있을 때 상세검색 닫기 버튼이 동작하지 않게 하려는 것
-        (this.id === 'detailSearchClose' && top === detail) ||
-        ($(this).is('.btn_help_close') && top === help)
+        this.id === 'detailSearchClose' && top === detail
       ) {
         closePopup();
 
-      } else if (this === $guideButton[0]) {
-        // 게시일 안내 열기/닫기 (지금 열려 있으면 닫고, 닫혀 있으면 열기)
-        showGuide($guideButton.attr('aria-expanded') !== 'true');
-
-      } else if ($(this).is('.btn_reset')) {
+      } else if ($(this).is('.sf_btn_reset')) {
         // 상세검색 조건 초기화 (상세검색 팝업 안의 입력란만 대상)
         $(detail).find('input, select, textarea').each(function () {
           // 숨김값과 버튼은 그대로 둡니다.
@@ -551,17 +562,9 @@
       }
     });
 
-    // 게시일 안내 바깥을 클릭하면 안내만 닫기
-    //  (상세검색 팝업 안에서 발생한 클릭을 기준으로 함)
-    $(detail).on('click.searchPopup', function (e) {
-      // 클릭한 곳이 안내 말풍선이나 ? 버튼 "안"이 아니면 닫습니다.
-      if (!$(e.target).closest($guide.add($guideButton)).length) showGuide(false);
-    });
-
-
     /* ------------------------------------------------
      * 키보드 처리 (document 전체에서 한 번만 등록)
-     *   - Esc : 맨 위 팝업(또는 게시일 안내)만 닫기
+     *   - Esc : 시트 안 도움말 → 상세검색 순으로 닫기
      *   - Tab : 맨 위 팝업 안에서만 포커스 순환(포커스 가두기)
      * ------------------------------------------------ */
     $(document).on('keydown.searchPopup', function (e) {
@@ -573,12 +576,12 @@
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation(); // 다른 곳에서 Esc 를 또 처리하지 않도록 전달을 멈춤
-        if (current.popup === detail && $guideButton.attr('aria-expanded') === 'true') {
-          // 게시일 안내가 열려 있으면 안내만 먼저 닫고 ? 버튼으로 포커스 복귀
-          showGuide(false);
-          $guideButton.trigger('focus');
+        const $openHelpBtn = $(detail).find('.sf_help_btn[aria-expanded="true"]').first();
+        if (current.popup === detail && (help && help.classList.contains('on') || $openHelpBtn.length)) {
+          // 시트 안 도움말/툴팁이 열려 있으면 그것만 먼저 닫기
+          closeSheetHelps();
+          if ($openHelpBtn.length) $openHelpBtn.trigger('focus');
         } else {
-          // 그 외에는 맨 위 팝업 닫기 (도움말이 위에 있으면 도움말만 닫힘)
           closePopup();
         }
         return;

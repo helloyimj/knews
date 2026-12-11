@@ -1,0 +1,158 @@
+﻿[
+    {
+        "Declared":  "../img/ico/ico_grade_minus.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\ico_grade_minus.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/ico/ico_grade_more.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\ico_grade_more.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/ico/ico_pdf.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\ico_pdf.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/ico/ico_arrow_right.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\ico_arrow_right.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/ico/ico_arrow_up.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\ico_arrow_up.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/ico/ico_blue_plus.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\ico_blue_plus.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/ico/q_mark.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\q_mark.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "media/datepicker-focused.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\media\\datepicker-focused.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\datepicker.css"
+    },
+    {
+        "Declared":  "media/datepicker-normal.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\media\\datepicker-normal.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\datepicker.css"
+    },
+    {
+        "Declared":  "media/datepicker-selected.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\media\\datepicker-selected.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\datepicker.css"
+    },
+    {
+        "Declared":  "./fonts/slick.svg#slick",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\slick\\fonts\\slick.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\slick\\slick-theme.css"
+    },
+    {
+        "Declared":  "mCSB_buttons.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\mCustomScrollbar\\mCSB_buttons.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\mCustomScrollbar\\jquery.mCustomScrollbar.css"
+    },
+    {
+        "Declared":  "media/datepicker-disabled.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\media\\datepicker-disabled.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\js\\lib\\datepicker_master\\datepicker.css"
+    },
+    {
+        "Declared":  "../img/board/sns_cirGooglePlus.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\sns_cirGooglePlus.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/sns_cirKakaoStory.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\sns_cirKakaoStory.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/sns_cirNBand.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\sns_cirNBand.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/ico_calendar.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\ico_calendar.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/ico_dotX_red.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\ico_dotX_red.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/ico_heart_black.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\ico_heart_black.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/sns_cirPinterest.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\sns_cirPinterest.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/common/ico_cirCheck_b_black.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\common\\ico_cirCheck_b_black.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\common.css"
+    },
+    {
+        "Declared":  "../img/common/ico_cirExclam2.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\common\\ico_cirExclam2.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\common.css"
+    },
+    {
+        "Declared":  "../img/ico/btn_close.svg",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\ico\\btn_close.svg",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\search_result.css"
+    },
+    {
+        "Declared":  "../img/board/sns_cirTumblr.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\sns_cirTumblr.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/board/sns_cirUrl.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\board\\sns_cirUrl.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\board.css"
+    },
+    {
+        "Declared":  "../img/common/ico_check_green.png",
+        "ResolvedUnderPublic":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\img\\common\\ico_check_green.png",
+        "RefCount":  1,
+        "SampleSources":  "C:\\Users\\user\\Desktop\\kotranews_new\\public\\css\\common.css"
+    }
+]

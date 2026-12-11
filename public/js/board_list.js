@@ -101,9 +101,10 @@
 		$("[name=pRegnCd]").eq(0).prop("checked", true);
 		$("[name=pRegnCd]:checked").trigger("click");
 		$("[name=pIndustCd] option").eq(0).prop("selected", true);
-		$("[name=pHsCode]").val("");
-		$("[name=pHsCodeNm]").val("");
+		$("[name=pHsCd], [name=pHsCode], #pHsCode").val("");
+		$("[name=pHsCodeNm], #pHsCodeNm").val("");
 		$("[name=pHsCdType]").val("");
+		$("[name=pKbcCd] option").eq(0).prop("selected", true);
 		$("[name=pReltdRegnCd] option").eq(0).prop("selected", true);
 		$("[name=pNttCtgrySn] option").eq(0).prop("selected", true);
 		$("[name=LCLSF_CD] option").eq(0).prop("selected", true);
@@ -175,10 +176,21 @@
 	};
 
 	window.fn_hscodeSel = function (untyCdClCd, hscd, hsnm) {
-		$("[name=pHsCode]").val(hscd);
-		$("[name=pHsCodeNm]").val(hsnm);
+		$("[name=pHsCd], [name=pHsCode], #pHsCode").val(hscd);
+		$("[name=pHsCodeNm], #pHsCodeNm").val(hsnm);
 		$("[name=pHsCdType]").val(untyCdClCd);
 		fn_ifmPopClose();
+	};
+
+	/* 목록 tmpl({{if isWithin5Days(UPDT_DT)}}) — 해외인증정보 등 */
+	window.isWithin5Days = function (updtDt) {
+		if (!updtDt) return false;
+		var updt = new Date(Number(updtDt));
+		var now = new Date();
+		now.setHours(0, 0, 0, 0);
+		updt.setHours(0, 0, 0, 0);
+		var diffDays = (now - updt) / (1000 * 60 * 60 * 24);
+		return diffDays >= 0 && diffDays <= 4;
 	};
 
 	window.fn_ifmPopClose = function () {
@@ -358,6 +370,8 @@
 		});
 
 		$(document).on("click", "[name=pRegnCd]", function () {
+			// 진출기업(invest) 페이지는 board_invest.js 가 대륙→국가를 담당
+			if ($(".invest_companyInfo").length || $(".board_area[data-board-type=invest]").length) return;
 			var option = cfg();
 			$("#natArea").html(
 				'<li><span class="inp_r"><input type="radio" name="pNatCd" id="natAll" value="" checked><label for="natAll">전체</label></span></li>'
@@ -465,7 +479,9 @@
 			});
 		});
 
-		$("[name=pRegnCd]:checked").trigger("click");
+		if (!$(".invest_companyInfo").length && !$(".board_area[data-board-type=invest]").length) {
+			$("[name=pRegnCd]:checked").trigger("click");
+		}
 		if (typeof window.fn_setDefaultShowType === "function") {
 			window.fn_setDefaultShowType();
 		}
